@@ -3,7 +3,7 @@ package com.cateringplatform.diet.domain
 import com.cateringplatform.shared.id.Ids
 import com.cateringplatform.shared.money.Money
 
-class DietVariant private constructor(
+class DietVariant internal constructor(
     val id: DietVariantId,
     val kcal: Int,
     price: Money,

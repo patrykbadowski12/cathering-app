@@ -7,7 +7,7 @@ import java.util.UUID
 
 data class DietId(val value: UUID)
 
-class Diet(
+class Diet internal constructor(
     val id: DietId,
     val tenantId: TenantId,
     name: String,
