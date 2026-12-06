@@ -12,6 +12,7 @@ White-label SaaS for catering companies (Kotlin, Spring Boot 4, modular monolith
 - Decisions: `docs/decisions/` (ADR, Nygard format). Open questions are listed in `docs/decisions/README.md`. Never rewrite an accepted ADR; supersede it with a new one.
 - Domain vocabulary: `docs/glossary.md`.
 - Keep tasks small but goal-oriented, with checkable acceptance criteria and hints instead of solutions. Split later epics into tasks only when we reach them.
+- Every backend task gets a "## Kotlin na rozmowę" section: 2–3 Kotlin interview topics tied to the code of that task (theory first, short; mock questions only on request). Kotlin over Java/Spring here; skip only if nothing genuinely fits.
 
 ## Architecture rules (see ADRs)
 - One Gradle module per bounded context with layers `domain` (pure Kotlin) → `application` (use cases, transaction boundary, only `spring-tx` allowed) → `infrastructure`/`web`; modules talk only via public domain API and domain events. Enforced by `ArchitectureTest` (ArchUnit, ADR 0013); packages must follow `com.cateringplatform.<module>.(domain|application|infrastructure|web)`.
