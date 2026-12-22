@@ -22,7 +22,7 @@ import org.springframework.test.web.servlet.post
 import java.util.UUID
 
 @WebMvcTest
-@Import(DietPlanAdminController::class, DietPlanExceptionHandler::class, DietWebTestConfiguration::class)
+@Import(DietPlanAdminController::class, DietExceptionHandler::class, DietWebTestConfiguration::class)
 class DietPlanAdminControllerTest @Autowired constructor(
     private val mockMvc: MockMvc,
     private val repository: InMemoryDietPlanRepository,

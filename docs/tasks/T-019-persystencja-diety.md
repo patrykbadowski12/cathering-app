@@ -1,6 +1,6 @@
 # T-019 — Persystencja agregatu `Diet` (migracja + JPA)
 
-**Status:** TODO · **Etap:** A / E1 · **Kto:** Ty · **Zależy od:** T-018 · **ADR:** 0003, 0010, 0014
+**Status:** DONE · **Etap:** A / E1 · **Kto:** Ty · **Zależy od:** T-018 · **ADR:** 0003, 0010, 0014
 
 ## Cel
 Agregat `Diet` z wariantami zapisuje się w PostgreSQL i wraca w całości. Baza sama pilnuje tego, co da się wyrazić ograniczeniami.
@@ -12,11 +12,11 @@ Agregat `Diet` z wariantami zapisuje się w PostgreSQL i wraca w całości. Baza
 - **Encja JPA ≠ model domeny:** mapowanie w obie strony (jak `DietPlanEntity`), szczególnie przy kolekcji.
 
 ## Kryteria akceptacji
-- [ ] Nowa migracja w `module-diet` (konwencja nazw z ADR 0010) tworzy `diets` i `diet_variants` (bez ruszania `diet_plans`) z kluczami, indeksami i ograniczeniami (unikalny slug per tenant, unikalna kaloryczność per dieta, ceny i kcal > 0, poprawne stany).
-- [ ] Kolumny audytu w obu tabelach (jak w `diet_plans`).
-- [ ] Port `DietRepository` w domenie i implementacja w `infrastructure`: zapis, odczyt po id i tenancie, odczyt po slugu i tenancie, lista diet tenanta, sprawdzenie zajętości sluga.
-- [ ] Zapis zmienionego agregatu (np. dodany wariant, zmieniona cena) aktualizuje wiersze, a nie duplikuje ich.
-- [ ] Testy z Testcontainers (jak T-007):
+- [x] Nowa migracja w `module-diet` (konwencja nazw z ADR 0010) tworzy `diets` i `diet_variants` (bez ruszania `diet_plans`) z kluczami, indeksami i ograniczeniami (unikalny slug per tenant, unikalna kaloryczność per dieta, ceny i kcal > 0, poprawne stany).
+- [x] Kolumny audytu w obu tabelach (jak w `diet_plans`).
+- [x] Port `DietRepository` w domenie i implementacja w `infrastructure`: zapis, odczyt po id i tenancie, odczyt po slugu i tenancie, lista diet tenanta, sprawdzenie zajętości sluga.
+- [x] Zapis zmienionego agregatu (np. dodany wariant, zmieniona cena) aktualizuje wiersze, a nie duplikuje ich.
+- [x] Testy z Testcontainers (jak T-007):
   - zapis i odczyt diety z wariantami;
   - izolacja tenantów;
   - naruszenie unikalności sluga lub kaloryczności kończy się błędem bazy;
@@ -45,7 +45,7 @@ Do przeczytania przed kodowaniem lub w trakcie. Każdy temat masz w tym zadaniu 
 
 **3. `internal`, `private constructor` i `value class`**
 - `internal` = widoczne **w obrębie modułu Kotlina**, czyli kompilowanego razem zestawu plików (u nas: source set modułu Gradle), a **nie** w obrębie pakietu. Java nie ma odpowiednika; w bajtkodzie to `public` z „zmanglowaną” nazwą metody.
-- `DietVariant` ma `private constructor`, a warstwa `infrastructure` musi odtworzyć wariant z bazy z istniejącym id i stanem. Skoro `infrastructure` leży w tym samym module Gradle co `domain`, które narzędzie widoczności z tej sekcji pozwala to zrobić bez otwierania konstruktora dla całego świata?
+- `DietVariantAdminResponse` ma `private constructor`, a warstwa `infrastructure` musi odtworzyć wariant z bazy z istniejącym id i stanem. Skoro `infrastructure` leży w tym samym module Gradle co `domain`, które narzędzie widoczności z tej sekcji pozwala to zrobić bez otwierania konstruktora dla całego świata?
 - `DietId` to `data class`, a `DietVariantId` i `Money` to `@JvmInline value class`. `value class` w runtime zwykle jest samą wartością (`UUID`, `Long`), bez obiektu-opakowania, ale **boxuje się**, gdy jest nullable, użyta jako typ generyczny (np. `List<Money>`) albo jako interfejs (`Comparable<Money>`). Funkcje przyjmujące `value class` mają zmanglowane nazwy, więc Java (i część refleksji: JPA, starsze wersje Jacksona) słabo je widzi. Dlatego encja trzyma surowe `UUID`/`Long`, a mapowanie na typy domenowe robisz sam.
 
 Pytania próbne do tych tematów dostaniesz na życzenie po zrobieniu zadania.

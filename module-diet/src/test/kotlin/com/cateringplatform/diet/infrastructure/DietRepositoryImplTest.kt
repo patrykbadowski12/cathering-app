@@ -2,6 +2,7 @@ package com.cateringplatform.diet.infrastructure
 
 import com.cateringplatform.diet.JpaAuditingTestConfiguration
 import com.cateringplatform.diet.TestcontainersConfiguration
+import com.cateringplatform.diet.application.DietSlugAlreadyTakenException
 import com.cateringplatform.diet.domain.Diet
 import com.cateringplatform.diet.domain.DietId
 import com.cateringplatform.diet.domain.DietState
@@ -274,12 +275,12 @@ class DietRepositoryImplTest @Autowired constructor(
     inner class DatabaseConstraints {
 
         @Test
-        fun `should reject duplicated slug within tenant`() {
-            repository.save(createDiet("Keto"))
+        fun `should translate duplicated slug within tenant into domain-level exception`() {
             repository.save(createDiet("Keto"))
 
-            assertThatThrownBy { entityManager.flush() }
-                .hasStackTraceContaining("(tenant_id, slug)")
+            assertThatThrownBy { repository.save(createDiet("KETO!")) }
+                .isInstanceOf(DietSlugAlreadyTakenException::class.java)
+                .hasMessage("Slug 'keto' is already taken")
         }
 
         @Test
