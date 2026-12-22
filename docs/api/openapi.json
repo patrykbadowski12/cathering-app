@@ -13,6 +13,9 @@
   }, {
     "description" : "Diet plan management for the catering owner",
     "name" : "DietPlanAdmin"
+  }, {
+    "description" : "Diet management for the catering owner",
+    "name" : "DietAdmin"
   } ],
   "paths" : {
     "/api/v1/admin/diet-plans" : {
@@ -90,6 +93,481 @@
         "tags" : [ "DietPlanAdmin" ]
       }
     },
+    "/api/v1/admin/diets" : {
+      "get" : {
+        "operationId" : "getDiets",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/DietAdminResponse"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "List all diets of the tenant, including inactive ones",
+        "tags" : [ "DietAdmin" ]
+      },
+      "post" : {
+        "operationId" : "createDiet",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/CreateDietRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DietAdminResponse"
+                }
+              }
+            },
+            "description" : "Diet created"
+          },
+          "400" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description" : "Invalid request"
+          },
+          "409" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description" : "Slug derived from the name is already taken in the tenant (field error on `name`)"
+          }
+        },
+        "summary" : "Create a diet with its first variant",
+        "tags" : [ "DietAdmin" ]
+      }
+    },
+    "/api/v1/admin/diets/{dietId}" : {
+      "get" : {
+        "operationId" : "getDiet",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "dietId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DietAdminResponse"
+                }
+              }
+            },
+            "description" : "Diet"
+          },
+          "404" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description" : "Diet not found"
+          }
+        },
+        "summary" : "Get a diet with its variants",
+        "tags" : [ "DietAdmin" ]
+      },
+      "put" : {
+        "operationId" : "updateDiet",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "dietId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/UpdateDietRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DietAdminResponse"
+                }
+              }
+            },
+            "description" : "Diet updated"
+          },
+          "400" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description" : "Invalid request"
+          },
+          "404" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description" : "Diet not found"
+          }
+        },
+        "summary" : "Change name and description of a diet (the slug stays unchanged)",
+        "tags" : [ "DietAdmin" ]
+      }
+    },
+    "/api/v1/admin/diets/{dietId}/activate" : {
+      "post" : {
+        "operationId" : "activateDiet",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "dietId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DietAdminResponse"
+                }
+              }
+            },
+            "description" : "Diet activated"
+          },
+          "400" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description" : "Diet has no active variant"
+          },
+          "404" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description" : "Diet not found"
+          }
+        },
+        "summary" : "Activate a diet",
+        "tags" : [ "DietAdmin" ]
+      }
+    },
+    "/api/v1/admin/diets/{dietId}/deactivate" : {
+      "post" : {
+        "operationId" : "deactivateDiet",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "dietId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DietAdminResponse"
+                }
+              }
+            },
+            "description" : "Diet deactivated"
+          },
+          "404" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description" : "Diet not found"
+          }
+        },
+        "summary" : "Deactivate a diet",
+        "tags" : [ "DietAdmin" ]
+      }
+    },
+    "/api/v1/admin/diets/{dietId}/variants" : {
+      "post" : {
+        "operationId" : "addVariant",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "dietId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/DietVariantRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DietAdminResponse"
+                }
+              }
+            },
+            "description" : "Variant added, returns the whole diet"
+          },
+          "400" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description" : "Invalid request or a variant with this kcal already exists"
+          },
+          "404" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description" : "Diet not found"
+          }
+        },
+        "summary" : "Add a variant to a diet",
+        "tags" : [ "DietAdmin" ]
+      }
+    },
+    "/api/v1/admin/diets/{dietId}/variants/{variantId}" : {
+      "patch" : {
+        "operationId" : "changeVariantPrice",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "dietId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        }, {
+          "in" : "path",
+          "name" : "variantId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ChangeDietVariantPriceRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DietAdminResponse"
+                }
+              }
+            },
+            "description" : "Price changed, returns the whole diet"
+          },
+          "400" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description" : "Invalid request"
+          },
+          "404" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description" : "Diet or variant not found"
+          }
+        },
+        "summary" : "Change the price of a variant",
+        "tags" : [ "DietAdmin" ]
+      }
+    },
+    "/api/v1/admin/diets/{dietId}/variants/{variantId}/activate" : {
+      "post" : {
+        "operationId" : "activateVariant",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "dietId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        }, {
+          "in" : "path",
+          "name" : "variantId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DietAdminResponse"
+                }
+              }
+            },
+            "description" : "Variant activated, returns the whole diet"
+          },
+          "404" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description" : "Diet or variant not found"
+          }
+        },
+        "summary" : "Activate a variant",
+        "tags" : [ "DietAdmin" ]
+      }
+    },
+    "/api/v1/admin/diets/{dietId}/variants/{variantId}/deactivate" : {
+      "post" : {
+        "operationId" : "deactivateVariant",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "dietId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        }, {
+          "in" : "path",
+          "name" : "variantId",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DietAdminResponse"
+                }
+              }
+            },
+            "description" : "Variant deactivated, returns the whole diet"
+          },
+          "400" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description" : "The variant is the last active variant of an active diet"
+          },
+          "404" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description" : "Diet or variant not found"
+          }
+        },
+        "summary" : "Deactivate a variant",
+        "tags" : [ "DietAdmin" ]
+      }
+    },
     "/api/v1/shop/diet-plans" : {
       "get" : {
         "operationId" : "listShopDietPlans",
@@ -151,6 +629,18 @@
   },
   "components" : {
     "schemas" : {
+      "ChangeDietVariantPriceRequest" : {
+        "type" : "object",
+        "properties" : {
+          "price" : {
+            "type" : "integer",
+            "format" : "int64",
+            "description" : "Price per day in grosze (1 PLN = 100)",
+            "exclusiveMinimum" : 0
+          }
+        },
+        "required" : [ "price" ]
+      },
       "CreateDietPlanRequest" : {
         "type" : "object",
         "properties" : {
@@ -166,6 +656,58 @@
           }
         },
         "required" : [ "kcal", "name" ]
+      },
+      "CreateDietRequest" : {
+        "type" : "object",
+        "properties" : {
+          "description" : {
+            "type" : "string",
+            "maxLength" : 2000,
+            "minLength" : 0
+          },
+          "name" : {
+            "type" : "string",
+            "maxLength" : 200,
+            "minLength" : 0
+          },
+          "variant" : {
+            "oneOf" : [ {
+              "$ref" : "#/components/schemas/DietVariantRequest"
+            }, {
+              "type" : "null"
+            } ]
+          }
+        },
+        "required" : [ "description", "name", "variant" ]
+      },
+      "DietAdminResponse" : {
+        "type" : "object",
+        "properties" : {
+          "description" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "slug" : {
+            "type" : "string"
+          },
+          "state" : {
+            "type" : "string",
+            "enum" : [ "ACTIVE", "INACTIVE" ]
+          },
+          "variants" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/DietVariantAdminResponse"
+            }
+          }
+        },
+        "required" : [ "description", "id", "name", "slug", "state", "variants" ]
       },
       "DietPlanResponse" : {
         "type" : "object",
@@ -187,6 +729,47 @@
           }
         },
         "required" : [ "id", "kcal", "name", "state" ]
+      },
+      "DietVariantAdminResponse" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "kcal" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "price" : {
+            "type" : "integer",
+            "format" : "int64",
+            "description" : "Price per day in grosze (1 PLN = 100)"
+          },
+          "state" : {
+            "type" : "string",
+            "enum" : [ "ACTIVE", "INACTIVE" ]
+          }
+        },
+        "required" : [ "id", "kcal", "price", "state" ]
+      },
+      "DietVariantRequest" : {
+        "type" : "object",
+        "properties" : {
+          "kcal" : {
+            "type" : "integer",
+            "format" : "int32",
+            "exclusiveMinimum" : 0,
+            "maximum" : 9999
+          },
+          "price" : {
+            "type" : "integer",
+            "format" : "int64",
+            "description" : "Price per day in grosze (1 PLN = 100)",
+            "exclusiveMinimum" : 0
+          }
+        },
+        "required" : [ "kcal", "price" ]
       },
       "FieldViolation" : {
         "type" : "object",
@@ -227,6 +810,22 @@
             "type" : "string"
           }
         }
+      },
+      "UpdateDietRequest" : {
+        "type" : "object",
+        "properties" : {
+          "description" : {
+            "type" : "string",
+            "maxLength" : 2000,
+            "minLength" : 0
+          },
+          "name" : {
+            "type" : "string",
+            "maxLength" : 200,
+            "minLength" : 0
+          }
+        },
+        "required" : [ "description", "name" ]
       }
     }
   }

@@ -36,6 +36,144 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/diets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List all diets of the tenant, including inactive ones */
+        get: operations["getDiets"];
+        put?: never;
+        /** Create a diet with its first variant */
+        post: operations["createDiet"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/diets/{dietId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get a diet with its variants */
+        get: operations["getDiet"];
+        /** Change name and description of a diet (the slug stays unchanged) */
+        put: operations["updateDiet"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/diets/{dietId}/activate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Activate a diet */
+        post: operations["activateDiet"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/diets/{dietId}/deactivate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Deactivate a diet */
+        post: operations["deactivateDiet"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/diets/{dietId}/variants": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add a variant to a diet */
+        post: operations["addVariant"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/diets/{dietId}/variants/{variantId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Change the price of a variant */
+        patch: operations["changeVariantPrice"];
+        trace?: never;
+    };
+    "/api/v1/admin/diets/{dietId}/variants/{variantId}/activate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Activate a variant */
+        post: operations["activateVariant"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/diets/{dietId}/variants/{variantId}/deactivate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Deactivate a variant */
+        post: operations["deactivateVariant"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/shop/diet-plans": {
         parameters: {
             query?: never;
@@ -72,10 +210,32 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        ChangeDietVariantPriceRequest: {
+            /**
+             * Format: int64
+             * @description Price per day in grosze (1 PLN = 100)
+             */
+            price: number;
+        };
         CreateDietPlanRequest: {
             /** Format: int32 */
             kcal: number;
             name: string;
+        };
+        CreateDietRequest: {
+            description: string;
+            name: string;
+            variant: components["schemas"]["DietVariantRequest"] | null;
+        };
+        DietAdminResponse: {
+            description: string;
+            /** Format: uuid */
+            id: string;
+            name: string;
+            slug: string;
+            /** @enum {string} */
+            state: "ACTIVE" | "INACTIVE";
+            variants: components["schemas"]["DietVariantAdminResponse"][];
         };
         DietPlanResponse: {
             /** Format: uuid */
@@ -85,6 +245,28 @@ export interface components {
             name: string;
             /** @enum {string} */
             state: "ACTIVE" | "INACTIVE";
+        };
+        DietVariantAdminResponse: {
+            /** Format: uuid */
+            id: string;
+            /** Format: int32 */
+            kcal: number;
+            /**
+             * Format: int64
+             * @description Price per day in grosze (1 PLN = 100)
+             */
+            price: number;
+            /** @enum {string} */
+            state: "ACTIVE" | "INACTIVE";
+        };
+        DietVariantRequest: {
+            /** Format: int32 */
+            kcal: number;
+            /**
+             * Format: int64
+             * @description Price per day in grosze (1 PLN = 100)
+             */
+            price: number;
         };
         FieldViolation: {
             field: string;
@@ -99,6 +281,10 @@ export interface components {
             status?: number;
             title?: string;
             type?: string;
+        };
+        UpdateDietRequest: {
+            description: string;
+            name: string;
         };
     };
     responses: never;
@@ -163,6 +349,376 @@ export interface operations {
                 };
             };
             /** @description Diet plan not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetail"];
+                };
+            };
+        };
+    };
+    getDiets: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DietAdminResponse"][];
+                };
+            };
+        };
+    };
+    createDiet: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateDietRequest"];
+            };
+        };
+        responses: {
+            /** @description Diet created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DietAdminResponse"];
+                };
+            };
+            /** @description Invalid request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetail"];
+                };
+            };
+            /** @description Slug derived from the name is already taken in the tenant (field error on `name`) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetail"];
+                };
+            };
+        };
+    };
+    getDiet: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                dietId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Diet */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DietAdminResponse"];
+                };
+            };
+            /** @description Diet not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetail"];
+                };
+            };
+        };
+    };
+    updateDiet: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                dietId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateDietRequest"];
+            };
+        };
+        responses: {
+            /** @description Diet updated */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DietAdminResponse"];
+                };
+            };
+            /** @description Invalid request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetail"];
+                };
+            };
+            /** @description Diet not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetail"];
+                };
+            };
+        };
+    };
+    activateDiet: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                dietId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Diet activated */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DietAdminResponse"];
+                };
+            };
+            /** @description Diet has no active variant */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetail"];
+                };
+            };
+            /** @description Diet not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetail"];
+                };
+            };
+        };
+    };
+    deactivateDiet: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                dietId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Diet deactivated */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DietAdminResponse"];
+                };
+            };
+            /** @description Diet not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetail"];
+                };
+            };
+        };
+    };
+    addVariant: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                dietId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DietVariantRequest"];
+            };
+        };
+        responses: {
+            /** @description Variant added, returns the whole diet */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DietAdminResponse"];
+                };
+            };
+            /** @description Invalid request or a variant with this kcal already exists */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetail"];
+                };
+            };
+            /** @description Diet not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetail"];
+                };
+            };
+        };
+    };
+    changeVariantPrice: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                dietId: string;
+                variantId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChangeDietVariantPriceRequest"];
+            };
+        };
+        responses: {
+            /** @description Price changed, returns the whole diet */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DietAdminResponse"];
+                };
+            };
+            /** @description Invalid request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetail"];
+                };
+            };
+            /** @description Diet or variant not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetail"];
+                };
+            };
+        };
+    };
+    activateVariant: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                dietId: string;
+                variantId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Variant activated, returns the whole diet */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DietAdminResponse"];
+                };
+            };
+            /** @description Diet or variant not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetail"];
+                };
+            };
+        };
+    };
+    deactivateVariant: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                dietId: string;
+                variantId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Variant deactivated, returns the whole diet */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DietAdminResponse"];
+                };
+            };
+            /** @description The variant is the last active variant of an active diet */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetail"];
+                };
+            };
+            /** @description Diet or variant not found */
             404: {
                 headers: {
                     [name: string]: unknown;
