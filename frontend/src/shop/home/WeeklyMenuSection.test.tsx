@@ -2,6 +2,7 @@ import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { rememberDietSelection } from '@/features/diets/dietSelection'
 import type { ShopDiet } from '@/features/diets/shopDietsApi'
 import { WeeklyMenuSection } from '@/shop/home/WeeklyMenuSection'
 import { renderWithProviders } from '@/test/render'
@@ -71,5 +72,44 @@ describe('WeeklyMenuSection', () => {
       'true',
     )
     expect(Math.abs((await dayTotalKcal()) - 2000)).toBeLessThanOrEqual(30)
+  })
+
+  it('starts with the diet and kcal chosen last on a diet page', async () => {
+    rememberDietSelection({ slug: 'keto', kcal: 2000 })
+
+    renderSection()
+
+    expect(await screen.findByRole('button', { name: /Keto/ })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+    expect(Math.abs((await dayTotalKcal()) - 2000)).toBeLessThanOrEqual(30)
+  })
+
+  it('uses the kcal remembered for a diet chosen with the buttons', async () => {
+    const user = userEvent.setup()
+    rememberDietSelection({ slug: 'keto', kcal: 2000 })
+    rememberDietSelection({ slug: 'sport' })
+    renderSection()
+    expect(await screen.findByRole('button', { name: /Sport/ })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+
+    await user.click(screen.getByRole('button', { name: /Keto/ }))
+
+    expect(Math.abs((await dayTotalKcal()) - 2000)).toBeLessThanOrEqual(30)
+  })
+
+  it('prefers the diet from the link over the remembered one', async () => {
+    rememberDietSelection({ slug: 'keto', kcal: 2000 })
+
+    renderSection('/?dieta=sport')
+
+    expect(await screen.findByRole('button', { name: /Sport/ })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+    expect(Math.abs((await dayTotalKcal()) - 2500)).toBeLessThanOrEqual(30)
   })
 })

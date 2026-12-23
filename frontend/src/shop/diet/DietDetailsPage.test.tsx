@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
 import { Route, Routes, useLocation } from 'react-router'
 import { describe, expect, it } from 'vitest'
+import { rememberDietSelection, rememberedKcal } from '@/features/diets/dietSelection'
 import type { ShopDiet } from '@/features/diets/shopDietsApi'
 import { DietDetailsPage } from '@/shop/diet/DietDetailsPage'
 import { renderWithProviders } from '@/test/render'
@@ -77,6 +78,7 @@ describe('DietDetailsPage', () => {
     expect(screen.getByRole('radio', { name: '2000 kcal' })).toBeChecked()
     expect(price()).toBe('69,90 zł')
     expect(screen.getByTestId('location')).toHaveTextContent('/diety/keto?kcal=2000')
+    expect(rememberedKcal('keto')).toBe(2000)
     expect(screen.getByRole('link', { name: 'Zobacz jadłospis' })).toHaveAttribute(
       'href',
       '/?dieta=keto&kcal=2000#jadlospis',
@@ -88,6 +90,24 @@ describe('DietDetailsPage', () => {
 
     expect(await screen.findByRole('radio', { name: '2000 kcal' })).toBeChecked()
     expect(price()).toBe('69,90 zł')
+  })
+
+  it('comes back to the kcal chosen earlier for this diet', async () => {
+    rememberDietSelection({ slug: 'keto', kcal: 2000 })
+    rememberDietSelection({ slug: 'sport', kcal: 2500 })
+
+    renderPage('/diety/keto')
+
+    expect(await screen.findByRole('radio', { name: '2000 kcal' })).toBeChecked()
+    expect(price()).toBe('69,90 zł')
+  })
+
+  it('prefers kcal from the address over the remembered one', async () => {
+    rememberDietSelection({ slug: 'keto', kcal: 2000 })
+
+    renderPage('/diety/keto?kcal=1500')
+
+    expect(await screen.findByRole('radio', { name: '1500 kcal' })).toBeChecked()
   })
 
   it('falls back to the first variant for unknown kcal in the address', async () => {
