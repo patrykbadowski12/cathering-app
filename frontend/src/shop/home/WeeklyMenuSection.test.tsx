@@ -2,14 +2,29 @@ import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import type { DietPlan } from '@/features/diet-plans/dietPlansApi'
+import type { ShopDiet } from '@/features/diets/shopDietsApi'
 import { WeeklyMenuSection } from '@/shop/home/WeeklyMenuSection'
 import { renderWithProviders } from '@/test/render'
 import { server } from '@/test/server'
 
-const dietPlans: DietPlan[] = [
-  { id: 'keto-id', name: 'Keto', kcal: 1500, state: 'ACTIVE' },
-  { id: 'sport-id', name: 'Sport', kcal: 2500, state: 'ACTIVE' },
+const diets: ShopDiet[] = [
+  {
+    slug: 'keto',
+    name: 'Keto',
+    description: 'Low carb',
+    priceFrom: 5990,
+    variants: [
+      { id: 'keto-1500', kcal: 1500, price: 5990 },
+      { id: 'keto-2000', kcal: 2000, price: 6990 },
+    ],
+  },
+  {
+    slug: 'sport',
+    name: 'Sport',
+    description: 'High protein',
+    priceFrom: 7990,
+    variants: [{ id: 'sport-2500', kcal: 2500, price: 7990 }],
+  },
 ]
 
 function renderSection(route = '/') {
@@ -25,10 +40,10 @@ async function dayTotalKcal(): Promise<number> {
 describe('WeeklyMenuSection', () => {
   beforeEach(() => {
     window.HTMLElement.prototype.scrollIntoView = vi.fn()
-    server.use(http.get('/api/v1/shop/diet-plans', () => HttpResponse.json(dietPlans)))
+    server.use(http.get('/api/v1/shop/diets', () => HttpResponse.json(diets)))
   })
 
-  it('selects the first diet by default', async () => {
+  it('selects the first diet and its lowest kcal variant by default', async () => {
     renderSection()
 
     expect(await screen.findByRole('button', { name: /Keto/ })).toHaveAttribute(
@@ -48,12 +63,13 @@ describe('WeeklyMenuSection', () => {
     expect(Math.abs((await dayTotalKcal()) - 2500)).toBeLessThanOrEqual(30)
   })
 
-  it('opens with the diet from the link', async () => {
-    renderSection('/?dieta=sport-id#jadlospis')
+  it('opens with the diet and kcal from the link', async () => {
+    renderSection('/?dieta=keto&kcal=2000#jadlospis')
 
-    expect(await screen.findByRole('button', { name: /Sport/ })).toHaveAttribute(
+    expect(await screen.findByRole('button', { name: /Keto/ })).toHaveAttribute(
       'aria-pressed',
       'true',
     )
+    expect(Math.abs((await dayTotalKcal()) - 2000)).toBeLessThanOrEqual(30)
   })
 })

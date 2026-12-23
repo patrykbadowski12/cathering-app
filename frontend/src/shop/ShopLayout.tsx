@@ -1,10 +1,10 @@
-import { Outlet } from 'react-router'
+import { Link, Outlet, ScrollRestoration } from 'react-router'
 import { Logo } from '@/components/Logo'
 
 const navigation = [
-  { href: '#diety', label: 'Diety' },
-  { href: '#jadlospis', label: 'Jadłospis' },
-  { href: '#jak-to-dziala', label: 'Jak to działa' },
+  { href: '/#diety', label: 'Diety' },
+  { href: '/#jadlospis', label: 'Jadłospis' },
+  { href: '/#jak-to-dziala', label: 'Jak to działa' },
 ]
 
 export function ShopLayout() {
@@ -18,23 +18,24 @@ export function ShopLayout() {
             className="flex items-center gap-6 text-sm font-medium"
           >
             {navigation.map((item) => (
-              <a
+              <Link
                 key={item.href}
-                href={item.href}
+                to={item.href}
                 className="hidden text-slate-600 transition hover:text-brand sm:inline"
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
-            <a
-              href="#diety"
+            <Link
+              to="/#diety"
               className="rounded-full bg-brand px-4 py-2 text-brand-foreground transition hover:bg-brand-strong"
             >
               Wybierz dietę
-            </a>
+            </Link>
           </nav>
         </div>
       </header>
+      <ScrollRestoration />
       <main className="flex-1">
         <Outlet />
       </main>
