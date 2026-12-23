@@ -3,6 +3,7 @@ package com.cateringplatform.diet.web
 import com.cateringplatform.diet.application.DietNotFoundException
 import com.cateringplatform.diet.application.DietPlanNotFoundException
 import com.cateringplatform.diet.application.DietSlugAlreadyTakenException
+import com.cateringplatform.diet.application.ShopDietNotFoundException
 import com.cateringplatform.diet.domain.DietVariantNotFoundException
 import com.cateringplatform.shared.error.FieldViolation
 import org.springframework.core.Ordered
@@ -21,6 +22,9 @@ class DietExceptionHandler {
 
     @ExceptionHandler(DietNotFoundException::class)
     fun handleDietNotFound(ex: DietNotFoundException): ProblemDetail = notFound(ex)
+
+    @ExceptionHandler(ShopDietNotFoundException::class)
+    fun handleShopDietNotFound(ex: ShopDietNotFoundException): ProblemDetail = notFound(ex)
 
     @ExceptionHandler(DietVariantNotFoundException::class)
     fun handleDietVariantNotFound(ex: DietVariantNotFoundException): ProblemDetail = notFound(ex)

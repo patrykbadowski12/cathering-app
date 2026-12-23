@@ -206,6 +206,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/shop/diets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List active diets with their active variants, sorted by name */
+        get: operations["listDiets"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/shop/diets/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get an active diet by its slug */
+        get: operations["getDiet_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -246,6 +280,17 @@ export interface components {
             /** @enum {string} */
             state: "ACTIVE" | "INACTIVE";
         };
+        DietShopResponse: {
+            description: string;
+            name: string;
+            /**
+             * Format: int64
+             * @description Lowest price per day among the variants, in grosze (1 PLN = 100)
+             */
+            priceFrom: number;
+            slug: string;
+            variants: components["schemas"]["DietVariantShopResponse"][];
+        };
         DietVariantAdminResponse: {
             /** Format: uuid */
             id: string;
@@ -260,6 +305,17 @@ export interface components {
             state: "ACTIVE" | "INACTIVE";
         };
         DietVariantRequest: {
+            /** Format: int32 */
+            kcal: number;
+            /**
+             * Format: int64
+             * @description Price per day in grosze (1 PLN = 100)
+             */
+            price: number;
+        };
+        DietVariantShopResponse: {
+            /** Format: uuid */
+            id: string;
             /** Format: int32 */
             kcal: number;
             /**
@@ -770,6 +826,57 @@ export interface operations {
                 };
             };
             /** @description Diet plan not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetail"];
+                };
+            };
+        };
+    };
+    listDiets: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DietShopResponse"][];
+                };
+            };
+        };
+    };
+    getDiet_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Diet */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DietShopResponse"];
+                };
+            };
+            /** @description Diet does not exist or is inactive */
             404: {
                 headers: {
                     [name: string]: unknown;

@@ -11,7 +11,9 @@ import com.cateringplatform.diet.application.DeactivateDietVariantUseCase
 import com.cateringplatform.diet.application.GetDietPlanUseCase
 import com.cateringplatform.diet.application.GetDietUseCase
 import com.cateringplatform.diet.application.GetDietsUseCase
+import com.cateringplatform.diet.application.GetShopDietUseCase
 import com.cateringplatform.diet.application.ListDietPlanUseCase
+import com.cateringplatform.diet.application.ListShopDietsUseCase
 import com.cateringplatform.diet.application.UpdateDietUseCase
 import com.cateringplatform.diet.domain.DietPlanRepository
 import com.cateringplatform.diet.domain.DietRepository
@@ -47,4 +49,8 @@ class DietModuleConfig {
     @Bean fun activateDietVariantUseCase(repository: DietRepository) = ActivateDietVariantUseCase(repository)
 
     @Bean fun deactivateDietVariantUseCase(repository: DietRepository) = DeactivateDietVariantUseCase(repository)
+
+    @Bean fun listShopDietsUseCase(repository: DietRepository) = ListShopDietsUseCase(repository)
+
+    @Bean fun getShopDietUseCase(repository: DietRepository) = GetShopDietUseCase(repository)
 }

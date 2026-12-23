@@ -14,6 +14,9 @@
     "description" : "Diet plan management for the catering owner",
     "name" : "DietPlanAdmin"
   }, {
+    "description" : "Diets offered to customers",
+    "name" : "DietShop"
+  }, {
     "description" : "Diet management for the catering owner",
     "name" : "DietAdmin"
   } ],
@@ -625,6 +628,65 @@
         },
         "tags" : [ "DietPlanShop" ]
       }
+    },
+    "/api/v1/shop/diets" : {
+      "get" : {
+        "operationId" : "listDiets",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/DietShopResponse"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "List active diets with their active variants, sorted by name",
+        "tags" : [ "DietShop" ]
+      }
+    },
+    "/api/v1/shop/diets/{slug}" : {
+      "get" : {
+        "operationId" : "getDiet_1",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "slug",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DietShopResponse"
+                }
+              }
+            },
+            "description" : "Diet"
+          },
+          "404" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description" : "Diet does not exist or is inactive"
+          }
+        },
+        "summary" : "Get an active diet by its slug",
+        "tags" : [ "DietShop" ]
+      }
     }
   },
   "components" : {
@@ -730,6 +792,32 @@
         },
         "required" : [ "id", "kcal", "name", "state" ]
       },
+      "DietShopResponse" : {
+        "type" : "object",
+        "properties" : {
+          "description" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "priceFrom" : {
+            "type" : "integer",
+            "format" : "int64",
+            "description" : "Lowest price per day among the variants, in grosze (1 PLN = 100)"
+          },
+          "slug" : {
+            "type" : "string"
+          },
+          "variants" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/DietVariantShopResponse"
+            }
+          }
+        },
+        "required" : [ "description", "name", "priceFrom", "slug", "variants" ]
+      },
       "DietVariantAdminResponse" : {
         "type" : "object",
         "properties" : {
@@ -770,6 +858,25 @@
           }
         },
         "required" : [ "kcal", "price" ]
+      },
+      "DietVariantShopResponse" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "kcal" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "price" : {
+            "type" : "integer",
+            "format" : "int64",
+            "description" : "Price per day in grosze (1 PLN = 100)"
+          }
+        },
+        "required" : [ "id", "kcal", "price" ]
       },
       "FieldViolation" : {
         "type" : "object",

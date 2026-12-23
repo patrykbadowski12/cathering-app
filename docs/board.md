@@ -35,7 +35,7 @@ Cel: dieta z wariantami kalorycznymi i ceną zastępuje `DietPlan`; sklep pokazu
 | [T-018](tasks/T-018-agregat-diety.md) | Agregat `Diet` z wariantami i `Money` (domena) | Ty | DONE | — |
 | [T-019](tasks/T-019-persystencja-diety.md) | Persystencja agregatu `Diet` (migracja + JPA) | Ty | DONE | T-018 |
 | [T-020](tasks/T-020-api-panelu-diety.md) | API panelu: zarządzanie dietami i wariantami | Ty | DONE | T-019 |
-| [T-021](tasks/T-021-api-sklepu-diety.md) | API sklepu: aktywne diety i szczegóły po slugu | Ty | TODO | T-019 |
+| [T-021](tasks/T-021-api-sklepu-diety.md) | API sklepu: aktywne diety i szczegóły po slugu | Ty | REVIEW | T-019 |
 | [T-022](tasks/T-022-sklep-diety-i-szczegoly.md) | Sklep: karty diet z ceną i strona szczegółów | Claude | TODO | T-021 |
 | [T-023](tasks/T-023-panel-zarzadzanie-dietami.md) | Panel: zarządzanie dietami i wariantami | Claude | TODO | T-020 |
 | [T-024](tasks/T-024-usuniecie-diet-plan.md) | Usunięcie starego modelu `DietPlan` | Ty | TODO | T-022, T-023 |
