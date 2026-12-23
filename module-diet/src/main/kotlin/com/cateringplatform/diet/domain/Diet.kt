@@ -27,6 +27,14 @@ class Diet internal constructor(
     val dietVariants: List<DietVariant>
         get() = _dietVariants.toList()
 
+    val activeVariants: List<DietVariant>
+        get() = _dietVariants.filter { it.state == DietState.ACTIVE }
+
+    val isVisibleInShop: Boolean
+        get() = state == DietState.ACTIVE
+
+    fun lowestActivePrice(): Money? = activeVariants.minOfOrNull { it.price }
+
     companion object {
         const val MAX_NAME_LENGTH = 200
         const val MAX_DESCRIPTION_LENGTH = 2000

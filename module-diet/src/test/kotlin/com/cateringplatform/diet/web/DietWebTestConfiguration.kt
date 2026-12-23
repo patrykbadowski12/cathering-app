@@ -11,9 +11,11 @@ import com.cateringplatform.diet.application.DeactivateDietVariantUseCase
 import com.cateringplatform.diet.application.GetDietPlanUseCase
 import com.cateringplatform.diet.application.GetDietUseCase
 import com.cateringplatform.diet.application.GetDietsUseCase
+import com.cateringplatform.diet.application.GetShopDietUseCase
 import com.cateringplatform.diet.application.InMemoryDietPlanRepository
 import com.cateringplatform.diet.application.InMemoryDietRepository
 import com.cateringplatform.diet.application.ListDietPlanUseCase
+import com.cateringplatform.diet.application.ListShopDietsUseCase
 import com.cateringplatform.diet.application.UpdateDietUseCase
 import org.springframework.boot.test.context.TestConfiguration
 import org.springframework.context.annotation.Bean
@@ -64,4 +66,10 @@ class DietWebTestConfiguration {
 
     @Bean
     fun deactivateDietVariantUseCase(repository: InMemoryDietRepository) = DeactivateDietVariantUseCase(repository)
+
+    @Bean
+    fun listShopDietsUseCase(repository: InMemoryDietRepository) = ListShopDietsUseCase(repository)
+
+    @Bean
+    fun getShopDietUseCase(repository: InMemoryDietRepository) = GetShopDietUseCase(repository)
 }

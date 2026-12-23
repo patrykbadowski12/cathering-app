@@ -378,4 +378,50 @@ class DietTest {
             assertThat(diet.dietVariants).hasSize(1)
         }
     }
+
+    @Nested
+    inner class ShopView {
+
+        @Test
+        fun `active diet is visible in shop`() {
+            assertThat(createDiet().isVisibleInShop).isTrue()
+        }
+
+        @Test
+        fun `inactive diet is hidden from shop`() {
+            val diet = createDiet().apply { deactivate() }
+
+            assertThat(diet.isVisibleInShop).isFalse()
+        }
+
+        @Test
+        fun `exposes only active variants`() {
+            val diet = createDiet(kcal = 1500).apply {
+                addVariant(kcal = 2000, price = Money(6990))
+                addVariant(kcal = 2500, price = Money(7990))
+            }
+            diet.deactivateVariant(diet.variant(2000).id)
+
+            assertThat(diet.activeVariants).extracting("kcal").containsExactlyInAnyOrder(1500, 2500)
+        }
+
+        @Test
+        fun `lowest price takes only active variants into account`() {
+            val diet = createDiet(kcal = 1500, price = Money(4990)).apply {
+                addVariant(kcal = 2000, price = Money(6990))
+                addVariant(kcal = 2500, price = Money(5990))
+            }
+            diet.deactivateVariant(diet.variant(1500).id)
+
+            assertThat(diet.lowestActivePrice()).isEqualTo(Money(5990))
+        }
+
+        @Test
+        fun `lowest price is absent when no variant is active`() {
+            val diet = createDiet(kcal = 1500).apply { deactivate() }
+            diet.deactivateVariant(diet.variant(1500).id)
+
+            assertThat(diet.lowestActivePrice()).isNull()
+        }
+    }
 }
