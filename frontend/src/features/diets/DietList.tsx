@@ -1,17 +1,17 @@
 import { CircleAlert, Salad } from 'lucide-react'
-import { DietPlanCard } from '@/features/diet-plans/DietPlanCard'
-import { useDietPlans } from '@/features/diet-plans/useDietPlans'
+import { DietCard } from '@/features/diets/DietCard'
+import { useShopDiets } from '@/features/diets/useShopDiets'
 
 const gridClassName = 'grid gap-6 sm:grid-cols-2 lg:grid-cols-3'
 
-export function DietPlanList() {
-  const { data: dietPlans, isPending, isError, refetch } = useDietPlans()
+export function DietList() {
+  const { data: diets, isPending, isError, refetch } = useShopDiets()
 
   if (isPending) {
     return (
       <ul aria-busy="true" aria-label="Ładowanie diet" className={gridClassName}>
         {[1, 2, 3].map((placeholder) => (
-          <li key={placeholder} className="h-44 animate-pulse rounded-2xl bg-slate-100" />
+          <li key={placeholder} className="h-72 animate-pulse rounded-2xl bg-slate-100" />
         ))}
       </ul>
     )
@@ -38,7 +38,7 @@ export function DietPlanList() {
     )
   }
 
-  if (dietPlans.length === 0) {
+  if (diets.length === 0) {
     return (
       <div className="flex flex-col items-center rounded-2xl border border-dashed border-slate-300 px-6 py-12 text-center">
         <Salad aria-hidden className="size-8 text-brand" />
@@ -49,9 +49,9 @@ export function DietPlanList() {
 
   return (
     <ul className={gridClassName}>
-      {dietPlans.map((dietPlan, index) => (
-        <li key={dietPlan.id}>
-          <DietPlanCard dietPlan={dietPlan} index={index} />
+      {diets.map((diet, index) => (
+        <li key={diet.slug}>
+          <DietCard diet={diet} index={index} />
         </li>
       ))}
     </ul>

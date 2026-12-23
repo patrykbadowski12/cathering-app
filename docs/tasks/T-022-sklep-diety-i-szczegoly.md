@@ -1,6 +1,6 @@
 # T-022 — Sklep: karty diet z ceną i strona szczegółów diety
 
-**Status:** TODO · **Etap:** A / E1 · **Kto:** Claude · **Zależy od:** T-021 · **ADR:** 0011, 0012, 0014
+**Status:** REVIEW · **Etap:** A / E1 · **Kto:** Claude · **Zależy od:** T-021 · **ADR:** 0011, 0012, 0014
 
 ## Cel
 Klient widzi jedną kartę na dietę z ceną „od X zł/dzień” i wchodzi w szczegóły diety, gdzie wybiera kaloryczność i widzi cenę wybranego wariantu.

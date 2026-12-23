@@ -1,4 +1,4 @@
-import { DietPlanList } from '@/features/diet-plans/DietPlanList'
+import { DietList } from '@/features/diets/DietList'
 import { HeroSection } from '@/shop/home/HeroSection'
 import { HowItWorksSection } from '@/shop/home/HowItWorksSection'
 import { WeeklyMenuSection } from '@/shop/home/WeeklyMenuSection'
@@ -15,7 +15,7 @@ export function HomePage() {
           </p>
         </div>
         <div className="mt-10">
-          <DietPlanList />
+          <DietList />
         </div>
       </section>
       <WeeklyMenuSection />

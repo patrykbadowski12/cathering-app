@@ -1,29 +1,41 @@
 import { useEffect, useRef } from 'react'
 import { useLocation, useSearchParams } from 'react-router'
-import { useDietPlans } from '@/features/diet-plans/useDietPlans'
-import { DIET_SEARCH_PARAM, MENU_SECTION_ID } from '@/features/menu/menuLink'
+import type { ShopDiet } from '@/features/diets/shopDietsApi'
+import { useShopDiets } from '@/features/diets/useShopDiets'
+import type { MenuDiet } from '@/features/menu/menuApi'
+import { DIET_SEARCH_PARAM, KCAL_SEARCH_PARAM, MENU_SECTION_ID } from '@/features/menu/menuLink'
 import { WeeklyMenu } from '@/features/menu/WeeklyMenu'
 
+function toMenuDiet(diet: ShopDiet | undefined, kcalParam: string | null): MenuDiet | undefined {
+  if (!diet) {
+    return undefined
+  }
+  const variant =
+    diet.variants.find((candidate) => String(candidate.kcal) === kcalParam) ?? diet.variants[0]
+  return variant && { id: diet.slug, name: diet.name, kcal: variant.kcal }
+}
+
 export function WeeklyMenuSection() {
-  const { data: dietPlans, isPending: dietPlansPending } = useDietPlans()
+  const { data: diets, isPending: dietsPending } = useShopDiets()
   const [searchParams, setSearchParams] = useSearchParams()
   const location = useLocation()
   const sectionRef = useRef<HTMLElement>(null)
 
-  const selectedDietId = searchParams.get(DIET_SEARCH_PARAM)
-  const selectedDiet =
-    dietPlans?.find((dietPlan) => dietPlan.id === selectedDietId) ?? dietPlans?.[0]
+  const selectedSlug = searchParams.get(DIET_SEARCH_PARAM)
+  const selectedDiet = diets?.find((diet) => diet.slug === selectedSlug) ?? diets?.[0]
+  const menuDiet = toMenuDiet(selectedDiet, searchParams.get(KCAL_SEARCH_PARAM))
 
   useEffect(() => {
-    if (!dietPlansPending && location.hash === `#${MENU_SECTION_ID}`) {
+    if (!dietsPending && location.hash === `#${MENU_SECTION_ID}`) {
       sectionRef.current?.scrollIntoView()
     }
-  }, [location.key, location.hash, dietPlansPending])
+  }, [location.key, location.hash, dietsPending])
 
-  function selectDiet(dietId: string) {
+  function selectDiet(slug: string) {
     setSearchParams(
       (params) => {
-        params.set(DIET_SEARCH_PARAM, dietId)
+        params.set(DIET_SEARCH_PARAM, slug)
+        params.delete(KCAL_SEARCH_PARAM)
         return params
       },
       { replace: true, preventScrollReset: true },
@@ -40,33 +52,33 @@ export function WeeklyMenuSection() {
             nigdy się nie znudziło.
           </p>
         </div>
-        {dietPlans && dietPlans.length > 0 && (
+        {diets && diets.length > 0 && (
           <div role="group" aria-label="Wybór diety" className="mt-8 flex flex-wrap gap-2">
-            {dietPlans.map((dietPlan) => {
-              const selected = dietPlan.id === selectedDiet?.id
+            {diets.map((diet) => {
+              const selected = diet.slug === selectedDiet?.slug
               return (
                 <button
-                  key={dietPlan.id}
+                  key={diet.slug}
                   type="button"
                   aria-pressed={selected}
-                  onClick={() => selectDiet(dietPlan.id)}
+                  onClick={() => selectDiet(diet.slug)}
                   className={`rounded-full px-4 py-2 text-sm font-medium transition ${
                     selected
                       ? 'bg-brand text-brand-foreground shadow-sm'
                       : 'bg-white text-slate-700 ring-1 ring-slate-300 hover:ring-brand'
                   }`}
                 >
-                  {dietPlan.name}
-                  <span className={selected ? 'ml-1.5 opacity-80' : 'ml-1.5 text-slate-400'}>
-                    {dietPlan.kcal} kcal
-                  </span>
+                  {diet.name}
+                  {selected && menuDiet && (
+                    <span className="ml-1.5 opacity-80">{menuDiet.kcal} kcal</span>
+                  )}
                 </button>
               )
             })}
           </div>
         )}
         <div className="mt-6">
-          <WeeklyMenu diet={selectedDiet} />
+          <WeeklyMenu diet={menuDiet} />
         </div>
       </div>
     </section>
