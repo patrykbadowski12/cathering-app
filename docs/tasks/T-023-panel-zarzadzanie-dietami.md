@@ -1,6 +1,6 @@
 # T-023 — Panel: zarządzanie dietami i wariantami
 
-**Status:** TODO · **Etap:** A / E1 · **Kto:** Claude · **Zależy od:** T-020 · **ADR:** 0011, 0012, 0014
+**Status:** REVIEW · **Etap:** A / E1 · **Kto:** Claude · **Zależy od:** T-020 · **ADR:** 0011, 0012, 0014
 
 ## Cel
 Właściciel w `/admin/diety` tworzy dietę z wariantami, edytuje ją i włącza/wyłącza diety i warianty, a błędy z API widzi przy właściwych polach.

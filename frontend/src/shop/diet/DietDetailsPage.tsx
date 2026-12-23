@@ -1,7 +1,9 @@
 import { ArrowLeft, CalendarDays, CircleAlert, Flame, MessageCircle } from 'lucide-react'
+import { useEffect } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
 import { ApiError } from '@/api/apiError'
 import { formatPrice } from '@/features/diets/dietFormat'
+import { rememberDietSelection, rememberedKcal } from '@/features/diets/dietSelection'
 import type { ShopDiet, ShopDietVariant } from '@/features/diets/shopDietsApi'
 import { useShopDiet } from '@/features/diets/useShopDiets'
 import { KCAL_SEARCH_PARAM, menuLinkFor } from '@/features/menu/menuLink'
@@ -62,12 +64,19 @@ function DietNotFound() {
 }
 
 function selectedVariantOf(diet: ShopDiet, kcalParam: string | null): ShopDietVariant | undefined {
-  return diet.variants.find((variant) => String(variant.kcal) === kcalParam) ?? diet.variants[0]
+  const byKcal = (kcal: string | number | null | undefined) =>
+    diet.variants.find((variant) => String(variant.kcal) === String(kcal))
+  return byKcal(kcalParam) ?? byKcal(rememberedKcal(diet.slug)) ?? diet.variants[0]
 }
 
 function DietDetails({ diet }: { diet: ShopDiet }) {
   const [searchParams, setSearchParams] = useSearchParams()
   const selectedVariant = selectedVariantOf(diet, searchParams.get(KCAL_SEARCH_PARAM))
+  const selectedKcal = selectedVariant?.kcal
+
+  useEffect(() => {
+    rememberDietSelection({ slug: diet.slug, kcal: selectedKcal })
+  }, [diet.slug, selectedKcal])
 
   function selectVariant(variant: ShopDietVariant) {
     setSearchParams(

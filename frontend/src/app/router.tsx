@@ -16,8 +16,22 @@ export const router = createBrowserRouter([
       {
         path: 'diety',
         lazy: async () => {
-          const { DietPlansAdminPage } = await import('@/admin/DietPlansAdminPage')
-          return { Component: DietPlansAdminPage }
+          const { DietsAdminPage } = await import('@/admin/diets/DietsAdminPage')
+          return { Component: DietsAdminPage }
+        },
+      },
+      {
+        path: 'diety/nowa',
+        lazy: async () => {
+          const { NewDietPage } = await import('@/admin/diets/NewDietPage')
+          return { Component: NewDietPage }
+        },
+      },
+      {
+        path: 'diety/:dietId',
+        lazy: async () => {
+          const { EditDietPage } = await import('@/admin/diets/EditDietPage')
+          return { Component: EditDietPage }
         },
       },
       { path: '*', element: <Navigate to="diety" replace /> },

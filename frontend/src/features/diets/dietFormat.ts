@@ -15,3 +15,18 @@ export function formatKcalRange(variants: ShopDietVariant[]): string {
   const max = Math.max(...kcal)
   return min === max ? `${min} kcal` : `${min}–${max} kcal`
 }
+
+const PRICE_PATTERN = /^(\d{1,7})(?:[.,](\d{1,2}))?$/
+
+export function parsePriceToGrosze(text: string): number | null {
+  const match = PRICE_PATTERN.exec(text.replace(/\s/g, '').replace(/zł$/i, ''))
+  if (!match) {
+    return null
+  }
+  const [, zloty = '0', fraction = ''] = match
+  return Number(zloty) * 100 + Number(fraction.padEnd(2, '0'))
+}
+
+export function formatPriceInput(grosze: number): string {
+  return (grosze / 100).toFixed(2).replace('.', ',')
+}

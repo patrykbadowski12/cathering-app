@@ -1,5 +1,10 @@
 import { useEffect, useRef } from 'react'
 import { useLocation, useSearchParams } from 'react-router'
+import {
+  rememberDietSelection,
+  rememberedDietSlug,
+  rememberedKcal,
+} from '@/features/diets/dietSelection'
 import type { ShopDiet } from '@/features/diets/shopDietsApi'
 import { useShopDiets } from '@/features/diets/useShopDiets'
 import type { MenuDiet } from '@/features/menu/menuApi'
@@ -21,9 +26,13 @@ export function WeeklyMenuSection() {
   const location = useLocation()
   const sectionRef = useRef<HTMLElement>(null)
 
-  const selectedSlug = searchParams.get(DIET_SEARCH_PARAM)
+  const selectedSlug = searchParams.get(DIET_SEARCH_PARAM) ?? rememberedDietSlug()
   const selectedDiet = diets?.find((diet) => diet.slug === selectedSlug) ?? diets?.[0]
-  const menuDiet = toMenuDiet(selectedDiet, searchParams.get(KCAL_SEARCH_PARAM))
+  const savedKcal = selectedDiet && rememberedKcal(selectedDiet.slug)
+  const menuDiet = toMenuDiet(
+    selectedDiet,
+    searchParams.get(KCAL_SEARCH_PARAM) ?? (savedKcal === undefined ? null : String(savedKcal)),
+  )
 
   useEffect(() => {
     if (!dietsPending && location.hash === `#${MENU_SECTION_ID}`) {
@@ -32,6 +41,7 @@ export function WeeklyMenuSection() {
   }, [location.key, location.hash, dietsPending])
 
   function selectDiet(slug: string) {
+    rememberDietSelection({ slug })
     setSearchParams(
       (params) => {
         params.set(DIET_SEARCH_PARAM, slug)
