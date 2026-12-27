@@ -12,11 +12,11 @@ Każdy push i PR do `main` automatycznie buduje backend i frontend oraz uruchami
 - Ochrona gałęzi (branch protection): wymagane checki przed merge.
 
 ## Kryteria akceptacji
-- [ ] Workflow w `.github/workflows/` uruchamia się na PR i na push do `main`.
-- [ ] Backend: `./gradlew check` (kompilacja, ktlint, testy z Testcontainers, ArchUnit, test kontraktu OpenAPI).
-- [ ] Frontend: `npm ci`, `typecheck`, `lint`, `format:check`, `test`, `build`.
-- [ ] Frontend sprawdza, czy wygenerowany klient API jest aktualny: `api:generate`, a potem brak zmian w `git diff`.
-- [ ] Backend i frontend jako osobne joby, równolegle.
+- [x] Workflow w `.github/workflows/` uruchamia się na PR i na push do `main`.
+- [x] Backend: `./gradlew check` (kompilacja, ktlint, testy z Testcontainers, ArchUnit, test kontraktu OpenAPI).
+- [x] Frontend: `npm ci`, `typecheck`, `lint`, `format:check`, `test`, `build`.
+- [x] Frontend sprawdza, czy wygenerowany klient API jest aktualny: `api:generate`, a potem brak zmian w `git diff`.
+- [x] Backend i frontend jako osobne joby, równolegle.
 - [ ] Cache Gradle i npm; drugi przebieg jest wyraźnie szybszy od pierwszego.
 - [ ] `main` chroniony: merge tylko przy zielonych checkach.
 
