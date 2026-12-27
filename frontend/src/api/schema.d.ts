@@ -74,6 +74,41 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/diets/{dietId}/menu": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get menu days of a diet in a date range (both ends inclusive, at most 31 days) */
+        get: operations["getMenu"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/diets/{dietId}/menu/{date}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Create or replace the menu of a day */
+        put: operations["saveMenuDay"];
+        post?: never;
+        /** Delete the menu of a day */
+        delete: operations["deleteMenuDay"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/diets/{dietId}/variants": {
         parameters: {
             query?: never;
@@ -250,6 +285,29 @@ export interface components {
             field: string;
             message: string;
         };
+        MealAdminResponse: {
+            /** Format: int32 */
+            kcal: number;
+            name: string;
+            /** @enum {string} */
+            type: "BREAKFAST" | "SECOND_BREAKFAST" | "LUNCH" | "AFTERNOON_SNACK" | "DINNER";
+            vegetarian: boolean;
+        };
+        MealRequest: {
+            /** Format: int32 */
+            kcal: number;
+            name: string;
+            /** @enum {string} */
+            type: "BREAKFAST" | "SECOND_BREAKFAST" | "LUNCH" | "AFTERNOON_SNACK" | "DINNER";
+            vegetarian: boolean;
+        };
+        MenuDayAdminResponse: {
+            /** Format: date */
+            date: string;
+            meals: components["schemas"]["MealAdminResponse"][];
+            /** Format: int32 */
+            totalKcal: number;
+        };
         /** @description RFC 9457 problem details */
         ProblemDetail: {
             detail?: string;
@@ -259,6 +317,9 @@ export interface components {
             status?: number;
             title?: string;
             type?: string;
+        };
+        SaveMenuDayRequest: {
+            meals: components["schemas"]["MealRequest"][];
         };
         UpdateDietRequest: {
             description: string;
@@ -471,6 +532,142 @@ export interface operations {
                 };
             };
             /** @description Diet not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetail"];
+                };
+            };
+        };
+    };
+    getMenu: {
+        parameters: {
+            query: {
+                from: string;
+                to: string;
+            };
+            header?: never;
+            path: {
+                dietId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Menu days sorted by date; days without a menu are omitted */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MenuDayAdminResponse"][];
+                };
+            };
+            /** @description Invalid date range */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetail"];
+                };
+            };
+            /** @description Diet not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetail"];
+                };
+            };
+        };
+    };
+    saveMenuDay: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                dietId: string;
+                date: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveMenuDayRequest"];
+            };
+        };
+        responses: {
+            /** @description Menu day saved */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MenuDayAdminResponse"];
+                };
+            };
+            /** @description Invalid meals or a day in the past (field error on `date`) */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetail"];
+                };
+            };
+            /** @description Diet not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetail"];
+                };
+            };
+            /** @description The day was created concurrently by another request */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetail"];
+                };
+            };
+        };
+    };
+    deleteMenuDay: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                dietId: string;
+                date: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Menu day deleted */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Day in the past (field error on `date`) */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetail"];
+                };
+            };
+            /** @description Diet or menu day not found */
             404: {
                 headers: {
                     [name: string]: unknown;

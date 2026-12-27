@@ -25,7 +25,7 @@ class MenuDay internal constructor(
     }
 
     fun ensureEditable(today: LocalDate) {
-        ensureNotInPast(date, today)
+        ensureEditable(date, today)
     }
 
     fun scaledTo(kcal: Int): List<Meal> {
@@ -52,12 +52,12 @@ class MenuDay internal constructor(
 
     companion object {
         fun create(tenantId: TenantId, dietId: DietId, date: LocalDate, meals: List<Meal>, today: LocalDate): MenuDay {
-            ensureNotInPast(date, today)
+            ensureEditable(date, today)
             validateMeals(meals)
             return MenuDay(MenuDayId(Ids.uuidV7()), tenantId, dietId, date, meals)
         }
 
-        private fun ensureNotInPast(date: LocalDate, today: LocalDate) {
+        fun ensureEditable(date: LocalDate, today: LocalDate) {
             if (date.isBefore(today)) {
                 throw InvalidMenuDayException("date", "Menu of a past day ($date) cannot be changed")
             }
