@@ -37,8 +37,8 @@ Cel: dieta z wariantami kalorycznymi i ceną zastępuje `DietPlan`; sklep pokazu
 | [T-020](tasks/T-020-api-panelu-diety.md) | API panelu: zarządzanie dietami i wariantami | Ty | DONE | T-019 |
 | [T-021](tasks/T-021-api-sklepu-diety.md) | API sklepu: aktywne diety i szczegóły po slugu | Ty | REVIEW | T-019 |
 | [T-022](tasks/T-022-sklep-diety-i-szczegoly.md) | Sklep: karty diet z ceną i strona szczegółów | Claude | DONE | T-021 |
-| [T-023](tasks/T-023-panel-zarzadzanie-dietami.md) | Panel: zarządzanie dietami i wariantami | Claude | REVIEW | T-020 |
-| [T-024](tasks/T-024-usuniecie-diet-plan.md) | Usunięcie starego modelu `DietPlan` | Ty | TODO | T-022, T-023 |
+| [T-023](tasks/T-023-panel-zarzadzanie-dietami.md) | Panel: zarządzanie dietami i wariantami | Claude | DONE | T-020 |
+| [T-024](tasks/T-024-usuniecie-diet-plan.md) | Usunięcie starego modelu `DietPlan` | Ty | REVIEW | T-022, T-023 |
 | [T-017](tasks/T-017-ci-github-actions.md) | CI: GitHub Actions dla backendu i frontendu | Ty | TODO | — |
 
 ## Epiki (pionowe kawałki: backend + frontend; rozpisujemy, gdy dojdziemy)

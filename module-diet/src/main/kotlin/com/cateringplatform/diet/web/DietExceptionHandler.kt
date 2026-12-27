@@ -1,7 +1,6 @@
 package com.cateringplatform.diet.web
 
 import com.cateringplatform.diet.application.DietNotFoundException
-import com.cateringplatform.diet.application.DietPlanNotFoundException
 import com.cateringplatform.diet.application.DietSlugAlreadyTakenException
 import com.cateringplatform.diet.application.ShopDietNotFoundException
 import com.cateringplatform.diet.domain.DietVariantNotFoundException
@@ -16,9 +15,6 @@ import org.springframework.web.bind.annotation.RestControllerAdvice
 @Order(Ordered.HIGHEST_PRECEDENCE)
 @RestControllerAdvice(basePackageClasses = [DietExceptionHandler::class])
 class DietExceptionHandler {
-
-    @ExceptionHandler(DietPlanNotFoundException::class)
-    fun handleDietPlanNotFound(ex: DietPlanNotFoundException): ProblemDetail = notFound(ex)
 
     @ExceptionHandler(DietNotFoundException::class)
     fun handleDietNotFound(ex: DietNotFoundException): ProblemDetail = notFound(ex)

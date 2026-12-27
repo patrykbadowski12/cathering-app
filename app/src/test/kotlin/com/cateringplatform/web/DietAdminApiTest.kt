@@ -99,6 +99,32 @@ class DietAdminApiTest(@Autowired private val mockMvc: MockMvc) {
         }
     }
 
+    @Test
+    fun `should return field errors for missing top level fields`() {
+        mockMvc.post(BASE_URL) {
+            contentType = MediaType.APPLICATION_JSON
+            content = "{}"
+        }.andExpect {
+            status { isBadRequest() }
+            content { contentType(MediaType.APPLICATION_PROBLEM_JSON) }
+            jsonPath("$.errors[?(@.field == 'name')]") { exists() }
+            jsonPath("$.errors[?(@.field == 'description')]") { exists() }
+            jsonPath("$.errors[?(@.field == 'variant')]") { exists() }
+        }
+    }
+
+    @Test
+    fun `should return problem detail without field errors for malformed json`() {
+        mockMvc.post(BASE_URL) {
+            contentType = MediaType.APPLICATION_JSON
+            content = """{"name":"""
+        }.andExpect {
+            status { isBadRequest() }
+            content { contentType(MediaType.APPLICATION_PROBLEM_JSON) }
+            jsonPath("$.errors") { doesNotExist() }
+        }
+    }
+
     private fun createDiet(name: String, kcal: Int = 1500, price: Long = 5990): ResultActionsDsl =
         mockMvc.post(BASE_URL) {
             contentType = MediaType.APPLICATION_JSON
