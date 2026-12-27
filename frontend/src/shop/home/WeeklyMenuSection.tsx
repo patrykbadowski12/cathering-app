@@ -7,17 +7,20 @@ import {
 } from '@/features/diets/dietSelection'
 import type { ShopDiet } from '@/features/diets/shopDietsApi'
 import { useShopDiets } from '@/features/diets/useShopDiets'
-import type { MenuDiet } from '@/features/menu/menuApi'
+import type { MenuSelection } from '@/features/menu/menuApi'
 import { DIET_SEARCH_PARAM, KCAL_SEARCH_PARAM, MENU_SECTION_ID } from '@/features/menu/menuLink'
 import { WeeklyMenu } from '@/features/menu/WeeklyMenu'
 
-function toMenuDiet(diet: ShopDiet | undefined, kcalParam: string | null): MenuDiet | undefined {
+function toMenuSelection(
+  diet: ShopDiet | undefined,
+  kcalParam: string | null,
+): MenuSelection | undefined {
   if (!diet) {
     return undefined
   }
   const variant =
     diet.variants.find((candidate) => String(candidate.kcal) === kcalParam) ?? diet.variants[0]
-  return variant && { id: diet.slug, name: diet.name, kcal: variant.kcal }
+  return variant && { slug: diet.slug, kcal: variant.kcal }
 }
 
 export function WeeklyMenuSection() {
@@ -29,7 +32,7 @@ export function WeeklyMenuSection() {
   const selectedSlug = searchParams.get(DIET_SEARCH_PARAM) ?? rememberedDietSlug()
   const selectedDiet = diets?.find((diet) => diet.slug === selectedSlug) ?? diets?.[0]
   const savedKcal = selectedDiet && rememberedKcal(selectedDiet.slug)
-  const menuDiet = toMenuDiet(
+  const menuSelection = toMenuSelection(
     selectedDiet,
     searchParams.get(KCAL_SEARCH_PARAM) ?? (savedKcal === undefined ? null : String(savedKcal)),
   )
@@ -79,8 +82,8 @@ export function WeeklyMenuSection() {
                   }`}
                 >
                   {diet.name}
-                  {selected && menuDiet && (
-                    <span className="ml-1.5 opacity-80">{menuDiet.kcal} kcal</span>
+                  {selected && menuSelection && (
+                    <span className="ml-1.5 opacity-80">{menuSelection.kcal} kcal</span>
                   )}
                 </button>
               )
@@ -88,7 +91,15 @@ export function WeeklyMenuSection() {
           </div>
         )}
         <div className="mt-6">
-          <WeeklyMenu diet={menuDiet} />
+          {menuSelection ? (
+            <WeeklyMenu selection={menuSelection} />
+          ) : dietsPending ? (
+            <div aria-busy="true" className="h-96 animate-pulse rounded-2xl bg-slate-100" />
+          ) : (
+            <p className="rounded-2xl bg-white p-6 text-slate-600 ring-1 ring-slate-200">
+              Jadłospis pojawi się wkrótce.
+            </p>
+          )}
         </div>
       </div>
     </section>

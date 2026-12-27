@@ -1,10 +1,11 @@
-import { screen, within } from '@testing-library/react'
+import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { rememberDietSelection } from '@/features/diets/dietSelection'
 import type { ShopDiet } from '@/features/diets/shopDietsApi'
 import { WeeklyMenuSection } from '@/shop/home/WeeklyMenuSection'
+import { menuHandler } from '@/test/menuHandlers'
 import { renderWithProviders } from '@/test/render'
 import { server } from '@/test/server'
 
@@ -32,16 +33,21 @@ function renderSection(route = '/') {
   return renderWithProviders(<WeeklyMenuSection />, { route })
 }
 
-async function dayTotalKcal(): Promise<number> {
-  const panel = await screen.findByRole('tabpanel')
-  const total = within(panel).getByText(/^Razem/)
-  return Number(total.textContent?.replace(/\D/g, ''))
+async function expectDayTotal(kcal: number) {
+  await waitFor(() =>
+    expect(within(screen.getByRole('tabpanel')).getByText(/^Razem/)).toHaveTextContent(
+      `Razem ${kcal} kcal`,
+    ),
+  )
 }
 
 describe('WeeklyMenuSection', () => {
   beforeEach(() => {
     window.HTMLElement.prototype.scrollIntoView = vi.fn()
-    server.use(http.get('/api/v1/shop/diets', () => HttpResponse.json(diets)))
+    server.use(
+      http.get('/api/v1/shop/diets', () => HttpResponse.json(diets)),
+      menuHandler(),
+    )
   })
 
   it('selects the first diet and its lowest kcal variant by default', async () => {
@@ -51,7 +57,7 @@ describe('WeeklyMenuSection', () => {
       'aria-pressed',
       'true',
     )
-    expect(Math.abs((await dayTotalKcal()) - 1500)).toBeLessThanOrEqual(30)
+    await expectDayTotal(1500)
   })
 
   it('switches the menu to the chosen diet', async () => {
@@ -61,7 +67,7 @@ describe('WeeklyMenuSection', () => {
     await user.click(await screen.findByRole('button', { name: /Sport/ }))
 
     expect(screen.getByRole('button', { name: /Sport/ })).toHaveAttribute('aria-pressed', 'true')
-    expect(Math.abs((await dayTotalKcal()) - 2500)).toBeLessThanOrEqual(30)
+    await expectDayTotal(2500)
   })
 
   it('opens with the diet and kcal from the link', async () => {
@@ -71,7 +77,7 @@ describe('WeeklyMenuSection', () => {
       'aria-pressed',
       'true',
     )
-    expect(Math.abs((await dayTotalKcal()) - 2000)).toBeLessThanOrEqual(30)
+    await expectDayTotal(2000)
   })
 
   it('starts with the diet and kcal chosen last on a diet page', async () => {
@@ -83,7 +89,7 @@ describe('WeeklyMenuSection', () => {
       'aria-pressed',
       'true',
     )
-    expect(Math.abs((await dayTotalKcal()) - 2000)).toBeLessThanOrEqual(30)
+    await expectDayTotal(2000)
   })
 
   it('uses the kcal remembered for a diet chosen with the buttons', async () => {
@@ -98,7 +104,7 @@ describe('WeeklyMenuSection', () => {
 
     await user.click(screen.getByRole('button', { name: /Keto/ }))
 
-    expect(Math.abs((await dayTotalKcal()) - 2000)).toBeLessThanOrEqual(30)
+    await expectDayTotal(2000)
   })
 
   it('prefers the diet from the link over the remembered one', async () => {
@@ -110,6 +116,21 @@ describe('WeeklyMenuSection', () => {
       'aria-pressed',
       'true',
     )
-    expect(Math.abs((await dayTotalKcal()) - 2500)).toBeLessThanOrEqual(30)
+    await expectDayTotal(2500)
+  })
+
+  it('asks the API for the menu of the selected diet and kcal', async () => {
+    renderSection('/?dieta=sport')
+
+    expect(await screen.findByText('Owsianka sport')).toBeInTheDocument()
+    await expectDayTotal(2500)
+  })
+
+  it('says the menu is coming soon when there are no diets', async () => {
+    server.use(http.get('/api/v1/shop/diets', () => HttpResponse.json([])))
+
+    renderSection()
+
+    expect(await screen.findByText('Jadłospis pojawi się wkrótce.')).toBeInTheDocument()
   })
 })

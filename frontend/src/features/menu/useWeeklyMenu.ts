@@ -1,9 +1,10 @@
-import { useQuery } from '@tanstack/react-query'
-import { fetchWeeklyMenu, type MenuDiet } from '@/features/menu/menuApi'
+import { keepPreviousData, useQuery } from '@tanstack/react-query'
+import { fetchMenu, type MenuSelection, type Week } from '@/features/menu/menuApi'
 
-export function useWeeklyMenu(diet: MenuDiet | undefined) {
+export function useWeeklyMenu(selection: MenuSelection, week: Week) {
   return useQuery({
-    queryKey: ['weekly-menu', diet?.id ?? 'default', diet?.kcal],
-    queryFn: () => fetchWeeklyMenu(diet),
+    queryKey: ['shop-menu', selection.slug, selection.kcal, week.from],
+    queryFn: () => fetchMenu(selection, week),
+    placeholderData: keepPreviousData,
   })
 }
