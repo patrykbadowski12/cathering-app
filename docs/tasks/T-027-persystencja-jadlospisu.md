@@ -1,6 +1,6 @@
 # T-027 — Persystencja jadłospisu (migracja + JPA)
 
-**Status:** REVIEW · **Etap:** A / E2 · **Kto:** Ty · **Zależy od:** T-026 · **ADR:** 0003, 0010, 0015
+**Status:** DONE · **Etap:** A / E2 · **Kto:** Ty · **Zależy od:** T-026 · **ADR:** 0003, 0010, 0015
 
 ## Cel
 Dni jadłospisu zapisują się w PostgreSQL. Repozytorium umie zwrócić dni diety z zakresu dat jednym zapytaniem.
