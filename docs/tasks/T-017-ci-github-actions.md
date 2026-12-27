@@ -1,6 +1,6 @@
 # T-017 — CI: GitHub Actions dla backendu i frontendu
 
-**Status:** TODO · **Etap:** A (razem z E1 albo zaraz po) · **Kto:** Ty
+**Status:** IN PROGRESS · **Etap:** A (razem z E1 albo zaraz po) · **Kto:** Ty
 
 ## Cel
 Każdy push i PR do `main` automatycznie buduje backend i frontend oraz uruchamia testy i lintery. Czerwony pipeline blokuje merge.
