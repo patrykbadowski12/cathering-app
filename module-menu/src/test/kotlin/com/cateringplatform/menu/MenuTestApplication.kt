@@ -1,0 +1,8 @@
+package com.cateringplatform.menu
+
+import org.springframework.boot.SpringBootConfiguration
+import org.springframework.boot.autoconfigure.AutoConfigurationPackage
+
+@SpringBootConfiguration
+@AutoConfigurationPackage
+class MenuTestApplication

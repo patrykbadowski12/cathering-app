@@ -1,6 +1,6 @@
 # T-026 — Domena jadłospisu: moduł `module-menu` i agregat `MenuDay`
 
-**Status:** REVIEW · **Etap:** A / E2 · **Kto:** Ty · **Zależy od:** T-025 · **ADR:** 0005, 0013, 0015
+**Status:** DONE · **Etap:** A / E2 · **Kto:** Ty · **Zależy od:** T-025 · **ADR:** 0005, 0013, 0015
 
 ## Cel
 Jest nowy moduł `module-menu`. Jego domena pilnuje reguł dnia jadłospisu i umie przeliczyć posiłki na kaloryczność wariantu. Na razie bez bazy i API.
