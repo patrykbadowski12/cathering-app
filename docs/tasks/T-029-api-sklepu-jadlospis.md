@@ -1,6 +1,6 @@
 # T-029 — API sklepu: jadłospis diety dla kaloryczności
 
-**Status:** REVIEW · **Etap:** A / E2 · **Kto:** Ty · **Zależy od:** T-027 · **ADR:** 0012, 0015
+**Status:** DONE · **Etap:** A / E2 · **Kto:** Ty · **Zależy od:** T-027 · **ADR:** 0012, 0015
 
 ## Cel
 Klient pobiera jadłospis aktywnej diety na wybrany zakres dat, z kcal posiłków przeliczonymi na wybrany wariant.
@@ -25,7 +25,7 @@ Zasada: bez cichych podmian, tylko jawne wybory.
 - [x] Dieta nieaktywna albo nieistniejąca → `404` (jak szczegóły diety w T-021).
 - [x] Zły zakres dat → `400` z polem; maksymalny zakres jak w T-028.
 - [x] Testy: slice i integracyjny (wpisany dzień → odczyt w sklepie dla dwóch wariantów).
-- [ ] `openapi.json` odświeżony; `./gradlew build` i CI zielone.
+- [x] `openapi.json` odświeżony; `./gradlew build` i CI zielone.
 
 ## Kotlin na rozmowę
 - **`?.takeIf { }` `?:` `throw`.** `findBySlugAndTenantId(...)?.takeIf { it.isVisibleInShop } ?: throw ...` zamienia „nie ma” i „jest, ale niewidoczna” w jeden przypadek. `takeIf` zwraca obiekt albo `null`, a `?:` z `throw` działa, bo `throw` jest wyrażeniem typu `Nothing` — podtypem każdego typu, więc całe wyrażenie ma typ `Diet` (nie `Diet?`).
