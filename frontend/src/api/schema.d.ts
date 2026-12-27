@@ -82,7 +82,7 @@ export interface paths {
             cookie?: never;
         };
         /** Get menu days of a diet in a date range (both ends inclusive, at most 31 days) */
-        get: operations["getMenu"];
+        get: operations["getMenu_1"];
         put?: never;
         post?: never;
         delete?: never;
@@ -211,6 +211,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/shop/diets/{slug}/menu": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get menu of an active diet in a date range (both ends inclusive, at most 31 days) */
+        get: operations["getMenu"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -320,6 +337,35 @@ export interface components {
         };
         SaveMenuDayRequest: {
             meals: components["schemas"]["MealRequest"][];
+        };
+        ShopMealResponse: {
+            /**
+             * Format: int32
+             * @description Approximate kcal of the meal scaled to the variant; meals of a day sum up to `kcal`
+             */
+            kcal: number;
+            name: string;
+            /** @enum {string} */
+            type: "BREAKFAST" | "SECOND_BREAKFAST" | "LUNCH" | "AFTERNOON_SNACK" | "DINNER";
+            vegetarian: boolean;
+        };
+        ShopMenuDayResponse: {
+            /** Format: date */
+            date: string;
+            meals: components["schemas"]["ShopMealResponse"][];
+        };
+        ShopMenuResponse: {
+            /** @description Days with a menu, sorted by date; days without a menu are omitted */
+            days: components["schemas"]["ShopMenuDayResponse"][];
+            /** Format: date */
+            from: string;
+            /**
+             * Format: int32
+             * @description Kcal of the variant the meals are scaled to
+             */
+            kcal: number;
+            /** Format: date */
+            to: string;
         };
         UpdateDietRequest: {
             description: string;
@@ -542,7 +588,7 @@ export interface operations {
             };
         };
     };
-    getMenu: {
+    getMenu_1: {
         parameters: {
             query: {
                 from: string;
@@ -878,6 +924,51 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["DietShopResponse"];
+                };
+            };
+            /** @description Diet does not exist or is inactive */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetail"];
+                };
+            };
+        };
+    };
+    getMenu: {
+        parameters: {
+            query: {
+                from: string;
+                to: string;
+                /** @description Kcal of an active variant; the lowest active variant when omitted */
+                kcal?: number;
+            };
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Menu with meal kcal scaled to the chosen variant */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ShopMenuResponse"];
+                };
+            };
+            /** @description Invalid date range (field error on `to`) or kcal of no active variant (field error on `kcal`) */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetail"];
                 };
             };
             /** @description Diet does not exist or is inactive */

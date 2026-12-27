@@ -50,8 +50,8 @@ Cel: właściciel układa w panelu jadłospis diety, a sklep pokazuje prawdziwy 
 | [T-025](tasks/T-025-model-jadlospisu-adr.md) | ADR 0015: model jadłospisu | Ty | DONE | — |
 | [T-026](tasks/T-026-domena-jadlospisu.md) | Domena jadłospisu: `module-menu` i agregat `MenuDay` | Ty | DONE | T-025 |
 | [T-027](tasks/T-027-persystencja-jadlospisu.md) | Persystencja jadłospisu (migracja + JPA) | Ty | DONE | T-026 |
-| [T-028](tasks/T-028-api-panelu-jadlospis.md) | API panelu: jadłospis diety (odczyt zakresu, zapis dnia) | Ty | REVIEW | T-027 |
-| [T-029](tasks/T-029-api-sklepu-jadlospis.md) | API sklepu: jadłospis diety na zakres dat i kaloryczność | Ty | TODO | T-027 |
+| [T-028](tasks/T-028-api-panelu-jadlospis.md) | API panelu: jadłospis diety (odczyt zakresu, zapis dnia) | Ty | DONE | T-027 |
+| [T-029](tasks/T-029-api-sklepu-jadlospis.md) | API sklepu: jadłospis diety na zakres dat i kaloryczność | Ty | REVIEW | T-027 |
 | [T-030](tasks/T-030-sklep-prawdziwy-jadlospis.md) | Sklep: prawdziwy jadłospis zamiast danych przykładowych | Claude | TODO | T-029 |
 | [T-031](tasks/T-031-panel-edytor-jadlospisu.md) | Panel: edytor jadłospisu | Claude | TODO | T-028 |
 

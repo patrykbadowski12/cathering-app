@@ -2,6 +2,7 @@ package com.cateringplatform.menu.web
 
 import com.cateringplatform.menu.application.DeleteMenuDayUseCase
 import com.cateringplatform.menu.application.GetDietMenuUseCase
+import com.cateringplatform.menu.application.GetShopMenuUseCase
 import com.cateringplatform.menu.application.InMemoryDietRepository
 import com.cateringplatform.menu.application.InMemoryMenuDayRepository
 import com.cateringplatform.menu.application.SaveMenuDayUseCase
@@ -33,6 +34,10 @@ class MenuWebTestConfiguration {
     @Bean
     fun deleteMenuDayUseCase(menuDays: InMemoryMenuDayRepository, diets: InMemoryDietRepository, clock: Clock) =
         DeleteMenuDayUseCase(menuDays, diets, clock)
+
+    @Bean
+    fun getShopMenuUseCase(menuDays: InMemoryMenuDayRepository, diets: InMemoryDietRepository) =
+        GetShopMenuUseCase(menuDays, diets)
 
     companion object {
         val TODAY: LocalDate = LocalDate.of(2027, 1, 11)
