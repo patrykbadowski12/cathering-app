@@ -3,6 +3,7 @@ package com.cateringplatform.menu.web
 import com.cateringplatform.menu.application.MenuDayAlreadyExistsException
 import com.cateringplatform.menu.application.MenuDayNotFoundException
 import com.cateringplatform.menu.application.MenuDietNotFoundException
+import com.cateringplatform.menu.application.ShopMenuDietNotFoundException
 import org.springframework.core.Ordered
 import org.springframework.core.annotation.Order
 import org.springframework.http.HttpStatus
@@ -19,6 +20,9 @@ class MenuExceptionHandler {
 
     @ExceptionHandler(MenuDayNotFoundException::class)
     fun handleMenuDayNotFound(ex: MenuDayNotFoundException): ProblemDetail = notFound(ex)
+
+    @ExceptionHandler(ShopMenuDietNotFoundException::class)
+    fun handleShopDietNotFound(ex: ShopMenuDietNotFoundException): ProblemDetail = notFound(ex)
 
     @ExceptionHandler(MenuDayAlreadyExistsException::class)
     fun handleMenuDayAlreadyExists(ex: MenuDayAlreadyExistsException): ProblemDetail =

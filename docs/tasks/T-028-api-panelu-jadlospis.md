@@ -1,6 +1,6 @@
 # T-028 — API panelu: jadłospis diety
 
-**Status:** REVIEW · **Etap:** A / E2 · **Kto:** Ty · **Zależy od:** T-027 · **ADR:** 0009, 0012, 0015
+**Status:** DONE · **Etap:** A / E2 · **Kto:** Ty · **Zależy od:** T-027 · **ADR:** 0009, 0012, 0015
 
 ## Cel
 Właściciel przez `/api/v1/admin/diets/{dietId}/menu` odczytuje jadłospis na wybrany zakres dat oraz zapisuje i usuwa pojedyncze dni. Kontrakt jest w OpenAPI, więc z niego korzysta edytor w panelu (T-031).
@@ -29,7 +29,7 @@ Właściciel przez `/api/v1/admin/diets/{dietId}/menu` odczytuje jadłospis na w
 - [x] Data z przeszłości przy `PUT`/`DELETE` → `400` z polem `date`. Zły zakres (`from` > `to`, za długi) → `400` z polem.
 - [x] Walidacja posiłków (pusta lista, powtórzony typ, kcal ≤ 0, pusta nazwa) → `400` z polami wskazującymi posiłek.
 - [x] Testy: slice `@WebMvcTest` i jeden integracyjny „zapisz dzień → nadpisz → odczytaj tydzień → usuń”.
-- [ ] `openapi.json` odświeżony; `./gradlew build` i CI zielone.
+- [x] `openapi.json` odświeżony; `./gradlew build` i CI zielone.
 
 ## Kotlin na rozmowę
 - **Nullable pola w DTO + `!!` po walidacji.** `MealRequest` ma `type: MealType?` itd., bo przy nie-nullowym typie brak pola w JSON wywaliłby się w deserializacji (Jackson + Kotlin) zamiast dojść do Bean Validation z czytelnym błędem `meals[1].kcal`. Po `@Valid` wiadomo, że nulli nie ma, więc `!!` w `toDomain()` jest bezpieczne. Pytanie z rozmowy: „kiedy `!!` jest uzasadnione?” — gdy niezmiennik gwarantuje coś, czego kompilator nie widzi.
