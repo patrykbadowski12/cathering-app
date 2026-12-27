@@ -1,8 +1,8 @@
 package com.cateringplatform.diet.infrastructure
 
 import com.cateringplatform.diet.domain.Diet
-import com.cateringplatform.diet.domain.DietId
 import com.cateringplatform.diet.domain.DietState
+import com.cateringplatform.shared.diet.DietId
 import com.cateringplatform.shared.tenant.TenantId
 import jakarta.persistence.CascadeType
 import jakarta.persistence.Entity

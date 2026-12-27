@@ -1,6 +1,6 @@
 # T-025 — ADR 0015: model jadłospisu
 
-**Status:** REVIEW · **Etap:** A / E2 · **Kto:** Ty · **Zależy od:** — · **ADR:** 0014, 0015
+**Status:** DONE · **Etap:** A / E2 · **Kto:** Ty · **Zależy od:** — · **ADR:** 0014, 0015
 
 ## Cel
 Przed pierwszą linijką kodu E2 decyzje o modelu jadłospisu są podjęte i spisane w ADR 0015, a kolejne zadania E2 (T-026–T-031) są rozpisane na ich podstawie.

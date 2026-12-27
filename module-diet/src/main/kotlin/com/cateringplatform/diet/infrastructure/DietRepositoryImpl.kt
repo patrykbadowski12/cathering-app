@@ -2,8 +2,8 @@ package com.cateringplatform.diet.infrastructure
 
 import com.cateringplatform.diet.application.DietSlugAlreadyTakenException
 import com.cateringplatform.diet.domain.Diet
-import com.cateringplatform.diet.domain.DietId
 import com.cateringplatform.diet.domain.DietRepository
+import com.cateringplatform.shared.diet.DietId
 import com.cateringplatform.shared.tenant.TenantId
 import org.hibernate.exception.ConstraintViolationException
 import org.springframework.dao.DataIntegrityViolationException

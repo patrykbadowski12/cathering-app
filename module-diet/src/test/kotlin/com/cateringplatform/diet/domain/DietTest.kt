@@ -1,5 +1,6 @@
 package com.cateringplatform.diet.domain
 
+import com.cateringplatform.shared.diet.DietId
 import com.cateringplatform.shared.error.DomainValidationException
 import com.cateringplatform.shared.money.Money
 import com.cateringplatform.shared.tenant.TenantId

@@ -1,7 +1,7 @@
 package com.cateringplatform.diet.application
 
-import com.cateringplatform.diet.domain.DietId
 import com.cateringplatform.diet.domain.DietVariantId
+import com.cateringplatform.shared.diet.DietId
 
 data class CreateDietCommand(
     val name: String,
