@@ -35,11 +35,25 @@ Cel: dieta z wariantami kalorycznymi i ceną zastępuje `DietPlan`; sklep pokazu
 | [T-018](tasks/T-018-agregat-diety.md) | Agregat `Diet` z wariantami i `Money` (domena) | Ty | DONE | — |
 | [T-019](tasks/T-019-persystencja-diety.md) | Persystencja agregatu `Diet` (migracja + JPA) | Ty | DONE | T-018 |
 | [T-020](tasks/T-020-api-panelu-diety.md) | API panelu: zarządzanie dietami i wariantami | Ty | DONE | T-019 |
-| [T-021](tasks/T-021-api-sklepu-diety.md) | API sklepu: aktywne diety i szczegóły po slugu | Ty | REVIEW | T-019 |
+| [T-021](tasks/T-021-api-sklepu-diety.md) | API sklepu: aktywne diety i szczegóły po slugu | Ty | DONE | T-019 |
 | [T-022](tasks/T-022-sklep-diety-i-szczegoly.md) | Sklep: karty diet z ceną i strona szczegółów | Claude | DONE | T-021 |
 | [T-023](tasks/T-023-panel-zarzadzanie-dietami.md) | Panel: zarządzanie dietami i wariantami | Claude | DONE | T-020 |
-| [T-024](tasks/T-024-usuniecie-diet-plan.md) | Usunięcie starego modelu `DietPlan` | Ty | REVIEW | T-022, T-023 |
+| [T-024](tasks/T-024-usuniecie-diet-plan.md) | Usunięcie starego modelu `DietPlan` | Ty | DONE | T-022, T-023 |
 | [T-017](tasks/T-017-ci-github-actions.md) | CI: GitHub Actions dla backendu i frontendu | Ty | IN PROGRESS | — |
+
+## Etap A / E2 — Jadłospis
+
+Cel: właściciel układa w panelu jadłospis diety, a sklep pokazuje prawdziwy jadłospis na tydzień dla wybranej diety i kaloryczności (zamiast danych przykładowych z T-016). Model: [ADR 0015](decisions/0015-model-jadlospisu.md). Kolejność: T-026 → T-027 → T-028 i T-029; front (T-030, T-031) rusza, gdy jest kontrakt jego API.
+
+| ID | Zadanie | Kto | Status | Zależy od |
+|---|---|---|---|---|
+| [T-025](tasks/T-025-model-jadlospisu-adr.md) | ADR 0015: model jadłospisu | Ty | REVIEW | — |
+| [T-026](tasks/T-026-domena-jadlospisu.md) | Domena jadłospisu: `module-menu` i agregat `MenuDay` | Ty | TODO | T-025 |
+| [T-027](tasks/T-027-persystencja-jadlospisu.md) | Persystencja jadłospisu (migracja + JPA) | Ty | TODO | T-026 |
+| [T-028](tasks/T-028-api-panelu-jadlospis.md) | API panelu: jadłospis diety (odczyt zakresu, zapis dnia) | Ty | TODO | T-027 |
+| [T-029](tasks/T-029-api-sklepu-jadlospis.md) | API sklepu: jadłospis diety na zakres dat i kaloryczność | Ty | TODO | T-027 |
+| [T-030](tasks/T-030-sklep-prawdziwy-jadlospis.md) | Sklep: prawdziwy jadłospis zamiast danych przykładowych | Claude | TODO | T-029 |
+| [T-031](tasks/T-031-panel-edytor-jadlospisu.md) | Panel: edytor jadłospisu | Claude | TODO | T-028 |
 
 ## Epiki (pionowe kawałki: backend + frontend; rozpisujemy, gdy dojdziemy)
 

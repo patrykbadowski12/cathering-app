@@ -9,7 +9,9 @@ Te same słowa w rozmowie, w kodzie i w bazie. Jeśli nazwa w kodzie różni si�
 | Dieta | `Diet` | Oferowana dieta tenanta (np. Keto): nazwa, opis, slug, stan (aktywna/nieaktywna) i co najmniej jeden wariant (ADR 0014) |
 | Wariant diety | `DietVariant` | Kaloryczność diety z ceną brutto za dzień, np. Keto 1500 kcal za 60 zł. Wszystkie warianty diety mają ten sam jadłospis |
 | Cena | `Money` | Kwota brutto w groszach, w PLN. Płatność poza systemem (przelew po ustaleniach z właścicielem) |
-| Jadłospis | _do ustalenia (E2)_ | Posiłki danej diety na dany dzień, wspólne dla wszystkich jej wariantów; tworzy go właściciel |
+| Jadłospis | `MenuDay` (dzień jadłospisu) | Posiłki danej diety na dany dzień, wspólne dla wszystkich jej wariantów. Tworzy go właściciel; dni z przeszłości są tylko do odczytu (ADR 0015) |
+| Posiłek | `Meal`, `MealType` | Danie w dniu jadłospisu: typ (śniadanie, II śniadanie, obiad, podwieczorek, kolacja), nazwa, kcal i oznaczenie „wegetariański”. Każdy typ najwyżej raz w dniu |
+| Skalowanie porcji | `MenuDay.scaledTo(kcal)` | Przeliczenie kcal posiłków na wybrany wariant tak, by suma dnia była równa kaloryczności wariantu |
 | Zapytanie | _do ustalenia_ | Wiadomość klienta końcowego ze sklepu: wybrany wariant diety, kontakt i preferencje. Trafia mailem do właściciela i na listę w panelu |
 | Zamówienie | _do ustalenia_ | Ustalona z klientem dostawa diety, wprowadzana przez właściciela w panelu (zwykle na podstawie zapytania) |
 | Klient końcowy | _do ustalenia_ | Osoba zamawiająca jedzenie u cateringu (nie nasz klient!) |

@@ -7,7 +7,7 @@ Kolejność prac od dziś do produktu, który da się pokazać i sprzedać. Wizj
 - **Głębia przed szerokością:** kilka funkcji zrobionych produkcyjnie (testy, ADR, deploy, monitoring) jest warte więcej niż wiele zrobionych w połowie.
 - **Działające demo** pod publicznym adresem, z przykładowym cateringiem, to najważniejszy element portfolio.
 - **Model projektujemy pod przyszłe funkcje, ale budujemy je dopiero, gdy są potrzebne** (np. przerwy w zamówieniu od razu mają autora, choć panel klienta przyjdzie później).
-- **Podział pracy:** backend, infrastruktura i chmura to nauka właściciela projektu, a Claude jest mentorem i nie pisze funkcjonalnego kodu backendu. Frontend pisze Claude.
+- **Podział pracy (od 2026-12-22):** właściciel projektu jest tech leadem: podejmuje decyzje (kontrakt, model, kompromisy) i robi review. Claude implementuje cały kod. Zadania backendu, infrastruktury i chmury należą do właściciela, frontendu do Claude.
 
 ## Etap A — MVP Fazy 1 (do pierwszego deployu)
 
