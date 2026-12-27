@@ -1,6 +1,6 @@
 # T-021 — API sklepu: aktywne diety i szczegóły po slugu
 
-**Status:** REVIEW · **Etap:** A / E1 · **Kto:** Ty · **Zależy od:** T-019 · **ADR:** 0008, 0012, 0014
+**Status:** DONE · **Etap:** A / E1 · **Kto:** Ty · **Zależy od:** T-019 · **ADR:** 0008, 0012, 0014
 
 ## Cel
 Sklep przez `/api/v1/shop/diets` pokazuje klientowi tylko to, co właściciel włączył, a szczegóły diety są dostępne pod czytelnym adresem ze slugiem.
@@ -11,11 +11,11 @@ Sklep przez `/api/v1/shop/diets` pokazuje klientowi tylko to, co właściciel w�
 - **Pole wyliczane w odpowiedzi** („cena od”): liczone w domenie, w use case'ie czy w mapperze DTO? Gdzie powinna leżeć taka logika?
 
 ## Kryteria akceptacji
-- [ ] Lista: tylko aktywne diety, w każdej tylko aktywne warianty posortowane po kaloryczności, plus najniższa cena („od X zł”).
-- [ ] Szczegóły po slugu: nazwa, opis, aktywne warianty z ceną. Nieaktywna lub nieistniejąca dieta → `404` jako `ProblemDetail`.
-- [ ] Odpowiedzi nie zawierają `tenantId` ani stanu (w sklepie wszystko jest aktywne).
-- [ ] Stare `/api/v1/shop/diet-plans` dalej działa (usuwamy je w T-024).
-- [ ] OpenAPI odświeżone; testy slice + integracyjny (izolacja tenantów, ukrywanie nieaktywnych).
+- [x] Lista: tylko aktywne diety, w każdej tylko aktywne warianty posortowane po kaloryczności, plus najniższa cena („od X zł”).
+- [x] Szczegóły po slugu: nazwa, opis, aktywne warianty z ceną. Nieaktywna lub nieistniejąca dieta → `404` jako `ProblemDetail`.
+- [x] Odpowiedzi nie zawierają `tenantId` ani stanu (w sklepie wszystko jest aktywne).
+- [x] Stare `/api/v1/shop/diet-plans` dalej działa (usuwamy je w T-024).
+- [x] OpenAPI odświeżone; testy slice + integracyjny (izolacja tenantów, ukrywanie nieaktywnych).
 
 ## Wskazówki
 - Filtrowanie aktywnych: w zapytaniu do bazy czy w pamięci po załadowaniu agregatu? Przy kilkunastu dietach na tenanta oba działają. Uzasadnij wybór.

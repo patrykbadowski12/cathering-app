@@ -20,6 +20,7 @@ Format: krótki kontekst, decyzja i konsekwencje. Wzorzec: Michael Nygard, „Do
 | [0012](0012-uklad-adresow-sklep-panel-api.md) | Jedna domena per tenant: `/` sklep, `/admin` panel, API rozdzielone na `/api/v1/shop` (publiczne) i `/api/v1/admin` (sesja właściciela) | Accepted |
 | [0013](0013-granice-modulow-archunit.md) | Granice modułów: Gradle (zależności modułów) + testy ArchUnit (warstwy, dostęp między modułami, czysty shared kernel) | Accepted (wdrożenie: T-008) |
 | [0014](0014-model-diety-warianty-i-cena.md) | Dieta z wariantami kalorycznymi; cena brutto za dzień per wariant (`Money` w groszach, PLN); jadłospis per dieta; bez usuwania, tylko dezaktywacja | Accepted (wdrożenie: E1) |
+| [0015](0015-model-jadlospisu.md) | Jadłospis: agregat `MenuDay` (dieta + data + posiłki) w `module-menu`; stałe typy posiłków; kcal wpisane raz i skalowane do wariantu; przeszłe dni tylko do odczytu | Accepted (wdrożenie: E2) |
 
 ## Otwarte decyzje
 
