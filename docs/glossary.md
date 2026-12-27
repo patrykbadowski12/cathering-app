@@ -6,7 +6,7 @@ Te same słowa w rozmowie, w kodzie i w bazie. Jeśli nazwa w kodzie różni si�
 |---|---|---|
 | Tenant / catering | `Tenant`, `TenantId` | Firma cateringowa korzystająca z platformy, z własną subdomeną i wyglądem |
 | Slug | `slug` | Czytelny identyfikator dla ludzi (`[a-z0-9-]`, np. `brokul`). **Nigdy** nie jest kluczem, służy do logów, URL-i i subdomen (ADR 0008) |
-| Dieta | `Diet` (dziś jeszcze `DietPlan`, zmiana w E1) | Oferowana dieta tenanta (np. Keto): nazwa, opis, slug, stan (aktywna/nieaktywna) i co najmniej jeden wariant (ADR 0014) |
+| Dieta | `Diet` | Oferowana dieta tenanta (np. Keto): nazwa, opis, slug, stan (aktywna/nieaktywna) i co najmniej jeden wariant (ADR 0014) |
 | Wariant diety | `DietVariant` | Kaloryczność diety z ceną brutto za dzień, np. Keto 1500 kcal za 60 zł. Wszystkie warianty diety mają ten sam jadłospis |
 | Cena | `Money` | Kwota brutto w groszach, w PLN. Płatność poza systemem (przelew po ustaleniach z właścicielem) |
 | Jadłospis | _do ustalenia (E2)_ | Posiłki danej diety na dany dzień, wspólne dla wszystkich jej wariantów; tworzy go właściciel |

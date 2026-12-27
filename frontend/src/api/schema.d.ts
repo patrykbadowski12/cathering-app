@@ -4,38 +4,6 @@
  */
 
 export interface paths {
-    "/api/v1/admin/diet-plans": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["createAdminDietPlan"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/diet-plans/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["getAdminDietPlan"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/v1/admin/diets": {
         parameters: {
             query?: never;
@@ -174,38 +142,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/shop/diet-plans": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["listShopDietPlans"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/shop/diet-plans/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["getShopDietPlan"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/v1/shop/diets": {
         parameters: {
             query?: never;
@@ -251,11 +187,6 @@ export interface components {
              */
             price: number;
         };
-        CreateDietPlanRequest: {
-            /** Format: int32 */
-            kcal: number;
-            name: string;
-        };
         CreateDietRequest: {
             description: string;
             name: string;
@@ -270,15 +201,6 @@ export interface components {
             /** @enum {string} */
             state: "ACTIVE" | "INACTIVE";
             variants: components["schemas"]["DietVariantAdminResponse"][];
-        };
-        DietPlanResponse: {
-            /** Format: uuid */
-            id: string;
-            /** Format: int32 */
-            kcal: number;
-            name: string;
-            /** @enum {string} */
-            state: "ACTIVE" | "INACTIVE";
         };
         DietShopResponse: {
             description: string;
@@ -351,70 +273,6 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
-    createAdminDietPlan: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreateDietPlanRequest"];
-            };
-        };
-        responses: {
-            /** @description Diet plan created */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["DietPlanResponse"];
-                };
-            };
-            /** @description Invalid request */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["ProblemDetail"];
-                };
-            };
-        };
-    };
-    getAdminDietPlan: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Diet plan */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["DietPlanResponse"];
-                };
-            };
-            /** @description Diet plan not found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["ProblemDetail"];
-                };
-            };
-        };
-    };
     getDiets: {
         parameters: {
             query?: never;
@@ -775,57 +633,6 @@ export interface operations {
                 };
             };
             /** @description Diet or variant not found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["ProblemDetail"];
-                };
-            };
-        };
-    };
-    listShopDietPlans: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Diet plans of the current tenant */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["DietPlanResponse"][];
-                };
-            };
-        };
-    };
-    getShopDietPlan: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Diet plan */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["DietPlanResponse"];
-                };
-            };
-            /** @description Diet plan not found */
             404: {
                 headers: {
                     [name: string]: unknown;
