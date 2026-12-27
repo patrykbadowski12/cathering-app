@@ -4,8 +4,8 @@ import com.cateringplatform.diet.JpaAuditingTestConfiguration
 import com.cateringplatform.diet.TestcontainersConfiguration
 import com.cateringplatform.diet.application.DietSlugAlreadyTakenException
 import com.cateringplatform.diet.domain.Diet
-import com.cateringplatform.diet.domain.DietId
 import com.cateringplatform.diet.domain.DietState
+import com.cateringplatform.shared.diet.DietId
 import com.cateringplatform.shared.money.Money
 import com.cateringplatform.shared.tenant.TenantId
 import jakarta.persistence.EntityManager

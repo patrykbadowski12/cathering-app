@@ -1,5 +1,6 @@
 package com.cateringplatform.diet.domain
 
+import com.cateringplatform.shared.diet.DietId
 import com.cateringplatform.shared.tenant.TenantId
 
 interface DietRepository {

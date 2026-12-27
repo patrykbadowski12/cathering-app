@@ -1,9 +1,9 @@
 package com.cateringplatform.diet.application
 
 import com.cateringplatform.diet.domain.Diet
-import com.cateringplatform.diet.domain.DietId
 import com.cateringplatform.diet.domain.DietRepository
 import com.cateringplatform.diet.domain.DietVariantId
+import com.cateringplatform.shared.diet.DietId
 import com.cateringplatform.shared.money.Money
 import com.cateringplatform.shared.tenant.TenantId
 import org.springframework.transaction.annotation.Transactional

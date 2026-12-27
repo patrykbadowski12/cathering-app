@@ -1,11 +1,9 @@
 package com.cateringplatform.diet.domain
 
+import com.cateringplatform.shared.diet.DietId
 import com.cateringplatform.shared.id.Ids
 import com.cateringplatform.shared.money.Money
 import com.cateringplatform.shared.tenant.TenantId
-import java.util.UUID
-
-data class DietId(val value: UUID)
 
 class Diet internal constructor(
     val id: DietId,

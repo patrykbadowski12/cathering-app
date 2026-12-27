@@ -5,8 +5,8 @@ import com.cateringplatform.diet.application.ChangeDietVariantPriceCommand
 import com.cateringplatform.diet.application.CreateDietCommand
 import com.cateringplatform.diet.application.UpdateDietCommand
 import com.cateringplatform.diet.domain.Diet
-import com.cateringplatform.diet.domain.DietId
 import com.cateringplatform.diet.domain.DietVariantId
+import com.cateringplatform.shared.diet.DietId
 import io.swagger.v3.oas.annotations.media.Schema
 import jakarta.validation.Valid
 import jakarta.validation.constraints.Max

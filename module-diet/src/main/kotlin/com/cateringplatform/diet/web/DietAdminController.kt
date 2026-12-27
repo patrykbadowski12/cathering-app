@@ -10,8 +10,8 @@ import com.cateringplatform.diet.application.DeactivateDietVariantUseCase
 import com.cateringplatform.diet.application.GetDietUseCase
 import com.cateringplatform.diet.application.GetDietsUseCase
 import com.cateringplatform.diet.application.UpdateDietUseCase
-import com.cateringplatform.diet.domain.DietId
 import com.cateringplatform.diet.domain.DietVariantId
+import com.cateringplatform.shared.diet.DietId
 import com.cateringplatform.shared.tenant.TenantContext
 import io.swagger.v3.oas.annotations.Operation
 import io.swagger.v3.oas.annotations.media.Content
