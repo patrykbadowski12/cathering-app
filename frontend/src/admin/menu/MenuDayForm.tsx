@@ -3,7 +3,12 @@ import { Leaf } from 'lucide-react'
 import { useState } from 'react'
 import { useForm, useWatch, type Path } from 'react-hook-form'
 import { ConfirmAction } from '@/admin/diets/ConfirmAction'
-import { fetchAdminMenu, type AdminMenuDay } from '@/features/admin-menu/adminMenuApi'
+import { MealNameField } from '@/admin/menu/MealNameField'
+import {
+  fetchAdminMenu,
+  type AdminMenuDay,
+  type MealSuggestion,
+} from '@/features/admin-menu/adminMenuApi'
 import {
   MEAL_TYPES,
   mealKcal,
@@ -17,7 +22,7 @@ import { ErrorAlert, SuccessStatus } from '@/features/forms/FormAlert'
 import { FormField } from '@/features/forms/FormField'
 import { applyServerErrors, errorMessage } from '@/features/forms/serverErrors'
 import { mealLabels } from '@/features/menu/mealLabels'
-import { addDays, parseIsoDate } from '@/features/menu/menuApi'
+import { addDays, parseIsoDate, type MealType } from '@/features/menu/menuApi'
 
 const fullDateFormat = new Intl.DateTimeFormat('pl-PL', {
   weekday: 'long',
@@ -47,6 +52,8 @@ export function MenuDayForm({ dietId, date, day, readOnly }: MenuDayFormProps) {
     handleSubmit,
     reset,
     setError,
+    setValue,
+    clearErrors,
     control,
     formState: { errors, isSubmitting, isDirty },
   } = useForm<MenuDayFormValues>({
@@ -55,6 +62,14 @@ export function MenuDayForm({ dietId, date, day, readOnly }: MenuDayFormProps) {
   })
   const meals = useWatch({ control, name: 'meals' })
   const totalKcal = MEAL_TYPES.reduce((sum, type) => sum + (mealKcal(meals[type]) ?? 0), 0)
+
+  function fillMeal(type: MealType, suggestion: MealSuggestion) {
+    const options = { shouldDirty: true }
+    setValue(`meals.${type}.name`, suggestion.name, options)
+    setValue(`meals.${type}.kcal`, String(suggestion.kcal), options)
+    setValue(`meals.${type}.vegetarian`, suggestion.vegetarian, options)
+    clearErrors([`meals.${type}.name`, `meals.${type}.kcal`])
+  }
 
   async function onSubmit(values: MenuDayFormValues) {
     setStatus(undefined)
@@ -137,10 +152,13 @@ export function MenuDayForm({ dietId, date, day, readOnly }: MenuDayFormProps) {
             <legend className="px-1 text-sm font-semibold text-brand-strong">
               {mealLabels[type]}
             </legend>
-            <FormField
+            <MealNameField
               label="Nazwa"
+              mealType={type}
+              value={meals[type].name}
               registration={register(`meals.${type}.name`)}
               error={errors.meals?.[type]?.name?.message}
+              onPick={(suggestion) => fillMeal(type, suggestion)}
             />
             <FormField
               label="Kaloryczność"

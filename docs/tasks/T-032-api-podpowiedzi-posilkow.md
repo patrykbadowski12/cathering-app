@@ -1,6 +1,6 @@
 # T-032 — API panelu: podpowiedzi nazw posiłków
 
-**Status:** REVIEW · **Etap:** A / E2 · **Kto:** Ty · **Zależy od:** T-028 · **ADR:** 0012, 0015
+**Status:** DONE · **Etap:** A / E2 · **Kto:** Ty · **Zależy od:** T-028 · **ADR:** 0012, 0015
 
 ## Cel
 Przy wpisywaniu posiłku w edytorze jadłospisu panel podpowiada nazwy wpisane już wcześniej w tym cateringu (np. „gulasz” → „Gulasz wołowy”, „Gulasz wieprzowy”), razem z ostatnio użytymi kcal i flagą „wegetariański”. Źródło to wyłącznie posiłki zapisane w jadłospisach, bez osobnego słownika do utrzymywania.
@@ -25,7 +25,7 @@ Przy wpisywaniu posiłku w edytorze jadłospisu panel podpowiada nazwy wpisane j
 - [x] Ta sama nazwa (bez względu na wielkość liter) występuje na liście raz.
 - [x] `q` krótsze niż 2 znaki → `400` z polem `q`; `%` i `_` w `q` traktowane dosłownie.
 - [x] Testy: zapytanie na Postgresie (Testcontainers) i slice `@WebMvcTest`.
-- [ ] `openapi.json` odświeżony; `./gradlew build` i CI zielone.
+- [x] `openapi.json` odświeżony; `./gradlew build` i CI zielone.
 
 ## Kotlin na rozmowę
 - **Raw string (`"""`) i `trimIndent()`.** SQL w `JdbcMealSuggestions` to raw string: nie ma w nim sekwencji ucieczki, więc `ESCAPE '\'` to dosłownie jeden backslash (w zwykłym stringu trzeba by pisać `'\\'`). `trimIndent()` usuwa wspólne wcięcie linii, `trimMargin()` — wszystko do znacznika `|`. Interpolacja `$zmienna` działa w raw stringach normalnie (dosłowny dolar to `${'$'}`), dlatego parametry idą przez `:nazwa` w `JdbcClient`, a nie przez sklejanie tekstu (SQL injection).
