@@ -23,6 +23,17 @@ export function toIsoDate(date: Date): string {
   return `${date.getFullYear()}-${month}-${day}`
 }
 
+export function parseIsoDate(isoDate: string): Date {
+  const [year, month, day] = isoDate.split('-').map(Number)
+  return new Date(year ?? 1970, (month ?? 1) - 1, day ?? 1)
+}
+
+export function addDays(isoDate: string, days: number): string {
+  const date = parseIsoDate(isoDate)
+  date.setDate(date.getDate() + days)
+  return toIsoDate(date)
+}
+
 export function weekOf(today: Date): Week {
   const monday = new Date(today.getFullYear(), today.getMonth(), today.getDate())
   monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7))

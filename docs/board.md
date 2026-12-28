@@ -43,7 +43,7 @@ Cel: dieta z wariantami kalorycznymi i ceną zastępuje `DietPlan`; sklep pokazu
 
 ## Etap A / E2 — Jadłospis
 
-Cel: właściciel układa w panelu jadłospis diety, a sklep pokazuje prawdziwy jadłospis na tydzień dla wybranej diety i kaloryczności (zamiast danych przykładowych z T-016). Model: [ADR 0015](decisions/0015-model-jadlospisu.md). Kolejność: T-026 → T-027 → T-028 i T-029; front (T-030, T-031) rusza, gdy jest kontrakt jego API.
+Cel: właściciel układa w panelu jadłospis diety, a sklep pokazuje prawdziwy jadłospis na tydzień dla wybranej diety i kaloryczności (zamiast danych przykładowych z T-016). Model: [ADR 0015](decisions/0015-model-jadlospisu.md). Kolejność: T-026 → T-027 → T-028 i T-029; front (T-030, T-031) rusza, gdy jest kontrakt jego API. Na koniec podpowiedzi posiłków w edytorze: T-032 → T-033.
 
 | ID | Zadanie | Kto | Status | Zależy od |
 |---|---|---|---|---|
@@ -52,8 +52,10 @@ Cel: właściciel układa w panelu jadłospis diety, a sklep pokazuje prawdziwy 
 | [T-027](tasks/T-027-persystencja-jadlospisu.md) | Persystencja jadłospisu (migracja + JPA) | Ty | DONE | T-026 |
 | [T-028](tasks/T-028-api-panelu-jadlospis.md) | API panelu: jadłospis diety (odczyt zakresu, zapis dnia) | Ty | DONE | T-027 |
 | [T-029](tasks/T-029-api-sklepu-jadlospis.md) | API sklepu: jadłospis diety na zakres dat i kaloryczność | Ty | DONE | T-027 |
-| [T-030](tasks/T-030-sklep-prawdziwy-jadlospis.md) | Sklep: prawdziwy jadłospis zamiast danych przykładowych | Claude | REVIEW | T-029 |
-| [T-031](tasks/T-031-panel-edytor-jadlospisu.md) | Panel: edytor jadłospisu | Claude | TODO | T-028 |
+| [T-030](tasks/T-030-sklep-prawdziwy-jadlospis.md) | Sklep: prawdziwy jadłospis zamiast danych przykładowych | Claude | DONE | T-029 |
+| [T-031](tasks/T-031-panel-edytor-jadlospisu.md) | Panel: edytor jadłospisu | Claude | REVIEW | T-028 |
+| [T-032](tasks/T-032-api-podpowiedzi-posilkow.md) | API panelu: podpowiedzi nazw posiłków z wcześniejszych jadłospisów | Ty | TODO | T-028 |
+| [T-033](tasks/T-033-panel-podpowiedzi-posilkow.md) | Panel: podpowiedzi nazw posiłków w edytorze | Claude | TODO | T-031, T-032 |
 
 ## Epiki (pionowe kawałki: backend + frontend; rozpisujemy, gdy dojdziemy)
 

@@ -1,6 +1,6 @@
 # T-030 — Sklep: prawdziwy jadłospis zamiast danych przykładowych
 
-**Status:** REVIEW · **Etap:** A / E2 · **Kto:** Claude · **Zależy od:** T-029 · **ADR:** 0011, 0015
+**Status:** DONE · **Etap:** A / E2 · **Kto:** Claude · **Zależy od:** T-029 · **ADR:** 0011, 0015
 
 ## Cel
 Sekcja „Jadłospis na ten tydzień” pokazuje dane z API dla wybranej diety i kaloryczności. Dane przykładowe z T-016 znikają.
