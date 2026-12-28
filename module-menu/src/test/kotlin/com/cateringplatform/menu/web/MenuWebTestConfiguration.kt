@@ -5,7 +5,12 @@ import com.cateringplatform.menu.application.GetDietMenuUseCase
 import com.cateringplatform.menu.application.GetShopMenuUseCase
 import com.cateringplatform.menu.application.InMemoryDietRepository
 import com.cateringplatform.menu.application.InMemoryMenuDayRepository
+import com.cateringplatform.menu.application.MealSuggestion
+import com.cateringplatform.menu.application.MealSuggestions
 import com.cateringplatform.menu.application.SaveMenuDayUseCase
+import com.cateringplatform.menu.application.SuggestMealsUseCase
+import com.cateringplatform.menu.domain.MealType
+import com.cateringplatform.shared.tenant.TenantId
 import org.springframework.boot.test.context.TestConfiguration
 import org.springframework.context.annotation.Bean
 import java.time.Clock
@@ -38,6 +43,14 @@ class MenuWebTestConfiguration {
     @Bean
     fun getShopMenuUseCase(menuDays: InMemoryMenuDayRepository, diets: InMemoryDietRepository) =
         GetShopMenuUseCase(menuDays, diets)
+
+    @Bean
+    fun suggestMealsUseCase() = SuggestMealsUseCase(
+        object : MealSuggestions {
+            override fun find(tenantId: TenantId, phrase: String, preferredType: MealType?, limit: Int) =
+                listOf(MealSuggestion("Gulasz wołowy ($phrase, ${preferredType ?: "any"})", 700, false))
+        },
+    )
 
     companion object {
         val TODAY: LocalDate = LocalDate.of(2027, 1, 11)

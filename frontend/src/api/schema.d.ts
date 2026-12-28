@@ -177,6 +177,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/menu/meal-suggestions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Suggest meal names used before in menus of the tenant */
+        get: operations["suggest"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/shop/diets": {
         parameters: {
             query?: never;
@@ -316,6 +333,12 @@ export interface components {
             name: string;
             /** @enum {string} */
             type: "BREAKFAST" | "SECOND_BREAKFAST" | "LUNCH" | "AFTERNOON_SNACK" | "DINNER";
+            vegetarian: boolean;
+        };
+        MealSuggestionResponse: {
+            /** Format: int32 */
+            kcal: number;
+            name: string;
             vegetarian: boolean;
         };
         MenuDayAdminResponse: {
@@ -877,6 +900,39 @@ export interface operations {
             };
             /** @description Diet or variant not found */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetail"];
+                };
+            };
+        };
+    };
+    suggest: {
+        parameters: {
+            query: {
+                q: string;
+                /** @description Meal type to put first */
+                type?: "BREAKFAST" | "SECOND_BREAKFAST" | "LUNCH" | "AFTERNOON_SNACK" | "DINNER";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description At most 10 distinct names containing the query (case insensitive), meals of the given type first, then the most often used; kcal and vegetarian come from the latest use */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MealSuggestionResponse"][];
+                };
+            };
+            /** @description Query shorter than 2 or longer than 200 characters (field error on `q`) */
+            400: {
                 headers: {
                     [name: string]: unknown;
                 };
