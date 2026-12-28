@@ -4,7 +4,9 @@ import com.cateringplatform.diet.domain.DietRepository
 import com.cateringplatform.menu.application.DeleteMenuDayUseCase
 import com.cateringplatform.menu.application.GetDietMenuUseCase
 import com.cateringplatform.menu.application.GetShopMenuUseCase
+import com.cateringplatform.menu.application.MealSuggestions
 import com.cateringplatform.menu.application.SaveMenuDayUseCase
+import com.cateringplatform.menu.application.SuggestMealsUseCase
 import com.cateringplatform.menu.domain.MenuDayRepository
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
@@ -26,4 +28,7 @@ class MenuModuleConfig {
 
     @Bean
     fun getShopMenuUseCase(menuDays: MenuDayRepository, diets: DietRepository) = GetShopMenuUseCase(menuDays, diets)
+
+    @Bean
+    fun suggestMealsUseCase(suggestions: MealSuggestions) = SuggestMealsUseCase(suggestions)
 }

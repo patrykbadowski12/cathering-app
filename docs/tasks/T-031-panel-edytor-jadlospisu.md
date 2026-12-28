@@ -1,6 +1,6 @@
 # T-031 — Panel: edytor jadłospisu
 
-**Status:** REVIEW · **Etap:** A / E2 · **Kto:** Claude · **Zależy od:** T-028 · **ADR:** 0011, 0015
+**Status:** DONE · **Etap:** A / E2 · **Kto:** Claude · **Zależy od:** T-028 · **ADR:** 0011, 0015
 
 ## Cel
 Właściciel układa w panelu jadłospis diety tydzień po tygodniu: wpisuje posiłki dnia, zapisuje go albo usuwa i kopiuje gotowe dni.
