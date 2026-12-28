@@ -1,11 +1,13 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import {
   deleteMenuDay,
   fetchAdminMenu,
+  fetchMealSuggestions,
+  MEAL_SUGGESTION_MIN_LENGTH,
   saveMenuDay,
   type MealRequest,
 } from '@/features/admin-menu/adminMenuApi'
-import type { Week } from '@/features/menu/menuApi'
+import type { MealType, Week } from '@/features/menu/menuApi'
 
 export const adminMenuQueryKey = (dietId: string) => ['admin-menu', dietId]
 export const adminMenuWeekQueryKey = (dietId: string, week: Week) => [
@@ -61,5 +63,15 @@ export function useCopyMenuDays(dietId: string) {
       }
       return copied
     },
+  })
+}
+
+export function useMealSuggestions(phrase: string, type: MealType, enabled: boolean) {
+  return useQuery({
+    queryKey: ['meal-suggestions', phrase.toLowerCase(), type],
+    queryFn: () => fetchMealSuggestions(phrase, type),
+    enabled: enabled && phrase.length >= MEAL_SUGGESTION_MIN_LENGTH,
+    placeholderData: keepPreviousData,
+    staleTime: 30_000,
   })
 }
