@@ -1,10 +1,11 @@
-import { ArrowLeft, CircleAlert, ExternalLink } from 'lucide-react'
+import { ArrowLeft, CalendarDays, CircleAlert, ExternalLink } from 'lucide-react'
 import { Link, useLocation, useParams } from 'react-router'
 import { ApiError } from '@/api/apiError'
 import { DietDetailsForm } from '@/admin/diets/DietDetailsForm'
 import { DietStatusSection } from '@/admin/diets/DietStatusSection'
 import { StateBadge } from '@/admin/diets/StateBadge'
 import { VariantsSection } from '@/admin/diets/VariantsSection'
+import { menuEditorPath } from '@/features/admin-menu/menuPaths'
 import { useAdminDiet } from '@/features/admin-diets/useAdminDiets'
 import { SuccessStatus } from '@/features/forms/FormAlert'
 
@@ -75,6 +76,13 @@ export function EditDietPage() {
       <div className="mt-3 flex flex-wrap items-center gap-3">
         <h1 className="text-2xl font-semibold tracking-tight">{diet.name}</h1>
         <StateBadge state={diet.state} />
+        <Link
+          to={menuEditorPath(diet.id)}
+          className="inline-flex items-center gap-1 text-sm font-medium text-brand-strong hover:underline"
+        >
+          <CalendarDays aria-hidden className="size-4" />
+          Jadłospis
+        </Link>
         {diet.state === 'ACTIVE' && (
           <Link
             to={`/diety/${diet.slug}`}

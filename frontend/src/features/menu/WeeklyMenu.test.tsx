@@ -62,6 +62,21 @@ describe('WeeklyMenu', () => {
     expect(within(panel).queryByText(/^Razem/)).not.toBeInTheDocument()
   })
 
+  it('does not promise a menu for a past day without one', async () => {
+    const user = userEvent.setup()
+    server.use(menuHandler({ hasMenu: (date) => date === '2027-01-13' }))
+    renderWithProviders(<WeeklyMenu selection={keto} today={wednesday} />)
+    const tabs = await screen.findAllByRole('tab')
+
+    await user.click(tabs[1]!)
+
+    const panel = screen.getByRole('tabpanel')
+    expect(
+      within(panel).getByText('Ten dzień już minął, nie było na niego jadłospisu.'),
+    ).toBeInTheDocument()
+    expect(within(panel).queryByText(/pojawi się wkrótce/)).not.toBeInTheDocument()
+  })
+
   it('shows one message instead of tabs when the week has no menu', async () => {
     server.use(menuHandler({ hasMenu: () => false }))
     renderWithProviders(<WeeklyMenu selection={keto} today={wednesday} />)

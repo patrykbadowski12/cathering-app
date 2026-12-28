@@ -1,8 +1,14 @@
 import { ExternalLink } from 'lucide-react'
 import { Link, NavLink, Outlet } from 'react-router'
 import { Logo } from '@/components/Logo'
+import { MENU_ADMIN_PATH } from '@/features/admin-menu/menuPaths'
 
-const upcomingSections = ['Zamówienia', 'Jadłospis', 'Lista produkcyjna']
+const sections = [
+  { to: '/admin/diety', label: 'Diety' },
+  { to: MENU_ADMIN_PATH, label: 'Jadłospis' },
+]
+
+const upcomingSections = ['Zamówienia', 'Lista produkcyjna']
 
 // TODO(E4): protect the panel with the owner login.
 export function AdminLayout() {
@@ -28,20 +34,22 @@ export function AdminLayout() {
       <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-8 px-6 py-8 md:flex-row">
         <nav aria-label="Panel" className="shrink-0 md:w-52">
           <ul className="flex gap-1 overflow-x-auto md:flex-col">
-            <li>
-              <NavLink
-                to="/admin/diety"
-                className={({ isActive }) =>
-                  `block rounded-lg px-3 py-2 text-sm font-medium whitespace-nowrap transition ${
-                    isActive
-                      ? 'bg-white text-brand-strong shadow-sm ring-1 ring-slate-200'
-                      : 'text-slate-600 hover:bg-white'
-                  }`
-                }
-              >
-                Diety
-              </NavLink>
-            </li>
+            {sections.map(({ to, label }) => (
+              <li key={to}>
+                <NavLink
+                  to={to}
+                  className={({ isActive }) =>
+                    `block rounded-lg px-3 py-2 text-sm font-medium whitespace-nowrap transition ${
+                      isActive
+                        ? 'bg-white text-brand-strong shadow-sm ring-1 ring-slate-200'
+                        : 'text-slate-600 hover:bg-white'
+                    }`
+                  }
+                >
+                  {label}
+                </NavLink>
+              </li>
+            ))}
             {upcomingSections.map((section) => (
               <li key={section}>
                 <span

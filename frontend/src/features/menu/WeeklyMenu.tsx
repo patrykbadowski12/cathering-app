@@ -1,21 +1,14 @@
 import { Leaf } from 'lucide-react'
 import { useId, useRef, useState, type KeyboardEvent } from 'react'
 import {
+  parseIsoDate,
   toIsoDate,
   weekOf,
-  type MealType,
   type MenuSelection,
   type ShopMenuDay,
 } from '@/features/menu/menuApi'
+import { mealLabels } from '@/features/menu/mealLabels'
 import { useWeeklyMenu } from '@/features/menu/useWeeklyMenu'
-
-const mealLabels: Record<MealType, string> = {
-  BREAKFAST: 'Śniadanie',
-  SECOND_BREAKFAST: 'II śniadanie',
-  LUNCH: 'Obiad',
-  AFTERNOON_SNACK: 'Podwieczorek',
-  DINNER: 'Kolacja',
-}
 
 const weekdayFormat = new Intl.DateTimeFormat('pl-PL', { weekday: 'short' })
 const dateFormat = new Intl.DateTimeFormat('pl-PL', { day: '2-digit', month: '2-digit' })
@@ -24,11 +17,6 @@ const fullDateFormat = new Intl.DateTimeFormat('pl-PL', {
   day: 'numeric',
   month: 'long',
 })
-
-function parseDate(isoDate: string): Date {
-  const [year, month, day] = isoDate.split('-').map(Number)
-  return new Date(year ?? 1970, (month ?? 1) - 1, day ?? 1)
-}
 
 interface WeeklyMenuProps {
   selection: MenuSelection
@@ -82,6 +70,7 @@ export function WeeklyMenu({ selection, today = new Date() }: WeeklyMenuProps) {
         daysByDate={daysByDate}
         kcal={menu.kcal}
         selectedDate={week.dates.includes(selectedDate) ? selectedDate : week.from}
+        today={toIsoDate(today)}
         onSelect={setSelectedDate}
       />
     </div>
@@ -93,10 +82,11 @@ interface MenuTabsProps {
   daysByDate: Map<string, ShopMenuDay>
   kcal: number
   selectedDate: string
+  today: string
   onSelect: (date: string) => void
 }
 
-function MenuTabs({ dates, daysByDate, kcal, selectedDate, onSelect }: MenuTabsProps) {
+function MenuTabs({ dates, daysByDate, kcal, selectedDate, today, onSelect }: MenuTabsProps) {
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([])
   const idPrefix = useId()
   const selectedIndex = dates.indexOf(selectedDate)
@@ -133,7 +123,7 @@ function MenuTabs({ dates, daysByDate, kcal, selectedDate, onSelect }: MenuTabsP
         className="flex gap-1 overflow-x-auto border-b border-slate-200 bg-slate-50 p-2"
       >
         {dates.map((isoDate, index) => {
-          const date = parseDate(isoDate)
+          const date = parseIsoDate(isoDate)
           const selected = index === selectedIndex
           return (
             <button
@@ -169,7 +159,7 @@ function MenuTabs({ dates, daysByDate, kcal, selectedDate, onSelect }: MenuTabsP
       >
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h3 className="text-lg font-semibold first-letter:uppercase">
-            {fullDateFormat.format(parseDate(selectedDate))}
+            {fullDateFormat.format(parseIsoDate(selectedDate))}
           </h3>
           {selectedDay && (
             <p className="text-sm text-slate-500">
@@ -196,7 +186,11 @@ function MenuTabs({ dates, daysByDate, kcal, selectedDate, onSelect }: MenuTabsP
             ))}
           </ul>
         ) : (
-          <p className="mt-4 text-slate-600">Jadłospis na ten dzień pojawi się wkrótce.</p>
+          <p className="mt-4 text-slate-600">
+            {selectedDate < today
+              ? 'Ten dzień już minął, nie było na niego jadłospisu.'
+              : 'Jadłospis na ten dzień pojawi się wkrótce.'}
+          </p>
         )}
       </div>
     </div>

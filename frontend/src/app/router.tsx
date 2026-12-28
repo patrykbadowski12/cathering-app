@@ -34,6 +34,20 @@ export const router = createBrowserRouter([
           return { Component: EditDietPage }
         },
       },
+      {
+        path: 'jadlospis',
+        lazy: async () => {
+          const { MenuDietsPage } = await import('@/admin/menu/MenuDietsPage')
+          return { Component: MenuDietsPage }
+        },
+      },
+      {
+        path: 'jadlospis/:dietId',
+        lazy: async () => {
+          const { MenuEditorPage } = await import('@/admin/menu/MenuEditorPage')
+          return { Component: MenuEditorPage }
+        },
+      },
       { path: '*', element: <Navigate to="diety" replace /> },
     ],
   },

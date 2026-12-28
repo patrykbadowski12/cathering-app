@@ -2,6 +2,7 @@ import { CircleAlert, Plus } from 'lucide-react'
 import { Link } from 'react-router'
 import { StateBadge } from '@/admin/diets/StateBadge'
 import { useAdminDiets } from '@/features/admin-diets/useAdminDiets'
+import { menuEditorPath } from '@/features/admin-menu/menuPaths'
 import { formatPrice } from '@/features/diets/dietFormat'
 
 export function DietsAdminPage() {
@@ -93,6 +94,9 @@ function DietsTable() {
             <th scope="col" className="px-4 py-3 font-medium">
               Status
             </th>
+            <th scope="col" className="px-4 py-3 font-medium">
+              <span className="sr-only">Jadłospis</span>
+            </th>
           </tr>
         </thead>
         <tbody className="divide-y divide-slate-100">
@@ -129,6 +133,15 @@ function DietsTable() {
                 </td>
                 <td className="px-4 py-3">
                   <StateBadge state={diet.state} />
+                </td>
+                <td className="px-4 py-3 text-right">
+                  <Link
+                    to={menuEditorPath(diet.id)}
+                    aria-label={`Jadłospis: ${diet.name}`}
+                    className="font-medium whitespace-nowrap text-brand-strong hover:underline"
+                  >
+                    Jadłospis
+                  </Link>
                 </td>
               </tr>
             )
