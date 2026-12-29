@@ -1,0 +1,32 @@
+---
+import site from '../data/site.json'
+import LeafIcon from './LeafIcon.astro'
+
+const links = [
+    { href: '/#jak-to-dziala', label: 'Jak to działa' },
+    { href: '/#co-juz-dziala', label: 'Co już działa' },
+    { href: '/#pytania', label: 'Pytania' },
+]
+---
+
+<header class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-5 sm:px-6">
+    <a href="/" class="flex items-center gap-2.5 text-ink no-underline">
+        <span class="inline-flex size-9 items-center justify-center rounded-[10px] bg-brand text-white">
+            <LeafIcon class="size-5" />
+        </span>
+        <span class="font-display text-xl font-bold">{site.productName}</span>
+    </a>
+    <nav aria-label="Sekcje strony" class="flex flex-wrap items-center gap-x-6 gap-y-2 text-[15px]">
+        {links.map((link) => (
+            <a href={link.href} class="text-brand-deep hover:underline">
+                {link.label}
+            </a>
+        ))}
+        <a
+            href="/#zapisy"
+            class="rounded-full bg-brand px-4 py-2.5 font-semibold text-white hover:bg-brand-deep"
+        >
+            Dołącz do listy
+        </a>
+    </nav>
+</header>

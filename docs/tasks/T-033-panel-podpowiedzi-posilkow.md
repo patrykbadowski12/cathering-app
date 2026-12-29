@@ -1,6 +1,6 @@
 # T-033 — Panel: podpowiedzi nazw posiłków w edytorze jadłospisu
 
-**Status:** REVIEW · **Etap:** A / E2 · **Kto:** Claude · **Zależy od:** T-031, T-032 · **ADR:** 0011
+**Status:** DONE · **Etap:** A / E2 · **Kto:** Claude · **Zależy od:** T-031, T-032 · **ADR:** 0011
 
 ## Cel
 Pole „Nazwa” posiłku w edytorze jadłospisu podpowiada wcześniej wpisane dania; wybór podpowiedzi uzupełnia też kcal i „wegetariański”.

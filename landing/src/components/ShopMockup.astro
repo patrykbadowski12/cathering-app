@@ -1,0 +1,81 @@
+---
+const days = ['Pn', 'Wt', 'Śr', 'Cz', 'Pt', 'So', 'Nd']
+const selectedDayIndex = 2
+const meals = [
+    { type: 'Śniadanie', name: 'Omlet ze szpinakiem i fetą', kcal: 330 },
+    { type: 'II śniadanie', name: 'Jogurt grecki z orzechami', kcal: 210 },
+    { type: 'Obiad', name: 'Gulasz wołowy z kalafiorem', kcal: 490 },
+    { type: 'Podwieczorek', name: 'Mus z awokado i kakao', kcal: 170 },
+    { type: 'Kolacja', name: 'Łosoś z sałatką z rukoli', kcal: 300 },
+]
+const totalKcal = meals.reduce((sum, meal) => sum + meal.kcal, 0)
+const suggestions = [
+    { name: 'Gulasz wołowy', kcal: 720 },
+    { name: 'Gulasz z soczewicy', kcal: 540 },
+]
+---
+
+<div class="relative pb-36" aria-hidden="true">
+    <div class="overflow-hidden rounded-2xl bg-white text-ink shadow-[0_30px_60px_rgba(0,0,0,0.35)]">
+        <div class="flex items-center gap-1.5 border-b border-[#dfe8e2] bg-[#eef3ef] px-3.5 py-2.5">
+            <span class="size-2.5 rounded-full bg-[#d5ddd8]"></span>
+            <span class="size-2.5 rounded-full bg-[#d5ddd8]"></span>
+            <span class="size-2.5 rounded-full bg-[#d5ddd8]"></span>
+            <span class="ml-2.5 flex-1 rounded-md bg-white px-2.5 py-1 text-xs text-ink-muted">
+                twojcatering.pl
+            </span>
+        </div>
+        <div class="flex flex-col gap-3.5 p-5">
+            <div class="flex flex-wrap items-baseline justify-between gap-3">
+                <strong class="font-display text-lg">Jadłospis na ten tydzień</strong>
+                <span class="rounded-full bg-brand-soft px-2.5 py-1 text-[13px] font-semibold text-brand">
+                    Keto · 1500 kcal
+                </span>
+            </div>
+            <div class="grid grid-cols-7 gap-1 text-center text-xs">
+                {days.map((day, index) => (
+                    <span
+                        class:list={[
+                            'rounded-lg py-1.5',
+                            index === selectedDayIndex
+                                ? 'bg-brand font-semibold text-white'
+                                : 'bg-surface text-ink-muted',
+                        ]}
+                    >
+                        {day}
+                    </span>
+                ))}
+            </div>
+            <div class="flex flex-col">
+                {meals.map((meal) => (
+                    <div class="flex justify-between gap-3 border-t border-[#edf1ee] py-2 text-[13px]">
+                        <span class="min-w-0">
+                            <span class="block text-xs font-semibold text-brand">{meal.type}</span>
+                            {meal.name}
+                        </span>
+                        <span class="whitespace-nowrap text-ink-muted">ok. {meal.kcal} kcal</span>
+                    </div>
+                ))}
+            </div>
+            <div class="flex justify-between border-t border-[#edf1ee] pt-2.5 text-[13px]">
+                <span>Razem</span>
+                <strong>{totalKcal} kcal</strong>
+            </div>
+        </div>
+    </div>
+    <div class="absolute right-0 bottom-0 flex w-64 max-w-[75%] flex-col gap-2 rounded-xl bg-white p-3.5 text-[13px] text-ink shadow-[0_18px_40px_rgba(0,0,0,0.3)] sm:-right-2">
+        <strong class="text-xs font-semibold text-ink-muted">Panel · Obiad</strong>
+        <span class="rounded-lg border-2 border-brand px-2.5 py-1.5">gul|</span>
+        {suggestions.map((suggestion, index) => (
+            <span
+                class:list={[
+                    'flex justify-between rounded-lg px-2.5 py-1.5',
+                    index === 0 && 'bg-brand-soft',
+                ]}
+            >
+                <span>{suggestion.name}</span>
+                <span class="text-ink-muted">{suggestion.kcal} kcal</span>
+            </span>
+        ))}
+    </div>
+</div>

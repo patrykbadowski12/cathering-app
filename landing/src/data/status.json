@@ -1,0 +1,16 @@
+{
+  "ready": [
+    "Sklep pod Twoją marką: lista diet, ceny i strona diety",
+    "Warianty kaloryczne z osobnymi cenami",
+    "Jadłospis tygodnia przeliczany na wybraną kaloryczność",
+    "Edytor jadłospisu z kopiowaniem tygodnia",
+    "Podpowiedzi dań wpisanych wcześniej"
+  ],
+  "inProgress": [
+    "Zapytania o dietę ze sklepu prosto do panelu",
+    "Logowanie do panelu",
+    "Zamówienia w panelu",
+    "Lista produkcyjna dla kuchni",
+    "Własna domena i wdrożenie w chmurze"
+  ]
+}
