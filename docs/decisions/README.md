@@ -21,12 +21,13 @@ Format: krótki kontekst, decyzja i konsekwencje. Wzorzec: Michael Nygard, „Do
 | [0013](0013-granice-modulow-archunit.md) | Granice modułów: Gradle (zależności modułów) + testy ArchUnit (warstwy, dostęp między modułami, czysty shared kernel) | Accepted (wdrożenie: T-008) |
 | [0014](0014-model-diety-warianty-i-cena.md) | Dieta z wariantami kalorycznymi; cena brutto za dzień per wariant (`Money` w groszach, PLN); jadłospis per dieta; bez usuwania, tylko dezaktywacja | Accepted (wdrożenie: E1) |
 | [0015](0015-model-jadlospisu.md) | Jadłospis: agregat `MenuDay` (dieta + data + posiłki) w `module-menu`; stałe typy posiłków; kcal wpisane raz i skalowane do wariantu; przeszłe dni tylko do odczytu | Accepted (wdrożenie: E2) |
+| [0016](0016-customer-and-owner-accounts.md) | Konta panelu (właściciel, pracownik) i klienta bez haseł (link aktywacyjny, kod z maila); konto klienta per tenant z domownikami; zapytanie zakłada konto; płatności tylko u operatora | Accepted (wdrożenie: E4, E3, E9) |
 
 ## Otwarte decyzje
 
 | Pytanie | Opcje | Rozstrzygamy w |
 |---|---|---|
 | Rozpoznawanie tenanta w Fazie 2 (host, własne domeny, panel, proxy) | kierunek opisany w ADR 0007, do potwierdzenia | Faza 2 |
-| Zapytanie od klienta i zamówienie w panelu: pola, okres, dni dostaw, przerwy | do ustalenia (propozycja w rozmowie 2026-10-18) | przed E3 |
+| Zapytanie i zamówienie: pola pozycji, okres, dni dostaw, przerwy (kierunek: ADR 0016) | do ustalenia | przed E3 |
 | Gdzie żyje kod wspólny dla persystencji (`AuditableEntity`)? | kopia w module / osobny moduł techniczny / `shared-kernel` | T-009 (start E3) |
 | Deploy frontu: pliki serwowane przez Spring czy S3 + CloudFront? | ADR 0011 zostawia otwarte | E7 (deploy) |
