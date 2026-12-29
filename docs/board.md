@@ -57,6 +57,31 @@ Cel: właściciel układa w panelu jadłospis diety, a sklep pokazuje prawdziwy 
 | [T-032](tasks/T-032-api-podpowiedzi-posilkow.md) | API panelu: podpowiedzi nazw posiłków z wcześniejszych jadłospisów | Ty | DONE | T-028 |
 | [T-033](tasks/T-033-panel-podpowiedzi-posilkow.md) | Panel: podpowiedzi nazw posiłków w edytorze | Claude | DONE | T-031, T-032 |
 
+## Etap A / E4 — Konta i logowanie (ADR 0016)
+
+Cel: właściciel i jego zespół logują się do panelu, a klient zakłada konto w sklepie i zarządza domownikami; logowanie bez haseł (link aktywacyjny, kod z maila). Na tym stoją zapytania (E3), zamówienia (E5) i panel klienta (E9). Małe zadania, jedno na PR. Pierwszy klikalny efekt: T-037 → T-042 i T-050 (logowanie do panelu); potem konta klientów (T-044–T-047, T-051, T-053, T-054) i zespół (T-048, T-049, T-052).
+
+| ID | Zadanie | Kto | Status | Zależy od |
+|---|---|---|---|---|
+| [T-037](tasks/T-037-mail-sending.md) | Mail sending: Spring Mail and Mailpit | Ty | TODO | — |
+| [T-038](tasks/T-038-account-module-panel-user.md) | Account module and panel user | Ty | TODO | T-037 |
+| [T-039](tasks/T-039-activation-link.md) | Activation link | Ty | TODO | T-038 |
+| [T-040](tasks/T-040-first-owner-bootstrap.md) | First owner from configuration | Ty | TODO | T-039 |
+| [T-041](tasks/T-041-login-codes.md) | Login codes: request and verify | Ty | TODO | T-040 |
+| [T-042](tasks/T-042-panel-session-security.md) | Panel login session and protected admin API | Ty | TODO | T-041 |
+| [T-043](tasks/T-043-login-rate-limits.md) | Rate limits for login codes | Ty | TODO | T-042 |
+| [T-044](tasks/T-044-customer-account-model.md) | Customer account with household members | Ty | TODO | T-039 |
+| [T-045](tasks/T-045-customer-login.md) | Customer login in the shop | Ty | TODO | T-042, T-044 |
+| [T-046](tasks/T-046-customer-sign-up-api.md) | Shop API: customer sign-up | Ty | TODO | T-045 |
+| [T-047](tasks/T-047-customer-profile-api.md) | Shop API: profile and household members | Ty | TODO | T-045 |
+| [T-048](tasks/T-048-team-invitations-api.md) | Admin API: team list and invitations | Ty | TODO | T-042 |
+| [T-049](tasks/T-049-team-roles-api.md) | Admin API: role change and access disable | Ty | TODO | T-048 |
+| [T-050](tasks/T-050-panel-login-screen.md) | Admin panel: login and protected area | Claude | TODO | T-042 |
+| [T-051](tasks/T-051-shop-login-activation-screens.md) | Shop: login and account activation | Claude | TODO | T-045, T-050 |
+| [T-052](tasks/T-052-team-screen.md) | Admin panel: team screen | Claude | TODO | T-049, T-050 |
+| [T-053](tasks/T-053-shop-sign-up-screen.md) | Shop: sign-up | Claude | TODO | T-046, T-051 |
+| [T-054](tasks/T-054-customer-account-screen.md) | Shop: my account with household members | Claude | TODO | T-047, T-051 |
+
 ## Landing page
 
 Cel: strona produktu dla cateringów, która tłumaczy, czym jest platforma, mówi uczciwie, co już działa, i zbiera zgłoszenia do pilotażu. Statyczna, w `landing/`, wdrażana automatycznie (bez backendu). Kolejność: T-034 → T-035 i T-036.
@@ -77,13 +102,13 @@ Każdy epik kończy się czymś, co da się kliknąć. Backend (Ty) dostarcza ko
 |---|---|---|
 | E1 — Diety | agregat `Diet` z wariantami (ADR 0014), cena jako `Money`, aktywna/nieaktywna, slug do URL-i; endpointy w `/api/v1/shop` i `/api/v1/admin` | sklep: lista i szczegóły diety z wyborem kaloryczności · panel: zarządzanie dietami i wariantami |
 | E2 — Jadłospis | model: dieta → dzień → posiłki, edycja, odczyt na zakres dat | sklep: jadłospis na tydzień · panel: edytor jadłospisu |
-| E3 — Zapytania | zapis zapytania (wariant, kontakt, preferencje), mail do właściciela, ochrona przed botami (honeypot, limit z IP) | sklep: formularz zapytania · panel: lista zapytań ze statusem |
-| E4 — Logowanie właściciela | Spring Security, sesja + CSRF, użytkownik powiązany z tenantem; `/api/v1/admin/**` wymaga sesji, tenant użytkownika = tenant z hosta | logowanie, chroniona strefa `/admin` |
+| E3 — Zapytania z konta | zapytanie z pozycjami per osoba (ADR 0016), zakłada konto klienta, mail do właściciela | sklep: formularz zapytania · panel: lista zapytań ze statusem |
+| E4 — Konta i logowanie | konta właściciela i klienta (ADR 0016): link aktywacyjny, logowanie kodem z maila, osoby na koncie; Spring Security, sesja + CSRF, tenant użytkownika = tenant z hosta | logowanie (sklep i panel), chroniona strefa `/admin`, konto klienta z domownikami |
 | E5 — Zamówienia w panelu | `module-order`: właściciel wprowadza ustalone zamówienie (zwykle z zapytania); model do ustalenia przed E3 | panel: tworzenie i edycja zamówień, lista |
 | E6 — Lista produkcyjna | zestawienie na dzień: ile jakich posiłków (z zamówień + jadłospisu) | panel: widok dnia, wydruk |
 | E7 — Deploy | obraz Docker, ECR, AWS, wysyłka maili (SES), domena, deploy frontu (otwarta decyzja w ADR); CI wcześniej w T-017 | build frontu w pipeline |
 | E8 — Powiadomienia | outbox (ADR 0004), mail/SMS do właściciela, przypomnienie klientowi o końcu diety | panel: ustawienia powiadomień |
-| E9 — Samoobsługa klienta | link z maila do zamówienia, przerwy z terminem zgłoszenia | strona zarządzania zamówieniem |
+| E9 — Panel klienta | kalendarz dostaw per osoba, przerwy do godziny granicznej, powiadomienie właściciela | sklep: kalendarz klienta i zgłaszanie przerw |
 | E10 — Obserwowalność | logi strukturalne, metryki, tracing, alerty | — |
 
-Kolejność: E4 musi być przed tym, jak panel trafi do kogokolwiek poza nami (najpóźniej przed pierwszym deployem).
+Kolejność (ADR 0016): E4 → E3 → E5 → E9 → E6 → E7.

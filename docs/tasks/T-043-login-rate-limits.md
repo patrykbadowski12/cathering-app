@@ -1,0 +1,14 @@
+# T-043 — Rate limits for login codes
+
+**Status:** TODO · **Etap:** A / E4 · **Kto:** Ty · **Zależy od:** T-042 · **ADR:** 0016
+
+## Cel
+Ograniczenie wysyłek kodów, żeby nikt nie zasypał skrzynki ani nie zgadywał kodów masowo.
+
+## Decyzje (2026-12-29)
+- Limity na adres e-mail i na IP (wartości w konfiguracji); przekroczenie → 429 z `Retry-After`.
+- Liczniki w pamięci na start; przeniesienie do bazy lub Redisa przy kilku instancjach (E7).
+
+## Kryteria akceptacji
+- [ ] Testy przekroczenia limitów dla e-maila i IP.
+- [ ] `openapi.json` odświeżony; `./gradlew build` i CI zielone.
