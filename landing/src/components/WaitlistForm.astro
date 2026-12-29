@@ -1,0 +1,74 @@
+---
+import site from '../data/site.json'
+
+const isEnabled = site.waitlistFormAction !== ''
+const dailyDietOptions = ['Dopiero startujemy', 'Do 50', '50–150', '150–300', 'Ponad 300']
+const fieldClass =
+    'rounded-[10px] border border-line bg-white px-3 py-3 text-base font-normal text-ink focus:border-brand focus:ring-2 focus:ring-brand/30 focus:outline-none disabled:bg-surface'
+const labelClass = 'flex flex-col gap-1.5 text-sm font-semibold'
+---
+
+<form
+    method="post"
+    action={isEnabled ? site.waitlistFormAction : undefined}
+    class="flex min-w-0 flex-[1_1_420px] flex-col gap-4 rounded-2xl bg-white p-6 text-ink sm:p-7"
+>
+    {!isEnabled && (
+        <p class="rounded-[10px] bg-brand-soft px-3 py-2.5 text-sm text-brand-deep" role="status">
+            Zapisy ruszą za kilka dni. Formularz jest jeszcze nieaktywny.
+        </p>
+    )}
+    <fieldset disabled={!isEnabled} class="flex flex-col gap-4">
+        <legend class="sr-only">Zgłoszenie na listę oczekujących</legend>
+        <label class={labelClass}>
+            Nazwa cateringu
+            <input
+                name="company"
+                type="text"
+                autocomplete="organization"
+                required
+                class={fieldClass}
+            />
+        </label>
+        <label class={labelClass}>
+            E-mail
+            <input name="email" type="email" autocomplete="email" required class={fieldClass} />
+        </label>
+        <label class={labelClass}>
+            Ile diet dostarczacie dziennie?
+            <select name="dailyDiets" class={fieldClass}>
+                {dailyDietOptions.map((option) => (
+                    <option>{option}</option>
+                ))}
+            </select>
+        </label>
+        <label class={labelClass}>
+            Czego dziś najbardziej brakuje? (opcjonalnie)
+            <textarea name="message" rows="3" class:list={[fieldClass, 'resize-y']}></textarea>
+        </label>
+        <label class="flex items-start gap-2.5 text-[13px] leading-snug text-ink-soft">
+            <input
+                name="consent"
+                type="checkbox"
+                value="yes"
+                required
+                class="mt-0.5 size-5 flex-none accent-brand"
+            />
+            <span>
+                Zgadzam się na kontakt w sprawie pilotażu.{' '}
+                {site.dataController && `Administratorem danych jest ${site.dataController}. `}
+                Szczegóły w{' '}
+                <a href="/polityka-prywatnosci" class="text-brand-deep underline">
+                    polityce prywatności
+                </a>
+                .
+            </span>
+        </label>
+        <button
+            type="submit"
+            class="min-h-12 cursor-pointer rounded-full bg-accent px-6 py-3.5 text-base font-semibold text-accent-ink hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-60"
+        >
+            Zapisz mnie
+        </button>
+    </fieldset>
+</form>

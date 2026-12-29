@@ -1,0 +1,21 @@
+---
+import site from '../data/site.json'
+
+const year = new Date().getFullYear()
+---
+
+<footer class="mx-auto flex max-w-6xl flex-wrap justify-between gap-4 px-4 py-8 text-sm text-ink-muted sm:px-6">
+    <span>
+        © {year} {site.productName}
+    </span>
+    <span class="flex flex-wrap gap-5">
+        <a href="/polityka-prywatnosci" class="text-brand-deep hover:underline">
+            Polityka prywatności
+        </a>
+        {site.contactEmail && (
+            <a href={`mailto:${site.contactEmail}`} class="text-brand-deep hover:underline">
+                {site.contactEmail}
+            </a>
+        )}
+    </span>
+</footer>

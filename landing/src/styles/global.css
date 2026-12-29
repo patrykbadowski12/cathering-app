@@ -1,0 +1,46 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource/space-grotesk/500.css';
+@import '@fontsource/space-grotesk/700.css';
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Space Grotesk', 'Inter Variable', ui-sans-serif, sans-serif;
+
+  --color-ink: #14231a;
+  --color-ink-soft: #3d4f44;
+  --color-ink-muted: #55675c;
+  --color-brand: #1f7a4d;
+  --color-brand-deep: #0f3d26;
+  --color-brand-soft: #e3f2e9;
+  --color-brand-on-deep: #d4e9dc;
+  --color-brand-on-deep-muted: #a9cdb8;
+  --color-surface: #f4f7f5;
+  --color-line: #c5d3ca;
+  --color-accent: #ff9f2e;
+  --color-accent-ink: #1c1206;
+  --color-accent-on-deep: #ffb35c;
+  --color-progress: #b45f06;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+  }
+}

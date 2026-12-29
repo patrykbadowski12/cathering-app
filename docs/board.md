@@ -55,7 +55,17 @@ Cel: właściciel układa w panelu jadłospis diety, a sklep pokazuje prawdziwy 
 | [T-030](tasks/T-030-sklep-prawdziwy-jadlospis.md) | Sklep: prawdziwy jadłospis zamiast danych przykładowych | Claude | DONE | T-029 |
 | [T-031](tasks/T-031-panel-edytor-jadlospisu.md) | Panel: edytor jadłospisu | Claude | DONE | T-028 |
 | [T-032](tasks/T-032-api-podpowiedzi-posilkow.md) | API panelu: podpowiedzi nazw posiłków z wcześniejszych jadłospisów | Ty | DONE | T-028 |
-| [T-033](tasks/T-033-panel-podpowiedzi-posilkow.md) | Panel: podpowiedzi nazw posiłków w edytorze | Claude | REVIEW | T-031, T-032 |
+| [T-033](tasks/T-033-panel-podpowiedzi-posilkow.md) | Panel: podpowiedzi nazw posiłków w edytorze | Claude | DONE | T-031, T-032 |
+
+## Landing page
+
+Cel: strona produktu dla cateringów, która tłumaczy, czym jest platforma, mówi uczciwie, co już działa, i zbiera zgłoszenia do pilotażu. Statyczna, w `landing/`, wdrażana automatycznie (bez backendu). Kolejność: T-034 → T-035 i T-036.
+
+| ID | Zadanie | Kto | Status | Zależy od |
+|---|---|---|---|---|
+| [T-034](tasks/T-034-landing-page.md) | Product landing page in `landing/` (Astro, content in data files, CI job) | Claude | REVIEW | — |
+| [T-035](tasks/T-035-landing-deployment.md) | Cloudflare Pages deployment and domain | Ty | TODO | T-034 |
+| [T-036](tasks/T-036-landing-waitlist-privacy.md) | Waitlist submissions and privacy policy | Ty | TODO | T-034 |
 
 ## Epiki (pionowe kawałki: backend + frontend; rozpisujemy, gdy dojdziemy)
 
