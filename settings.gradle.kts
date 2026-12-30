@@ -5,5 +5,6 @@ include(
     "module-diet",
     "module-menu",
     "module-order",
+    "module-notification",
     "app",
 )

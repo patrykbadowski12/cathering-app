@@ -4,6 +4,9 @@ spring:
   jpa:
     hibernate:
       ddl-auto: validate
+  mail:
+    host: localhost
+    port: 1025
   web:
     locale: en
     locale-resolver: fixed
@@ -13,6 +16,9 @@ catering:
     default:
       id: 01a126ba-571b-7528-b147-9e6c0cc32e7e
       slug: testdieta
+  mail:
+    from: no-reply@catering.local
+    from-name: Catering
 
 logging:
   pattern:
