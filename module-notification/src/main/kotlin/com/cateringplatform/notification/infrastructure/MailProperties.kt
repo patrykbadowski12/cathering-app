@@ -6,4 +6,5 @@ import org.springframework.boot.context.properties.ConfigurationProperties
 data class MailProperties(
     val from: String,
     val fromName: String,
+    val linkBaseUrl: String,
 )

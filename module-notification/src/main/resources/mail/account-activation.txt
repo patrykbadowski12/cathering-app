@@ -1,0 +1,6 @@
+Dzień dobry,
+
+aby aktywować konto, otwórz link:
+[(${activationUrl})]
+
+Link jest ważny do [(${expiresAt})]. Jeśli to nie Ty zakładałeś konto, zignoruj tę wiadomość.

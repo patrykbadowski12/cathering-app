@@ -1,6 +1,6 @@
 # T-038 — Account module and panel user
 
-**Status:** REVIEW · **Etap:** A / E4 · **Kto:** Ty · **Zależy od:** T-037 · **ADR:** 0016, 0008, 0013
+**Status:** DONE · **Etap:** A / E4 · **Kto:** Ty · **Zależy od:** T-037 · **ADR:** 0016, 0008, 0013
 
 ## Cel
 Nowy moduł `module-account` z kontem panelu (właściciel lub pracownik). Bez endpointów – sam model, reguły i zapis.
@@ -20,4 +20,4 @@ Nowy moduł `module-account` z kontem panelu (właściciel lub pracownik). Bez e
 - [x] Moduł z warstwami, sprawdzany przez ArchUnit; migracja tabeli kont panelu.
 - [x] Testy jednostkowe reguł (ostatni właściciel, przejścia statusów) i test repozytorium na Postgresie.
 - [x] `./gradlew build` zielony.
-- [ ] CI zielone.
+- [x] CI zielone.
