@@ -17,6 +17,9 @@
     "description" : "Diets offered to customers",
     "name" : "DietShop"
   }, {
+    "description" : "Activation of panel and customer accounts with a link from an email",
+    "name" : "AccountActivation"
+  }, {
     "description" : "Diet management for the catering owner",
     "name" : "DietAdmin"
   } ],
@@ -735,6 +738,38 @@
         "tags" : [ "MenuAdmin" ]
       }
     },
+    "/api/v1/shop/account-activations" : {
+      "post" : {
+        "operationId" : "activate",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ActivateAccountRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "204" : {
+            "description" : "Account activated"
+          },
+          "400" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description" : "Token is unknown, used, revoked or expired (field error on `token`)"
+          }
+        },
+        "summary" : "Activate an account with the token from the activation link",
+        "tags" : [ "AccountActivation" ]
+      }
+    },
     "/api/v1/shop/diets" : {
       "get" : {
         "operationId" : "listDiets",
@@ -869,6 +904,17 @@
   },
   "components" : {
     "schemas" : {
+      "ActivateAccountRequest" : {
+        "type" : "object",
+        "properties" : {
+          "token" : {
+            "type" : "string",
+            "maxLength" : 100,
+            "minLength" : 0
+          }
+        },
+        "required" : [ "token" ]
+      },
       "ChangeDietVariantPriceRequest" : {
         "type" : "object",
         "properties" : {

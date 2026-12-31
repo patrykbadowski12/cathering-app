@@ -1,6 +1,7 @@
 package com.cateringplatform.notification.infrastructure
 
 import com.cateringplatform.notification.application.OutgoingMail
+import com.cateringplatform.shared.email.EmailAddress
 import com.icegreen.greenmail.junit5.GreenMailExtension
 import com.icegreen.greenmail.util.ServerSetupTest
 import jakarta.mail.Multipart
@@ -29,7 +30,7 @@ class SmtpMailSenderTest {
         // when
         sender.send(
             OutgoingMail(
-                to = "anna@example.com",
+                to = EmailAddress.of("anna@example.com"),
                 subject = "Witaj w cateringu",
                 template = "test-mail",
                 variables = mapOf("name" to "Anna"),
@@ -55,7 +56,7 @@ class SmtpMailSenderTest {
         // when
         sender.send(
             OutgoingMail(
-                to = "anna@example.com",
+                to = EmailAddress.of("anna@example.com"),
                 subject = "Test",
                 template = "test-mail",
                 variables = mapOf("name" to "<b>Anna</b>"),
@@ -74,7 +75,7 @@ class SmtpMailSenderTest {
         val sender = senderOnPort(closedPort)
 
         // when
-        sender.send(OutgoingMail(to = "anna@example.com", subject = "Test", template = "test-mail"))
+        sender.send(OutgoingMail(to = EmailAddress.of("anna@example.com"), subject = "Test", template = "test-mail"))
 
         // then
         assertTrue(greenMail.receivedMessages.isEmpty())
@@ -86,7 +87,11 @@ class SmtpMailSenderTest {
             this.port = port
         },
         templateEngine = mailTemplateEngine(),
-        properties = MailProperties(from = "no-reply@catering.test", fromName = "Catering Test"),
+        properties = MailProperties(
+            from = "no-reply@catering.test",
+            fromName = "Catering Test",
+            linkBaseUrl = "http://localhost:5173",
+        ),
     )
 
     private fun textPart(message: MimeMessage, mimeType: String): String =

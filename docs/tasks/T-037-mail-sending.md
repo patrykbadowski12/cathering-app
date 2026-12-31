@@ -16,6 +16,6 @@ Aplikacja umie wysłać mail. Lokalnie trafia on do Mailpit, na AWS (E7) do SES 
 ## Kryteria akceptacji
 - [x] Mailpit w `compose.yaml`; w README, jak podejrzeć maile.
 - [x] Adapter wysyła część tekstową i HTML z szablonu, escapuje zmienne w HTML, a niedostępny serwer SMTP nie przerywa wywołania (testy).
-- [ ] Mail nie wychodzi, gdy transakcja się wycofa – test razem z pierwszym listenerem w T-039.
+- [x] Mail nie wychodzi, gdy transakcja się wycofa – test razem z pierwszym listenerem w T-039 (`AccountActivationApiTest`).
 - [x] `./gradlew build` zielony.
 - [x] CI zielone.

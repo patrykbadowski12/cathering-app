@@ -9,3 +9,5 @@ class InvalidTeamException(
 
 class TeamMemberNotFoundException(memberId: TeamMemberId) :
     RuntimeException("Team member ${memberId.value} not found")
+
+class InvalidActivationTokenException : DomainValidationException("token", "Activation link is invalid or has expired")

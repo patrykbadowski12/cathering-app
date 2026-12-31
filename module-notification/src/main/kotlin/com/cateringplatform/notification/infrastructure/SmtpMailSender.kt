@@ -21,7 +21,7 @@ class SmtpMailSender(
         val message = javaMailSender.createMimeMessage()
         MimeMessageHelper(message, true, Charsets.UTF_8.name()).apply {
             setFrom(properties.from, properties.fromName)
-            setTo(mail.to)
+            setTo(mail.to.value)
             setSubject(mail.subject)
             setText(
                 templateEngine.process("${mail.template}.txt", context),
