@@ -63,8 +63,8 @@ Cel: właściciel i jego zespół logują się do panelu, a klient zakłada kont
 
 | ID | Zadanie | Kto | Status | Zależy od |
 |---|---|---|---|---|
-| [T-037](tasks/T-037-mail-sending.md) | Mail sending: Spring Mail and Mailpit | Ty | REVIEW | — |
-| [T-038](tasks/T-038-account-module-panel-user.md) | Account module and panel user | Ty | TODO | T-037 |
+| [T-037](tasks/T-037-mail-sending.md) | Mail sending: Spring Mail and Mailpit | Ty | DONE | — |
+| [T-038](tasks/T-038-account-module-panel-user.md) | Account module and panel user | Ty | REVIEW | T-037 |
 | [T-039](tasks/T-039-activation-link.md) | Activation link | Ty | TODO | T-038 |
 | [T-040](tasks/T-040-first-owner-bootstrap.md) | First owner from configuration | Ty | TODO | T-039 |
 | [T-041](tasks/T-041-login-codes.md) | Login codes: request and verify | Ty | TODO | T-040 |

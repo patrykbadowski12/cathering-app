@@ -9,6 +9,7 @@ dependencies {
     implementation(project(":module-menu"))
     implementation(project(":module-order"))
     implementation(project(":module-notification"))
+    implementation(project(":module-account"))
     implementation("org.springframework.boot:spring-boot-starter-web")
     implementation("org.springframework.boot:spring-boot-starter")
     implementation("org.springframework.boot:spring-boot-starter-data-jpa")

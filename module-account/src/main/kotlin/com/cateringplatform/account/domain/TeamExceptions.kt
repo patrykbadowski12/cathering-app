@@ -1,0 +1,11 @@
+package com.cateringplatform.account.domain
+
+import com.cateringplatform.shared.error.DomainValidationException
+
+class InvalidTeamException(
+    field: String,
+    message: String,
+) : DomainValidationException(field, message)
+
+class TeamMemberNotFoundException(memberId: TeamMemberId) :
+    RuntimeException("Team member ${memberId.value} not found")
