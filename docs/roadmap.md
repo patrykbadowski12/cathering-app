@@ -35,6 +35,7 @@ Kolejność prac od dziś do produktu, który da się pokazać i sprzedać. Wizj
 ## Etap C — wielu klientów (Faza 2 i 3 z `plan-projektu-fazy.md`)
 - Rozpoznawanie tenanta po hoście (kierunek w ADR 0007), tabela tenantów, własne domeny.
 - Wygląd per tenant (`theme_config`): kolory, logo, teksty.
+- Do przegadania: własna strona główna per catering (inny układ, ten sam backend i przebieg zamawiania), np. gotowe szablony do wyboru i bloki do układania w panelu; strona na zamówienie przez nasze API jako płatny dodatek. Przy okazji wraca SEO sklepu (renderowanie po stronie serwera, ADR 0011).
 - Samoobsługowe zakładanie konta cateringu i abonament.
 
 ## Backlog pomysłów (bez kolejności; wybieramy według potrzeb prawdziwych właścicieli)

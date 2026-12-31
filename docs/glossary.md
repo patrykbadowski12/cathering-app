@@ -15,7 +15,11 @@ Te same słowa w rozmowie, w kodzie i w bazie. Jeśli nazwa w kodzie różni si�
 | Zapytanie | _do ustalenia_ | Wiadomość klienta końcowego ze sklepu: wybrany wariant diety, kontakt i preferencje. Trafia mailem do właściciela i na listę w panelu |
 | Zamówienie | _do ustalenia_ | Ustalona z klientem dostawa diety, wprowadzana przez właściciela w panelu (zwykle na podstawie zapytania) |
 | Klient końcowy | _do ustalenia_ | Osoba zamawiająca jedzenie u cateringu (nie nasz klient!) |
-| Właściciel | _do ustalenia (E4)_ | Osoba zarządzająca tenantem w panelu, czyli nasz płacący klient |
+| Zespół | `Team` | Osoby z dostępem do panelu cateringu; jeden zespół na tenanta. Pilnuje, by catering miał co najmniej jednego aktywnego właściciela (ADR 0016) |
+| Członek zespołu | `TeamMember` | Osoba z dostępem do panelu: e-mail, rola i status (zaproszony, aktywny, wyłączony). Kont się nie usuwa, tylko wyłącza |
+| Właściciel | `TeamRole.OWNER` | Członek zespołu z pełnym dostępem, także do zarządzania zespołem; zwykle nasz płacący klient |
+| Pracownik | `TeamRole.STAFF` | Członek zespołu z dostępem do panelu bez zarządzania zespołem |
+| Adres e-mail | `EmailAddress` | Adres przycięty i zapisany małymi literami; ten sam adres może mieć osobne konta w różnych cateringach |
 | Sklep | `/`, `/api/v1/shop` | Publiczna część strony tenanta dla klienta końcowego: diety, jadłospis, zgłoszenie zamówienia (ADR 0012) |
 | Panel | `/admin`, `/api/v1/admin` | Część strony tenanta dla zalogowanego właściciela: zamówienia, lista produkcyjna, diety, jadłospisy (ADR 0012) |
 | Lista produkcyjna | _do ustalenia (E6)_ | Zestawienie na dany dzień: ile jakich posiłków przygotować, wyliczone z zamówień i jadłospisu |

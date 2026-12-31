@@ -1,6 +1,6 @@
 # T-037 — Mail sending: Spring Mail and Mailpit
 
-**Status:** REVIEW · **Etap:** A / E4 · **Kto:** Ty · **Zależy od:** — · **ADR:** 0016, 0004
+**Status:** DONE · **Etap:** A / E4 · **Kto:** Ty · **Zależy od:** — · **ADR:** 0016, 0004
 
 ## Cel
 Aplikacja umie wysłać mail. Lokalnie trafia on do Mailpit, na AWS (E7) do SES bez zmian w kodzie modułów.
@@ -18,4 +18,4 @@ Aplikacja umie wysłać mail. Lokalnie trafia on do Mailpit, na AWS (E7) do SES 
 - [x] Adapter wysyła część tekstową i HTML z szablonu, escapuje zmienne w HTML, a niedostępny serwer SMTP nie przerywa wywołania (testy).
 - [ ] Mail nie wychodzi, gdy transakcja się wycofa – test razem z pierwszym listenerem w T-039.
 - [x] `./gradlew build` zielony.
-- [ ] CI zielone.
+- [x] CI zielone.

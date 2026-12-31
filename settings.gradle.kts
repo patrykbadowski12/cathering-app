@@ -6,5 +6,6 @@ include(
     "module-menu",
     "module-order",
     "module-notification",
+    "module-account",
     "app",
 )
