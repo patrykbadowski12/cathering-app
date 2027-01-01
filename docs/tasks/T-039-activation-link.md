@@ -1,6 +1,6 @@
 # T-039 — Activation link
 
-**Status:** REVIEW · **Etap:** A / E4 · **Kto:** Ty · **Zależy od:** T-038 · **ADR:** 0016
+**Status:** DONE · **Etap:** A / E4 · **Kto:** Ty · **Zależy od:** T-038 · **ADR:** 0016
 
 ## Cel
 Konto aktywuje się linkiem z maila. Mechanizm posłuży też zaproszeniom do zespołu i rejestracji klientów.
@@ -18,7 +18,7 @@ Konto aktywuje się linkiem z maila. Mechanizm posłuży też zaproszeniom do ze
 
 ## Kryteria akceptacji
 - [x] Endpoint aktywacji opisany w OpenAPI; wygasły, użyty lub nieznany token → ten sam błąd.
-- [x] Mail z linkiem aktywacyjnym (szablon `account-activation`); pierwszy realny mail w Mailpit po T-040.
+- [x] Mail z linkiem aktywacyjnym (szablon `account-activation`); pierwszy realny mail w Mailpit przy zaproszeniach (T-048) albo onboardingu (T-055).
 - [x] Testy: aktywacja, wygaśnięcie, ponowne użycie, unieważnienie przez nowy link, brak maila po wycofaniu transakcji.
 - [x] `openapi.json` odświeżony; `./gradlew build` zielony.
-- [ ] CI zielone.
+- [x] CI zielone.

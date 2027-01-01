@@ -4,3 +4,7 @@ spring:
     url: jdbc:postgresql://localhost:5432/catering_database
     username: testUser
     password: "1234567890!"
+
+catering:
+  dev:
+    owner-email: owner@catering.local
