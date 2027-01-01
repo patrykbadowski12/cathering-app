@@ -1,0 +1,5 @@
+Dzień dobry,
+
+Twój kod logowania: [(${code})]
+
+Kod jest ważny do godziny [(${expiresAt})] i można go użyć raz. Jeśli to nie Ty próbujesz się zalogować, zignoruj tę wiadomość.

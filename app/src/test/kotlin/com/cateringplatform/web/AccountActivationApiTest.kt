@@ -7,8 +7,6 @@ import com.cateringplatform.account.domain.TeamMember
 import com.cateringplatform.account.domain.TeamMemberStatus
 import com.cateringplatform.account.domain.TeamRepository
 import com.cateringplatform.account.domain.TeamRole
-import com.cateringplatform.notification.application.MailSender
-import com.cateringplatform.notification.application.OutgoingMail
 import com.cateringplatform.shared.email.EmailAddress
 import com.cateringplatform.shared.tenant.TenantId
 import com.cateringplatform.tenant.TenantProperties
@@ -17,11 +15,8 @@ import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.boot.test.context.SpringBootTest
-import org.springframework.boot.test.context.TestConfiguration
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc
-import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Import
-import org.springframework.context.annotation.Primary
 import org.springframework.http.MediaType
 import org.springframework.test.web.servlet.MockMvc
 import org.springframework.test.web.servlet.ResultActionsDsl
@@ -31,7 +26,7 @@ import java.util.UUID
 
 @SpringBootTest
 @AutoConfigureMockMvc
-@Import(TestcontainersConfiguration::class, AccountActivationApiTest.RecordingMailConfiguration::class)
+@Import(TestcontainersConfiguration::class, RecordingMailConfiguration::class)
 class AccountActivationApiTest @Autowired constructor(
     private val mockMvc: MockMvc,
     private val teams: TeamRepository,
@@ -103,20 +98,5 @@ class AccountActivationApiTest @Autowired constructor(
     private fun activate(token: String): ResultActionsDsl = mockMvc.post("/api/v1/shop/account-activations") {
         contentType = MediaType.APPLICATION_JSON
         content = """{"token": "$token"}"""
-    }
-
-    class RecordingMailSender : MailSender {
-        val sent = mutableListOf<OutgoingMail>()
-
-        override fun send(mail: OutgoingMail) {
-            sent.add(mail)
-        }
-    }
-
-    @TestConfiguration(proxyBeanMethods = false)
-    class RecordingMailConfiguration {
-        @Bean
-        @Primary
-        fun recordingMailSender() = RecordingMailSender()
     }
 }

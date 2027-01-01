@@ -1,0 +1,112 @@
+package com.cateringplatform.web
+
+import com.cateringplatform.TestcontainersConfiguration
+import com.cateringplatform.account.application.VerifyTeamMemberLoginCodeUseCase
+import com.cateringplatform.account.domain.InvalidLoginCodeException
+import com.cateringplatform.account.domain.Team
+import com.cateringplatform.account.domain.TeamMember
+import com.cateringplatform.account.domain.TeamRepository
+import com.cateringplatform.account.domain.TeamRole
+import com.cateringplatform.shared.email.EmailAddress
+import com.cateringplatform.shared.tenant.TenantId
+import com.cateringplatform.tenant.TenantProperties
+import org.assertj.core.api.Assertions.assertThat
+import org.assertj.core.api.Assertions.assertThatThrownBy
+import org.junit.jupiter.api.BeforeEach
+import org.junit.jupiter.api.Test
+import org.springframework.beans.factory.annotation.Autowired
+import org.springframework.boot.test.context.SpringBootTest
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc
+import org.springframework.context.annotation.Import
+import org.springframework.http.MediaType
+import org.springframework.test.web.servlet.MockMvc
+import org.springframework.test.web.servlet.ResultActionsDsl
+import org.springframework.test.web.servlet.post
+import java.util.UUID
+
+@SpringBootTest
+@AutoConfigureMockMvc
+@Import(TestcontainersConfiguration::class, RecordingMailConfiguration::class)
+class PanelLoginCodeApiTest @Autowired constructor(
+    private val mockMvc: MockMvc,
+    private val teams: TeamRepository,
+    private val verifyLoginCode: VerifyTeamMemberLoginCodeUseCase,
+    private val mailSender: RecordingMailSender,
+    tenantProperties: TenantProperties,
+) {
+    private val tenantId = TenantId(tenantProperties.default.id)
+
+    @BeforeEach
+    fun clearMails() {
+        mailSender.sent.clear()
+    }
+
+    @Test
+    fun `mails a login code to an active member`() {
+        // given
+        val member = addMember(active = true)
+
+        // when
+        requestCode(member.email.value).andExpect { status { isAccepted() } }
+
+        // then
+        val mail = mailSender.sent.single()
+        assertThat(mail.to).isEqualTo(member.email)
+        assertThat(mail.template).isEqualTo("login-code")
+        assertThat(mail.variables["code"].toString()).matches("\\d{6}")
+        assertThat(verifyLoginCode.execute(tenantId, member.email, mail.variables["code"].toString()))
+            .isEqualTo(member.id)
+    }
+
+    @Test
+    fun `accepts requests for unknown and invited emails without sending a mail`() {
+        // given
+        val invited = addMember(active = false)
+
+        // when & then
+        requestCode("unknown-${UUID.randomUUID()}@example.pl").andExpect { status { isAccepted() } }
+        requestCode(invited.email.value).andExpect { status { isAccepted() } }
+        assertThat(mailSender.sent).isEmpty()
+    }
+
+    @Test
+    fun `keeps failed attempts although verification fails`() {
+        // given
+        val member = addMember(active = true)
+        requestCode(member.email.value).andExpect { status { isAccepted() } }
+        val code = mailSender.sent.single().variables["code"].toString()
+        val wrongCode = if (code == "000000") "111111" else "000000"
+        repeat(3) {
+            assertThatThrownBy { verifyLoginCode.execute(tenantId, member.email, wrongCode) }
+                .isInstanceOf(InvalidLoginCodeException::class.java)
+        }
+
+        // when & then
+        assertThatThrownBy { verifyLoginCode.execute(tenantId, member.email, code) }
+            .isInstanceOf(InvalidLoginCodeException::class.java)
+    }
+
+    @Test
+    fun `rejects a malformed email`() {
+        // when & then
+        requestCode("not-an-email").andExpect {
+            status { isBadRequest() }
+            jsonPath("$.errors[0].field") { value("email") }
+        }
+    }
+
+    private fun addMember(active: Boolean): TeamMember {
+        val team = teams.findByTenantId(tenantId) ?: Team.create(tenantId)
+        val member = team.invite(EmailAddress.of("member-${UUID.randomUUID()}@example.pl"), TeamRole.STAFF)
+        if (active) {
+            team.activate(member.id)
+        }
+        teams.save(team)
+        return member
+    }
+
+    private fun requestCode(email: String): ResultActionsDsl = mockMvc.post("/api/v1/admin/auth/login-codes") {
+        contentType = MediaType.APPLICATION_JSON
+        content = """{"email": "$email"}"""
+    }
+}

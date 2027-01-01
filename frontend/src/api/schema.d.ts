@@ -4,6 +4,26 @@
  */
 
 export interface paths {
+    "/api/v1/admin/auth/login-codes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Request a login code by email
+         * @description Always accepted; a code is mailed only to an active team member, at most once a minute
+         */
+        post: operations["requestCode"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/diets": {
         parameters: {
             query?: never;
@@ -378,6 +398,9 @@ export interface components {
             title?: string;
             type?: string;
         };
+        RequestLoginCodeRequest: {
+            email: string;
+        };
         SaveMenuDayRequest: {
             meals: components["schemas"]["MealRequest"][];
         };
@@ -423,6 +446,37 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    requestCode: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RequestLoginCodeRequest"];
+            };
+        };
+        responses: {
+            /** @description Request accepted */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Email missing or malformed (field error on `email`) */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetail"];
+                };
+            };
+        };
+    };
     getDiets: {
         parameters: {
             query?: never;

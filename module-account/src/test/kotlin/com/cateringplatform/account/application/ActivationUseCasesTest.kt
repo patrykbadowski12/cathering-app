@@ -4,6 +4,7 @@ import com.cateringplatform.account.domain.ActivationLinkIssued
 import com.cateringplatform.account.domain.ActivationToken
 import com.cateringplatform.account.domain.InvalidActivationTokenException
 import com.cateringplatform.account.domain.InvalidTeamException
+import com.cateringplatform.account.domain.LoginCodeIssued
 import com.cateringplatform.account.domain.Team
 import com.cateringplatform.account.domain.TeamMember
 import com.cateringplatform.account.domain.TeamMemberStatus
@@ -31,6 +32,8 @@ class ActivationUseCasesTest {
         override fun publish(event: ActivationLinkIssued) {
             publishedEvents.add(event)
         }
+
+        override fun publish(event: LoginCodeIssued) = Unit
     }
 
     private fun clockAt(instant: Instant): Clock = Clock.fixed(instant, ZoneOffset.UTC)
