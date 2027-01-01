@@ -18,6 +18,7 @@ import org.springframework.boot.test.context.SpringBootTest
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc
 import org.springframework.context.annotation.Import
 import org.springframework.http.MediaType
+import org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf
 import org.springframework.test.web.servlet.MockMvc
 import org.springframework.test.web.servlet.ResultActionsDsl
 import org.springframework.test.web.servlet.post
@@ -96,6 +97,7 @@ class AccountActivationApiTest @Autowired constructor(
     }
 
     private fun activate(token: String): ResultActionsDsl = mockMvc.post("/api/v1/shop/account-activations") {
+        with(csrf())
         contentType = MediaType.APPLICATION_JSON
         content = """{"token": "$token"}"""
     }

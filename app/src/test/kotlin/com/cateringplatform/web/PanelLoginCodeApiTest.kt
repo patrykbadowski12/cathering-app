@@ -19,6 +19,7 @@ import org.springframework.boot.test.context.SpringBootTest
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc
 import org.springframework.context.annotation.Import
 import org.springframework.http.MediaType
+import org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf
 import org.springframework.test.web.servlet.MockMvc
 import org.springframework.test.web.servlet.ResultActionsDsl
 import org.springframework.test.web.servlet.post
@@ -106,6 +107,7 @@ class PanelLoginCodeApiTest @Autowired constructor(
     }
 
     private fun requestCode(email: String): ResultActionsDsl = mockMvc.post("/api/v1/admin/auth/login-codes") {
+        with(csrf())
         contentType = MediaType.APPLICATION_JSON
         content = """{"email": "$email"}"""
     }

@@ -59,7 +59,7 @@ cd frontend && npm ci && npm run dev   # sklep na http://localhost:5173 (wymaga 
 - **Front:** otwierasz `http://localhost:5173`. Vite serwuje stronę i przekazuje `/api/*` do Springa na `:8080`, więc dla przeglądarki to jedna domena (ADR 0011). Szczegóły w `frontend/README.md`.
 
 - **IntelliJ:** w konfiguracji uruchomieniowej ustaw profil `local`. W konfiguracji typu *Spring Boot* jest pole *Active profiles*. W zwykłej konfiguracji Kotlin dodaj opcję VM `-Dspring.profiles.active=local`. Bez profilu aplikacja nie wystartuje, bo w `application.yaml` celowo nie ma danych dostępowych do bazy.
-- **Logowanie lokalnie:** w profilu `local` tenant z YAML-a dostaje przy pierwszym starcie zespół z aktywnym właścicielem `owner@catering.local` (T-040); kody logowania przychodzą do Mailpit.
+- **Logowanie lokalnie:** w profilu `local` tenant z YAML-a dostaje przy pierwszym starcie zespół z aktywnym właścicielem `owner@catering.local` (T-040); kody logowania przychodzą do Mailpit. Do czasu ekranu logowania (T-050) strony panelu we froncie dostają 401.
 - **Maile:** aplikacja wysyła je przez SMTP do Mailpit (`localhost:1025`); podgląd skrzynki na `http://localhost:8025`. Nic nie wychodzi do prawdziwych adresów.
 - **Kontrakt API:** `http://localhost:8080/docs` (Swagger UI), `http://localhost:8080/v3/api-docs` (JSON). Kopia w repo: `docs/api/openapi.json`, pilnowana testem `OpenApiContractTest`. Po zmianie API odśwież ją: `./gradlew :app:test --tests '*OpenApiContractTest' -Dopenapi.update=true`.
 - **Testy:** `./gradlew build` nie potrzebuje `docker compose`. Testy integracyjne same stawiają Postgresa przez Testcontainers (ten sam obraz co w `compose.yaml`, losowy port), więc wymagają tylko działającego Dockera.

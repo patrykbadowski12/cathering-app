@@ -19,7 +19,7 @@ import java.util.UUID
 
 @SpringBootTest
 @AutoConfigureMockMvc
-@Import(TestcontainersConfiguration::class)
+@Import(TestcontainersConfiguration::class, LoggedInPanelUserConfiguration::class)
 class DietShopApiTest(
     @Autowired private val mockMvc: MockMvc,
     @Autowired private val dietRepository: DietRepository,

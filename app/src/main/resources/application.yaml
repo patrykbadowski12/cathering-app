@@ -7,6 +7,10 @@ spring:
   mail:
     host: localhost
     port: 1025
+  session:
+    timeout: 6h
+    jdbc:
+      initialize-schema: never
   web:
     locale: en
     locale-resolver: fixed
@@ -22,6 +26,12 @@ catering:
     link-base-url: http://localhost:5173
   security:
     login-code-key: ${LOGIN_CODE_KEY:local-only-login-code-key-change-on-server}
+
+server:
+  servlet:
+    session:
+      cookie:
+        same-site: lax
 
 logging:
   pattern:
