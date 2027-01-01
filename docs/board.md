@@ -65,8 +65,8 @@ Cel: właściciel i jego zespół logują się do panelu, a klient zakłada kont
 |---|---|---|---|---|
 | [T-037](tasks/T-037-mail-sending.md) | Mail sending: Spring Mail and Mailpit | Ty | DONE | — |
 | [T-038](tasks/T-038-account-module-panel-user.md) | Account module and panel user | Ty | DONE | T-037 |
-| [T-039](tasks/T-039-activation-link.md) | Activation link | Ty | REVIEW | T-038 |
-| [T-040](tasks/T-040-first-owner-bootstrap.md) | First owner from configuration | Ty | TODO | T-039 |
+| [T-039](tasks/T-039-activation-link.md) | Activation link | Ty | DONE | T-038 |
+| [T-040](tasks/T-040-local-dev-owner.md) | Local dev data: active owner | Ty | REVIEW | T-039 |
 | [T-041](tasks/T-041-login-codes.md) | Login codes: request and verify | Ty | TODO | T-040 |
 | [T-042](tasks/T-042-panel-session-security.md) | Panel login session and protected admin API | Ty | TODO | T-041 |
 | [T-043](tasks/T-043-login-rate-limits.md) | Rate limits for login codes | Ty | TODO | T-042 |
@@ -81,6 +81,12 @@ Cel: właściciel i jego zespół logują się do panelu, a klient zakłada kont
 | [T-052](tasks/T-052-team-screen.md) | Admin panel: team screen | Claude | TODO | T-049, T-050 |
 | [T-053](tasks/T-053-shop-sign-up-screen.md) | Shop: sign-up | Claude | TODO | T-046, T-051 |
 | [T-054](tasks/T-054-customer-account-screen.md) | Shop: my account with household members | Claude | TODO | T-047, T-051 |
+
+## Backlog (rozpisane wcześniej)
+
+| ID | Zadanie | Kto | Status | Zależy od |
+|---|---|---|---|---|
+| [T-055](tasks/T-055-tenant-onboarding.md) | Tenant onboarding | Ty | TODO | — |
 
 ## Landing page
 
