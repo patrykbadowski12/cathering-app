@@ -8,11 +8,11 @@
     "url" : "/"
   } ],
   "tags" : [ {
-    "description" : "Menu of a diet shown to customers",
-    "name" : "MenuShop"
-  }, {
     "description" : "Passwordless login of team members to the admin panel",
     "name" : "PanelLogin"
+  }, {
+    "description" : "Menu of a diet shown to customers",
+    "name" : "MenuShop"
   }, {
     "description" : "Menu of a diet managed by the catering owner",
     "name" : "MenuAdmin"
@@ -57,6 +57,106 @@
           }
         },
         "summary" : "Request a login code by email",
+        "tags" : [ "PanelLogin" ]
+      }
+    },
+    "/api/v1/admin/auth/me" : {
+      "get" : {
+        "operationId" : "me",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PanelUserResponse"
+                }
+              }
+            },
+            "description" : "Logged-in team member"
+          },
+          "401" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description" : "Not logged in"
+          }
+        },
+        "summary" : "Current panel user",
+        "tags" : [ "PanelLogin" ]
+      }
+    },
+    "/api/v1/admin/auth/session" : {
+      "delete" : {
+        "description" : "Ends the session; succeeds also without one",
+        "operationId" : "logOut",
+        "responses" : {
+          "204" : {
+            "description" : "Logged out"
+          },
+          "401" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description" : "Unauthorized"
+          }
+        },
+        "summary" : "Log out",
+        "tags" : [ "PanelLogin" ]
+      },
+      "post" : {
+        "description" : "Starts a session cookie; requires the X-XSRF-TOKEN header like every other state-changing call",
+        "operationId" : "logIn",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/PanelLoginRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PanelUserResponse"
+                }
+              }
+            },
+            "description" : "Logged in"
+          },
+          "400" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description" : "Email or code missing or malformed (field errors)"
+          },
+          "401" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description" : "Code wrong, expired, used, or the account is not active"
+          }
+        },
+        "summary" : "Log in with a login code",
         "tags" : [ "PanelLogin" ]
       }
     },
@@ -1192,6 +1292,39 @@
           }
         },
         "required" : [ "date", "meals", "totalKcal" ]
+      },
+      "PanelLoginRequest" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string",
+            "minLength" : 1,
+            "pattern" : "^\\d{6}$"
+          },
+          "email" : {
+            "type" : "string",
+            "maxLength" : 254,
+            "minLength" : 0
+          }
+        },
+        "required" : [ "code", "email" ]
+      },
+      "PanelUserResponse" : {
+        "type" : "object",
+        "properties" : {
+          "email" : {
+            "type" : "string"
+          },
+          "memberId" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "role" : {
+            "type" : "string",
+            "enum" : [ "OWNER", "STAFF" ]
+          }
+        },
+        "required" : [ "email", "memberId", "role" ]
       },
       "ProblemDetail" : {
         "type" : "object",

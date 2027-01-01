@@ -18,7 +18,7 @@ import java.util.UUID
 
 @SpringBootTest
 @AutoConfigureMockMvc
-@Import(TestcontainersConfiguration::class)
+@Import(TestcontainersConfiguration::class, LoggedInPanelUserConfiguration::class)
 class MealSuggestionApiTest(@Autowired private val mockMvc: MockMvc) {
 
     private val today = LocalDate.now(ClockConfig.BUSINESS_ZONE)

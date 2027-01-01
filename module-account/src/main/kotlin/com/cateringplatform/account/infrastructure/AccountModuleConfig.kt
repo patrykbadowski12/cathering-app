@@ -2,6 +2,7 @@ package com.cateringplatform.account.infrastructure
 
 import com.cateringplatform.account.application.AccountEvents
 import com.cateringplatform.account.application.ActivateAccountUseCase
+import com.cateringplatform.account.application.FindActiveTeamMemberUseCase
 import com.cateringplatform.account.application.IssueTeamMemberActivationUseCase
 import com.cateringplatform.account.application.LoginCodeHasher
 import com.cateringplatform.account.application.RequestTeamMemberLoginCodeUseCase
@@ -52,4 +53,7 @@ class AccountModuleConfig {
         hasher: LoginCodeHasher,
         clock: Clock,
     ) = VerifyTeamMemberLoginCodeUseCase(teams, loginCodes, hasher, clock)
+
+    @Bean
+    fun findActiveTeamMemberUseCase(teams: TeamRepository) = FindActiveTeamMemberUseCase(teams)
 }

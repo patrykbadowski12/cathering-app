@@ -16,7 +16,7 @@ import java.util.UUID
 
 @SpringBootTest
 @AutoConfigureMockMvc
-@Import(TestcontainersConfiguration::class)
+@Import(TestcontainersConfiguration::class, LoggedInPanelUserConfiguration::class)
 class DietAdminApiTest(@Autowired private val mockMvc: MockMvc) {
 
     @Test

@@ -1,6 +1,6 @@
 # T-041 — Login codes: request and verify
 
-**Status:** REVIEW · **Etap:** A / E4 · **Kto:** Ty · **Zależy od:** T-040 · **ADR:** 0016
+**Status:** DONE · **Etap:** A / E4 · **Kto:** Ty · **Zależy od:** T-040 · **ADR:** 0016
 
 ## Cel
 Domena jednorazowych kodów logowania i endpoint „wyślij kod” dla panelu. Samo logowanie (sesja) w T-042.
@@ -23,4 +23,4 @@ Domena jednorazowych kodów logowania i endpoint „wyślij kod” dla panelu. S
 - [x] Endpoint prośby o kod (`POST /api/v1/admin/auth/login-codes`) opisany w OpenAPI; mail z kodem (sprawdzone w Mailpit).
 - [x] Testy: wygaśnięcie, limit prób, odstęp między kodami, jednakowa odpowiedź, zapis nieudanych prób.
 - [x] `openapi.json` odświeżony; `./gradlew build` zielony.
-- [ ] CI zielone.
+- [x] CI zielone.
