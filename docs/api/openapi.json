@@ -11,6 +11,9 @@
     "description" : "Menu of a diet shown to customers",
     "name" : "MenuShop"
   }, {
+    "description" : "Passwordless login of team members to the admin panel",
+    "name" : "PanelLogin"
+  }, {
     "description" : "Menu of a diet managed by the catering owner",
     "name" : "MenuAdmin"
   }, {
@@ -24,6 +27,39 @@
     "name" : "DietAdmin"
   } ],
   "paths" : {
+    "/api/v1/admin/auth/login-codes" : {
+      "post" : {
+        "description" : "Always accepted; a code is mailed only to an active team member, at most once a minute",
+        "operationId" : "requestCode",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/RequestLoginCodeRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "202" : {
+            "description" : "Request accepted"
+          },
+          "400" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description" : "Email missing or malformed (field error on `email`)"
+          }
+        },
+        "summary" : "Request a login code by email",
+        "tags" : [ "PanelLogin" ]
+      }
+    },
     "/api/v1/admin/diets" : {
       "get" : {
         "operationId" : "getDiets",
@@ -1184,6 +1220,17 @@
             "type" : "string"
           }
         }
+      },
+      "RequestLoginCodeRequest" : {
+        "type" : "object",
+        "properties" : {
+          "email" : {
+            "type" : "string",
+            "maxLength" : 254,
+            "minLength" : 0
+          }
+        },
+        "required" : [ "email" ]
       },
       "SaveMenuDayRequest" : {
         "type" : "object",

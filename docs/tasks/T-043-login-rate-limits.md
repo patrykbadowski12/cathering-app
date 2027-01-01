@@ -7,6 +7,7 @@ Ograniczenie wysyłek kodów, żeby nikt nie zasypał skrzynki ani nie zgadywał
 
 ## Decyzje (2026-12-29)
 - Limity na adres e-mail i na IP (wartości w konfiguracji); przekroczenie → 429 z `Retry-After`.
+- Limit nieudanych prób wpisania kodu na adres w czasie (np. 10 na godzinę), po którym kody dla adresu przez jakiś czas nie wychodzą; blokada mija sama, bez odblokowywania przez właściciela (ustalone przy T-041).
 - Liczniki w pamięci na start; przeniesienie do bazy lub Redisa przy kilku instancjach (E7).
 
 ## Kryteria akceptacji

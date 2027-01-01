@@ -20,6 +20,8 @@ catering:
     from: no-reply@catering.local
     from-name: Catering
     link-base-url: http://localhost:5173
+  security:
+    login-code-key: ${LOGIN_CODE_KEY:local-only-login-code-key-change-on-server}
 
 logging:
   pattern:

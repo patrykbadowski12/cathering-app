@@ -1,6 +1,6 @@
 # T-040 — Local dev data: active owner
 
-**Status:** REVIEW · **Etap:** A / E4 · **Kto:** Ty · **Zależy od:** T-039 · **ADR:** 0016
+**Status:** DONE · **Etap:** A / E4 · **Kto:** Ty · **Zależy od:** T-039 · **ADR:** 0016
 
 ## Cel
 Lokalnie da się zalogować do panelu bez onboardingu: przy starcie aplikacji w profilu `local` tenant z YAML-a dostaje zespół z aktywnym właścicielem.
@@ -14,4 +14,4 @@ Lokalnie da się zalogować do panelu bez onboardingu: przy starcie aplikacji w 
 - [x] Pierwszy start w profilu `local` tworzy zespół z aktywnym właścicielem; kolejne starty niczego nie zmieniają (test + sprawdzone lokalnie).
 - [x] Log bez adresu e-mail.
 - [x] `./gradlew build` zielony.
-- [ ] CI zielone.
+- [x] CI zielone.
