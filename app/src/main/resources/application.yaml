@@ -27,9 +27,11 @@ catering:
   security:
     login-code-key: ${LOGIN_CODE_KEY:local-only-login-code-key-change-on-server}
     login-code-limits:
-      per-email-per-minute: 1
-      per-email-per-hour: 5
-      per-ip-per-hour: 10
+      email:
+        per-minute: 1
+        per-hour: 5
+      ip:
+        per-hour: 10
 
 server:
   servlet:

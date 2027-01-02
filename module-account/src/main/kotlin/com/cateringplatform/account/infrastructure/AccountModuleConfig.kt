@@ -5,6 +5,7 @@ import com.cateringplatform.account.application.ActivateAccountUseCase
 import com.cateringplatform.account.application.FindActiveTeamMemberUseCase
 import com.cateringplatform.account.application.IssueTeamMemberActivationUseCase
 import com.cateringplatform.account.application.LoginCodeHasher
+import com.cateringplatform.account.application.LoginCodeRequestLimiter
 import com.cateringplatform.account.application.RequestTeamMemberLoginCodeUseCase
 import com.cateringplatform.account.application.VerifyTeamMemberLoginCodeUseCase
 import com.cateringplatform.account.domain.AccountActivationRepository
@@ -42,9 +43,14 @@ class AccountModuleConfig {
         teams: TeamRepository,
         loginCodes: LoginCodeRepository,
         hasher: LoginCodeHasher,
+        limiter: LoginCodeRequestLimiter,
         events: AccountEvents,
         clock: Clock,
-    ) = RequestTeamMemberLoginCodeUseCase(teams, loginCodes, hasher, events, clock)
+    ) = RequestTeamMemberLoginCodeUseCase(teams, loginCodes, hasher, limiter, events, clock)
+
+    @Bean
+    fun loginCodeRequestLimiter(properties: EmailLoginCodeLimitProperties): LoginCodeRequestLimiter =
+        BucketLoginCodeRequestLimiter(properties)
 
     @Bean
     fun verifyTeamMemberLoginCodeUseCase(

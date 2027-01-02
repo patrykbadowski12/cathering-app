@@ -12,7 +12,8 @@ Ograniczenie wysyłek kodów, żeby nikt nie zasypał skrzynki ani nie zgadywał
 
 ## Decyzje (2027-01-02)
 - Na razie limitujemy tylko prośbę o kod; limit nieudanych prób na adres i ochronę przed blokowaniem cudzego konta odkładamy.
-- Limity (w `application.yaml`, `catering.security.login-code-limits`): na adres 1 na minutę i 5 na godzinę, na IP 10 na godzinę. Przekroczenie → 429 z `Retry-After` w sekundach.
+- Limity (w `application.yaml`, `catering.security.login-code-limits.email` i `.ip`): na adres 1 na minutę i 5 na godzinę, na IP 10 na godzinę. Przekroczenie → 429 z `Retry-After` w sekundach.
+- Po review: limit na adres to reguła biznesowa – sprawdza go `RequestTeamMemberLoginCodeUseCase` przez port `LoginCodeRequestLimiter` (implementacja z Bucket4j w `infrastructure`); zastępuje regułę „nowy kod najwcześniej po minucie” z domeny. Limit na IP to sprawa HTTP – `HandlerInterceptor` w warstwie web, do ponownego użycia przy logowaniu klientów (T-045). Wyjątki na 401/429 tłumaczy `AccountExceptionHandler` modułu.
 - Limit na adres liczony przed zajrzeniem do bazy, więc 429 wygląda tak samo dla istniejących i nieistniejących adresów. Klucz: tenant + adres.
 - Bucket4j 8.23.0 (token bucket, Apache 2.0) + Caffeine (wiadra w pamięci, nieużywane znikają po godzinie). Liczniki giną przy restarcie – akceptujemy.
 - IP z połączenia (`remoteAddr`). Do zrobienia przed wdrożeniem (E7): za load balancerem czytać IP z zaufanego `X-Forwarded-For`, inaczej wszyscy będą mieli IP balancera.

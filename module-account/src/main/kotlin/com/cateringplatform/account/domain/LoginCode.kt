@@ -32,8 +32,6 @@ class LoginCode internal constructor(
     fun isUsable(now: Instant): Boolean =
         usedAt == null && revokedAt == null && failedAttempts < MAX_ATTEMPTS && now.isBefore(expiresAt)
 
-    fun allowsNewCode(now: Instant): Boolean = !now.isBefore(issuedAt.plus(RESEND_INTERVAL))
-
     fun verify(candidateHash: String, now: Instant): Boolean {
         if (!isUsable(now)) {
             return false
@@ -56,7 +54,6 @@ class LoginCode internal constructor(
         const val CODE_LENGTH = 6
         const val MAX_ATTEMPTS = 3
         val VALIDITY: Duration = Duration.ofMinutes(10)
-        val RESEND_INTERVAL: Duration = Duration.ofMinutes(1)
         private val random = SecureRandom()
 
         fun generateCode(): String = (1..CODE_LENGTH).joinToString("") { random.nextInt(10).toString() }

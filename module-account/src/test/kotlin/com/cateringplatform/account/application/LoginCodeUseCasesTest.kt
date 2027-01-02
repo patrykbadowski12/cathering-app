@@ -13,6 +13,7 @@ import org.assertj.core.api.Assertions.assertThatThrownBy
 import org.junit.jupiter.api.Nested
 import org.junit.jupiter.api.Test
 import java.time.Clock
+import java.time.Duration
 import java.time.Instant
 import java.time.ZoneOffset
 import java.util.UUID
@@ -26,6 +27,10 @@ class LoginCodeUseCasesTest {
     private val hasher = object : LoginCodeHasher {
         override fun hash(code: String) = "hash-of-$code"
     }
+    private var limiterWait: Duration? = null
+    private val limiter = object : LoginCodeRequestLimiter {
+        override fun tryAcquire(tenantId: TenantId, email: EmailAddress): Duration? = limiterWait
+    }
     private val issuedCodes = mutableListOf<LoginCodeIssued>()
     private val events = object : AccountEvents {
         override fun publish(event: ActivationLinkIssued) = Unit
@@ -37,8 +42,14 @@ class LoginCodeUseCasesTest {
 
     private fun clockAt(instant: Instant): Clock = Clock.fixed(instant, ZoneOffset.UTC)
 
-    private fun requestAt(instant: Instant, email: EmailAddress) =
-        RequestTeamMemberLoginCodeUseCase(teams, loginCodes, hasher, events, clockAt(instant)).execute(tenantId, email)
+    private fun requestAt(instant: Instant, email: EmailAddress) = RequestTeamMemberLoginCodeUseCase(
+        teams,
+        loginCodes,
+        hasher,
+        limiter,
+        events,
+        clockAt(instant),
+    ).execute(tenantId, email)
 
     private fun verifyAt(instant: Instant, email: EmailAddress, code: String) =
         VerifyTeamMemberLoginCodeUseCase(teams, loginCodes, hasher, clockAt(instant)).execute(tenantId, email, code)
@@ -81,16 +92,19 @@ class LoginCodeUseCasesTest {
         }
 
         @Test
-        fun `ignores a new request within a minute`() {
+        fun `rejects a request over the limit for known and unknown emails without sending a code`() {
             // given
             val member = activeMember()
-            requestAt(now, member.email)
+            limiterWait = Duration.ofSeconds(42)
 
-            // when
-            requestAt(now.plusSeconds(59), member.email)
-
-            // then
-            assertThat(issuedCodes).hasSize(1)
+            // when & then
+            listOf(member.email, EmailAddress.of("unknown@example.pl")).forEach { email ->
+                assertThatThrownBy { requestAt(now, email) }
+                    .isInstanceOfSatisfying(LoginCodeRateLimitExceededException::class.java) {
+                        assertThat(it.retryAfter).isEqualTo(Duration.ofSeconds(42))
+                    }
+            }
+            assertThat(issuedCodes).isEmpty()
         }
 
         @Test

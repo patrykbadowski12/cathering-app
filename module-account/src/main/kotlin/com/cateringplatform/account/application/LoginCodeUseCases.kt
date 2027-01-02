@@ -22,19 +22,17 @@ class RequestTeamMemberLoginCodeUseCase(
     private val teams: TeamRepository,
     private val loginCodes: LoginCodeRepository,
     private val hasher: LoginCodeHasher,
+    private val limiter: LoginCodeRequestLimiter,
     private val events: AccountEvents,
     private val clock: Clock,
 ) {
     fun execute(tenantId: TenantId, email: EmailAddress) {
+        limiter.tryAcquire(tenantId, email)?.let { throw LoginCodeRateLimitExceededException(it) }
         val member = teams.activeMember(tenantId, email) ?: return
         val now = clock.instant()
-        val latest = loginCodes.findLatestByAccount(tenantId, AccountType.TEAM_MEMBER, member.id.value)
-        if (latest != null) {
-            if (!latest.allowsNewCode(now)) {
-                return
-            }
-            latest.revoke(now)
-            loginCodes.save(latest)
+        loginCodes.findLatestByAccount(tenantId, AccountType.TEAM_MEMBER, member.id.value)?.let {
+            it.revoke(now)
+            loginCodes.save(it)
         }
         val code = LoginCode.generateCode()
         val loginCode = loginCodes.save(

@@ -23,7 +23,6 @@ import jakarta.validation.constraints.NotBlank
 import jakarta.validation.constraints.Pattern
 import jakarta.validation.constraints.Size
 import org.springframework.http.HttpStatus
-import org.springframework.http.ProblemDetail
 import org.springframework.security.core.Authentication
 import org.springframework.security.core.annotation.AuthenticationPrincipal
 import org.springframework.security.core.context.SecurityContextHolder
@@ -31,7 +30,6 @@ import org.springframework.security.web.authentication.logout.SecurityContextLog
 import org.springframework.security.web.context.SecurityContextRepository
 import org.springframework.security.web.csrf.CsrfTokenRepository
 import org.springframework.web.bind.annotation.DeleteMapping
-import org.springframework.web.bind.annotation.ExceptionHandler
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.RequestBody
@@ -123,11 +121,6 @@ class PanelSessionController(
         SecurityContextLogoutHandler().logout(request, response, authentication)
         csrfTokenRepository.saveToken(null, request, response)
     }
-
-    @ExceptionHandler(InvalidLoginCodeException::class)
-    @ResponseStatus(HttpStatus.UNAUTHORIZED)
-    fun handleInvalidCode(): ProblemDetail =
-        ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED, "Login code is invalid or has expired")
 
     private fun startSession(
         tenantId: TenantId,

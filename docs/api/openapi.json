@@ -55,6 +55,16 @@
             },
             "description" : "Email missing or malformed (field error on `email`)"
           },
+          "401" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description" : "Unauthorized"
+          },
           "429" : {
             "content" : {
               "application/problem+json" : {
@@ -910,6 +920,16 @@
               }
             },
             "description" : "Token is unknown, used, revoked or expired (field error on `token`)"
+          },
+          "401" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description" : "Unauthorized"
           }
         },
         "summary" : "Activate an account with the token from the activation link",

@@ -90,14 +90,4 @@ class LoginCodeTest {
         assertThat(expired.failedAttempts).isZero()
         assertThat(revoked.failedAttempts).isZero()
     }
-
-    @Test
-    fun `allows a new code one minute after issue`() {
-        // given
-        val loginCode = issue()
-
-        // when & then
-        assertThat(loginCode.allowsNewCode(issuedAt.plusSeconds(59))).isFalse()
-        assertThat(loginCode.allowsNewCode(issuedAt.plusSeconds(60))).isTrue()
-    }
 }
