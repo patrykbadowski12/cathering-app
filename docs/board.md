@@ -69,8 +69,8 @@ Cel: właściciel i jego zespół logują się do panelu, a klient zakłada kont
 | [T-040](tasks/T-040-local-dev-owner.md) | Local dev data: active owner | Ty | DONE | T-039 |
 | [T-041](tasks/T-041-login-codes.md) | Login codes: request and verify | Ty | DONE | T-040 |
 | [T-042](tasks/T-042-panel-session-security.md) | Panel login session and protected admin API | Ty | DONE | T-041 |
-| [T-043](tasks/T-043-login-rate-limits.md) | Rate limits for login codes | Ty | REVIEW | T-042 |
-| [T-044](tasks/T-044-customer-account-model.md) | Customer account with household members | Ty | TODO | T-039 |
+| [T-043](tasks/T-043-login-rate-limits.md) | Rate limits for login codes | Ty | DONE | T-042 |
+| [T-044](tasks/T-044-customer-account-model.md) | Customer account with household members | Ty | REVIEW | T-039 |
 | [T-045](tasks/T-045-customer-login.md) | Customer login in the shop | Ty | TODO | T-042, T-044 |
 | [T-046](tasks/T-046-customer-sign-up-api.md) | Shop API: customer sign-up | Ty | TODO | T-045 |
 | [T-047](tasks/T-047-customer-profile-api.md) | Shop API: profile and household members | Ty | TODO | T-045 |
@@ -87,6 +87,7 @@ Cel: właściciel i jego zespół logują się do panelu, a klient zakłada kont
 | ID | Zadanie | Kto | Status | Zależy od |
 |---|---|---|---|---|
 | [T-055](tasks/T-055-tenant-onboarding.md) | Tenant onboarding | Ty | TODO | — |
+| [T-056](tasks/T-056-customer-account-removal.md) | Customer account blocking and removal (GDPR) | Ty | TODO | T-044, E5 |
 
 ## Landing page
 
