@@ -1,10 +1,15 @@
 package com.cateringplatform.account.application
 
+import com.cateringplatform.account.domain.AccountType
 import com.cateringplatform.account.domain.ActivationLinkIssued
 import com.cateringplatform.account.domain.ActivationToken
+import com.cateringplatform.account.domain.CustomerAccount
+import com.cateringplatform.account.domain.CustomerAccountStatus
 import com.cateringplatform.account.domain.InvalidActivationTokenException
+import com.cateringplatform.account.domain.InvalidCustomerAccountException
 import com.cateringplatform.account.domain.InvalidTeamException
 import com.cateringplatform.account.domain.LoginCodeIssued
+import com.cateringplatform.account.domain.PhoneNumber
 import com.cateringplatform.account.domain.Team
 import com.cateringplatform.account.domain.TeamMember
 import com.cateringplatform.account.domain.TeamMemberStatus
@@ -26,6 +31,7 @@ class ActivationUseCasesTest {
     private val tenantId = TenantId(UUID.randomUUID())
     private val now = Instant.parse("2027-01-11T10:00:00Z")
     private val teams = InMemoryTeamRepository()
+    private val customers = InMemoryCustomerAccountRepository()
     private val activations = InMemoryAccountActivationRepository()
     private val publishedEvents = mutableListOf<ActivationLinkIssued>()
     private val events = object : AccountEvents {
@@ -38,9 +44,23 @@ class ActivationUseCasesTest {
 
     private fun clockAt(instant: Instant): Clock = Clock.fixed(instant, ZoneOffset.UTC)
 
-    private val issue = IssueTeamMemberActivationUseCase(teams, activations, events, clockAt(now))
+    private val activationLinks = ActivationLinks(activations, events, clockAt(now))
 
-    private fun activateAt(instant: Instant) = ActivateAccountUseCase(teams, activations, clockAt(instant))
+    private val issue = IssueTeamMemberActivationUseCase(teams, activationLinks)
+
+    private val issueForCustomer = IssueCustomerActivationUseCase(customers, activationLinks)
+
+    private fun activateAt(instant: Instant) = ActivateAccountUseCase(teams, customers, activations, clockAt(instant))
+
+    private fun inactiveCustomer(): CustomerAccount = customers.save(
+        CustomerAccount.create(
+            tenantId,
+            EmailAddress.of("klient@example.pl"),
+            "Jan Nowak",
+            PhoneNumber.of("600100200"),
+            null,
+        ),
+    )
 
     private fun invitedMember(email: String = "anna@example.pl"): TeamMember {
         val team = teams.findByTenantId(tenantId) ?: Team.create(tenantId)
@@ -159,6 +179,49 @@ class ActivationUseCasesTest {
             assertThatThrownBy { activateAt(now).execute(tenantId, publishedEvents.single().token.value) }
                 .isInstanceOf(InvalidActivationTokenException::class.java)
             assertThat(memberStatus(member)).isEqualTo(TeamMemberStatus.DISABLED)
+        }
+    }
+
+    @Nested
+    inner class Customer {
+
+        @Test
+        fun `mails a link that activates the customer account once`() {
+            // given
+            val account = inactiveCustomer()
+            issueForCustomer.execute(tenantId, account.id)
+            val event = publishedEvents.single()
+
+            // when
+            activateAt(now.plusSeconds(60)).execute(tenantId, event.token.value)
+
+            // then
+            assertThat(event.accountType).isEqualTo(AccountType.CUSTOMER)
+            assertThat(event.email).isEqualTo(account.email)
+            assertThat(customers.findById(tenantId, account.id)!!.status).isEqualTo(CustomerAccountStatus.ACTIVE)
+            assertThatThrownBy { activateAt(now.plusSeconds(120)).execute(tenantId, event.token.value) }
+                .isInstanceOf(InvalidActivationTokenException::class.java)
+        }
+
+        @Test
+        fun `rejects a link for an active customer account`() {
+            // given
+            val account = inactiveCustomer().also { it.activate() }
+
+            // when & then
+            assertThatThrownBy { issueForCustomer.execute(tenantId, account.id) }
+                .isInstanceOf(InvalidCustomerAccountException::class.java)
+            assertThat(publishedEvents).isEmpty()
+        }
+
+        @Test
+        fun `rejects a customer account of another tenant`() {
+            // given
+            val account = inactiveCustomer()
+
+            // when & then
+            assertThatThrownBy { issueForCustomer.execute(TenantId(UUID.randomUUID()), account.id) }
+                .isInstanceOf(CustomerAccountNotFoundException::class.java)
         }
     }
 }

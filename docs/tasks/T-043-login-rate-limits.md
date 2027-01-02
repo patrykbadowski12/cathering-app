@@ -1,6 +1,6 @@
 # T-043 — Rate limits for login codes
 
-**Status:** REVIEW · **Etap:** A / E4 · **Kto:** Ty · **Zależy od:** T-042 · **ADR:** 0016
+**Status:** DONE · **Etap:** A / E4 · **Kto:** Ty · **Zależy od:** T-042 · **ADR:** 0016
 
 ## Cel
 Ograniczenie wysyłek kodów, żeby nikt nie zasypał skrzynki ani nie zgadywał kodów masowo.
@@ -21,4 +21,4 @@ Ograniczenie wysyłek kodów, żeby nikt nie zasypał skrzynki ani nie zgadywał
 ## Kryteria akceptacji
 - [x] Testy przekroczenia limitów dla e-maila i IP (jednostkowe z własnym zegarem + API; sprawdzone curlem: 202, potem 429 z `Retry-After: 60`).
 - [x] `openapi.json` odświeżony; `./gradlew build` zielony.
-- [ ] CI zielone.
+- [x] CI zielone.

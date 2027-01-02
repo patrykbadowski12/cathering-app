@@ -8,6 +8,7 @@ import java.util.UUID
 
 enum class AccountType {
     TEAM_MEMBER,
+    CUSTOMER,
 }
 
 data class AccountActivationId(val value: UUID)

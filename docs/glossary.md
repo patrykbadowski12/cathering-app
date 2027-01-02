@@ -14,7 +14,11 @@ Te same słowa w rozmowie, w kodzie i w bazie. Jeśli nazwa w kodzie różni si�
 | Skalowanie porcji | `MenuDay.scaledTo(kcal)` | Przeliczenie kcal posiłków na wybrany wariant tak, by suma dnia była równa kaloryczności wariantu |
 | Zapytanie | _do ustalenia_ | Wiadomość klienta końcowego ze sklepu: wybrany wariant diety, kontakt i preferencje. Trafia mailem do właściciela i na listę w panelu |
 | Zamówienie | _do ustalenia_ | Ustalona z klientem dostawa diety, wprowadzana przez właściciela w panelu (zwykle na podstawie zapytania) |
-| Klient końcowy | _do ustalenia_ | Osoba zamawiająca jedzenie u cateringu (nie nasz klient!) |
+| Klient końcowy | `CustomerAccount` | Osoba zamawiająca jedzenie u cateringu (nie nasz klient!) |
+| Konto klienta | `CustomerAccount` | Konto klienta końcowego w jednym cateringu: e-mail, imię i nazwisko, telefon, adres dostawy, status (nieaktywne do kliknięcia linku, aktywne) i domownicy |
+| Domownik | `HouseholdMember` | Osoba pod kontem klienta, dla której zamawiane są pudełka; tylko imię. Konto ma co najmniej jednego (na start: imię właściciela konta) |
+| Adres dostawy | `DeliveryAddress` | Jeden adres domowy konta: ulica, numer domu i lokalu, kod pocztowy `00-000`, miasto, informacje dla kierowcy |
+| Telefon | `PhoneNumber` | Numer zapisany z kierunkowym, np. `+48600100200`; numer bez `+` traktujemy jako polski |
 | Zespół | `Team` | Osoby z dostępem do panelu cateringu; jeden zespół na tenanta. Pilnuje, by catering miał co najmniej jednego aktywnego właściciela (ADR 0016) |
 | Członek zespołu | `TeamMember` | Osoba z dostępem do panelu: e-mail, rola i status (zaproszony, aktywny, wyłączony). Kont się nie usuwa, tylko wyłącza |
 | Właściciel | `TeamRole.OWNER` | Członek zespołu z pełnym dostępem, także do zarządzania zespołem; zwykle nasz płacący klient |
