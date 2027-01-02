@@ -70,8 +70,8 @@ Cel: właściciel i jego zespół logują się do panelu, a klient zakłada kont
 | [T-041](tasks/T-041-login-codes.md) | Login codes: request and verify | Ty | DONE | T-040 |
 | [T-042](tasks/T-042-panel-session-security.md) | Panel login session and protected admin API | Ty | DONE | T-041 |
 | [T-043](tasks/T-043-login-rate-limits.md) | Rate limits for login codes | Ty | DONE | T-042 |
-| [T-044](tasks/T-044-customer-account-model.md) | Customer account with household members | Ty | REVIEW | T-039 |
-| [T-045](tasks/T-045-customer-login.md) | Customer login in the shop | Ty | TODO | T-042, T-044 |
+| [T-044](tasks/T-044-customer-account-model.md) | Customer account with household members | Ty | DONE | T-039 |
+| [T-045](tasks/T-045-customer-login.md) | Customer login in the shop | Ty | REVIEW | T-042, T-044 |
 | [T-046](tasks/T-046-customer-sign-up-api.md) | Shop API: customer sign-up | Ty | TODO | T-045 |
 | [T-047](tasks/T-047-customer-profile-api.md) | Shop API: profile and household members | Ty | TODO | T-045 |
 | [T-048](tasks/T-048-team-invitations-api.md) | Admin API: team list and invitations | Ty | TODO | T-042 |

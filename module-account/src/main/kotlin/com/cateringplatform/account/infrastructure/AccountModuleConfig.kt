@@ -3,13 +3,13 @@ package com.cateringplatform.account.infrastructure
 import com.cateringplatform.account.application.AccountEvents
 import com.cateringplatform.account.application.ActivateAccountUseCase
 import com.cateringplatform.account.application.ActivationLinks
-import com.cateringplatform.account.application.FindActiveTeamMemberUseCase
 import com.cateringplatform.account.application.IssueCustomerActivationUseCase
 import com.cateringplatform.account.application.IssueTeamMemberActivationUseCase
+import com.cateringplatform.account.application.LoginAccounts
 import com.cateringplatform.account.application.LoginCodeHasher
 import com.cateringplatform.account.application.LoginCodeRequestLimiter
-import com.cateringplatform.account.application.RequestTeamMemberLoginCodeUseCase
-import com.cateringplatform.account.application.VerifyTeamMemberLoginCodeUseCase
+import com.cateringplatform.account.application.RequestLoginCodeUseCase
+import com.cateringplatform.account.application.VerifyLoginCodeUseCase
 import com.cateringplatform.account.domain.AccountActivationRepository
 import com.cateringplatform.account.domain.CustomerAccountRepository
 import com.cateringplatform.account.domain.LoginCodeRepository
@@ -50,27 +50,28 @@ class AccountModuleConfig {
         HmacLoginCodeHasher(properties.loginCodeKey)
 
     @Bean
-    fun requestTeamMemberLoginCodeUseCase(
-        teams: TeamRepository,
+    fun loginAccounts(teams: TeamRepository, customers: CustomerAccountRepository) = LoginAccounts(teams, customers)
+
+    @Bean
+    fun requestLoginCodeUseCase(
+        accounts: LoginAccounts,
         loginCodes: LoginCodeRepository,
         hasher: LoginCodeHasher,
         limiter: LoginCodeRequestLimiter,
+        activationLinks: ActivationLinks,
         events: AccountEvents,
         clock: Clock,
-    ) = RequestTeamMemberLoginCodeUseCase(teams, loginCodes, hasher, limiter, events, clock)
+    ) = RequestLoginCodeUseCase(accounts, loginCodes, hasher, limiter, activationLinks, events, clock)
 
     @Bean
     fun loginCodeRequestLimiter(properties: EmailLoginCodeLimitProperties): LoginCodeRequestLimiter =
         BucketLoginCodeRequestLimiter(properties)
 
     @Bean
-    fun verifyTeamMemberLoginCodeUseCase(
-        teams: TeamRepository,
+    fun verifyLoginCodeUseCase(
+        accounts: LoginAccounts,
         loginCodes: LoginCodeRepository,
         hasher: LoginCodeHasher,
         clock: Clock,
-    ) = VerifyTeamMemberLoginCodeUseCase(teams, loginCodes, hasher, clock)
-
-    @Bean
-    fun findActiveTeamMemberUseCase(teams: TeamRepository) = FindActiveTeamMemberUseCase(teams)
+    ) = VerifyLoginCodeUseCase(accounts, loginCodes, hasher, clock)
 }

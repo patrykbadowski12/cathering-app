@@ -1,7 +1,8 @@
 package com.cateringplatform.web
 
 import com.cateringplatform.TestcontainersConfiguration
-import com.cateringplatform.account.application.VerifyTeamMemberLoginCodeUseCase
+import com.cateringplatform.account.application.VerifyLoginCodeUseCase
+import com.cateringplatform.account.domain.AccountType
 import com.cateringplatform.account.domain.InvalidLoginCodeException
 import com.cateringplatform.account.domain.Team
 import com.cateringplatform.account.domain.TeamMember
@@ -33,7 +34,7 @@ import java.util.UUID
 class PanelLoginCodeApiTest @Autowired constructor(
     private val mockMvc: MockMvc,
     private val teams: TeamRepository,
-    private val verifyLoginCode: VerifyTeamMemberLoginCodeUseCase,
+    private val verifyLoginCode: VerifyLoginCodeUseCase,
     private val mailSender: RecordingMailSender,
     tenantProperties: TenantProperties,
 ) {
@@ -57,8 +58,9 @@ class PanelLoginCodeApiTest @Autowired constructor(
         assertThat(mail.to).isEqualTo(member.email)
         assertThat(mail.template).isEqualTo("login-code")
         assertThat(mail.variables["code"].toString()).matches("\\d{6}")
-        assertThat(verifyLoginCode.execute(tenantId, member.email, mail.variables["code"].toString()))
-            .isEqualTo(member.id)
+        val code = mail.variables["code"].toString()
+        assertThat(verifyLoginCode.execute(tenantId, AccountType.TEAM_MEMBER, member.email, code))
+            .isEqualTo(member.id.value)
     }
 
     @Test
@@ -80,12 +82,12 @@ class PanelLoginCodeApiTest @Autowired constructor(
         val code = mailSender.sent.single().variables["code"].toString()
         val wrongCode = if (code == "000000") "111111" else "000000"
         repeat(3) {
-            assertThatThrownBy { verifyLoginCode.execute(tenantId, member.email, wrongCode) }
+            assertThatThrownBy { verifyLoginCode.execute(tenantId, AccountType.TEAM_MEMBER, member.email, wrongCode) }
                 .isInstanceOf(InvalidLoginCodeException::class.java)
         }
 
         // when & then
-        assertThatThrownBy { verifyLoginCode.execute(tenantId, member.email, code) }
+        assertThatThrownBy { verifyLoginCode.execute(tenantId, AccountType.TEAM_MEMBER, member.email, code) }
             .isInstanceOf(InvalidLoginCodeException::class.java)
     }
 

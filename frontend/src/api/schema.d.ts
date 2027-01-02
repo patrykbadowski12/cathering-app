@@ -17,7 +17,7 @@ export interface paths {
          * Request a login code by email
          * @description Accepted within the limits per email and per IP; a code is mailed only to an active team member
          */
-        post: operations["requestCode"];
+        post: operations["requestCode_1"];
         delete?: never;
         options?: never;
         head?: never;
@@ -32,7 +32,7 @@ export interface paths {
             cookie?: never;
         };
         /** Current panel user */
-        get: operations["me"];
+        get: operations["me_1"];
         put?: never;
         post?: never;
         delete?: never;
@@ -51,15 +51,15 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Log in with a login code
-         * @description Starts a session cookie; requires the X-XSRF-TOKEN header like every other state-changing call
+         * Log in to the panel with a login code
+         * @description Starts a session cookie and ends any other session in this browser; requires X-XSRF-TOKEN
          */
-        post: operations["logIn"];
+        post: operations["logIn_1"];
         /**
-         * Log out
+         * Log out of the panel
          * @description Ends the session; succeeds also without one
          */
-        delete: operations["logOut"];
+        delete: operations["logOut_1"];
         options?: never;
         head?: never;
         patch?: never;
@@ -272,6 +272,67 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/shop/auth/login-codes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Request a login code by email
+         * @description Accepted within the limits per email and per IP; an active customer gets a code, an inactive one a new activation link
+         */
+        post: operations["requestCode"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/shop/auth/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Current shop customer */
+        get: operations["me"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/shop/auth/session": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Log in to the shop with a login code
+         * @description Starts a session cookie and ends any other session in this browser; requires X-XSRF-TOKEN
+         */
+        post: operations["logIn"];
+        /**
+         * Log out of the shop
+         * @description Ends the session; succeeds also without one
+         */
+        delete: operations["logOut"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/shop/diets": {
         parameters: {
             query?: never;
@@ -336,6 +397,10 @@ export interface components {
              * @description Price per day in grosze (1 PLN = 100)
              */
             price: number;
+        };
+        CodeLoginRequest: {
+            code: string;
+            email: string;
         };
         CreateDietRequest: {
             description: string;
@@ -429,10 +494,6 @@ export interface components {
             /** Format: int32 */
             totalKcal: number;
         };
-        PanelLoginRequest: {
-            code: string;
-            email: string;
-        };
         PanelUserResponse: {
             email: string;
             /** Format: uuid */
@@ -455,6 +516,12 @@ export interface components {
         };
         SaveMenuDayRequest: {
             meals: components["schemas"]["MealRequest"][];
+        };
+        ShopCustomerResponse: {
+            /** Format: uuid */
+            accountId: string;
+            email: string;
+            fullName: string;
         };
         ShopMealResponse: {
             /**
@@ -498,7 +565,7 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
-    requestCode: {
+    requestCode_1: {
         parameters: {
             query?: never;
             header?: never;
@@ -547,7 +614,7 @@ export interface operations {
             };
         };
     };
-    me: {
+    me_1: {
         parameters: {
             query?: never;
             header?: never;
@@ -574,9 +641,18 @@ export interface operations {
                     "application/problem+json": components["schemas"]["ProblemDetail"];
                 };
             };
+            /** @description Logged in as a shop customer or in another catering */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetail"];
+                };
+            };
         };
     };
-    logIn: {
+    logIn_1: {
         parameters: {
             query?: never;
             header?: never;
@@ -585,7 +661,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["PanelLoginRequest"];
+                "application/json": components["schemas"]["CodeLoginRequest"];
             };
         };
         responses: {
@@ -618,7 +694,7 @@ export interface operations {
             };
         };
     };
-    logOut: {
+    logOut_1: {
         parameters: {
             query?: never;
             header?: never;
@@ -1212,6 +1288,162 @@ export interface operations {
                 content: {
                     "application/problem+json": components["schemas"]["ProblemDetail"];
                 };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetail"];
+                };
+            };
+        };
+    };
+    requestCode: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RequestLoginCodeRequest"];
+            };
+        };
+        responses: {
+            /** @description Request accepted */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Email missing or malformed (field error on `email`) */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetail"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetail"];
+                };
+            };
+            /** @description Too many requests for this email or IP; the Retry-After header gives the wait in seconds */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetail"];
+                };
+            };
+        };
+    };
+    me: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Logged-in customer */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ShopCustomerResponse"];
+                };
+            };
+            /** @description Not logged in */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetail"];
+                };
+            };
+            /** @description Logged in to the panel or in another catering */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetail"];
+                };
+            };
+        };
+    };
+    logIn: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CodeLoginRequest"];
+            };
+        };
+        responses: {
+            /** @description Logged in */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ShopCustomerResponse"];
+                };
+            };
+            /** @description Email or code missing or malformed (field errors) */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetail"];
+                };
+            };
+            /** @description Code wrong, expired, used, or the account is not active */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetail"];
+                };
+            };
+        };
+    };
+    logOut: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Logged out */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Unauthorized */
             401: {

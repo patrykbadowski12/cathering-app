@@ -1,6 +1,7 @@
 package com.cateringplatform.account.web.security
 
-import com.cateringplatform.account.application.FindActiveTeamMemberUseCase
+import com.cateringplatform.account.application.LoginAccounts
+import com.cateringplatform.account.domain.AccountType
 import com.cateringplatform.shared.tenant.TenantContext
 import jakarta.servlet.http.HttpServletResponse
 import org.springframework.context.annotation.Bean
@@ -24,7 +25,7 @@ import org.springframework.security.web.csrf.CsrfTokenRepository
 import org.springframework.security.web.servlet.util.matcher.PathPatternRequestMatcher
 
 @Configuration
-class PanelSecurityConfig {
+class AccountSecurityConfig {
 
     @Bean
     fun securityContextRepository(): SecurityContextRepository = HttpSessionSecurityContextRepository()
@@ -40,20 +41,19 @@ class PanelSecurityConfig {
         http: HttpSecurity,
         securityContextRepository: SecurityContextRepository,
         csrfTokenRepository: CsrfTokenRepository,
-        findActiveMember: FindActiveTeamMemberUseCase,
+        accounts: LoginAccounts,
     ): SecurityFilterChain {
         http
             .securityContext { it.securityContextRepository(securityContextRepository) }
             .csrf { it.spa().csrfTokenRepository(csrfTokenRepository) }
-            .addFilterAfter(ActivePanelMemberFilter(findActiveMember), SecurityContextHolderFilter::class.java)
+            .addFilterAfter(ActiveAccountFilter(accounts), SecurityContextHolderFilter::class.java)
             .addFilterAfter(CsrfCookieFilter(), CsrfFilter::class.java)
             .authorizeHttpRequests {
-                it.requestMatchers(
-                    PathPatternRequestMatcher.pathPattern(HttpMethod.POST, "$AUTH_PATH/login-codes"),
-                    PathPatternRequestMatcher.pathPattern(HttpMethod.POST, "$AUTH_PATH/session"),
-                    PathPatternRequestMatcher.pathPattern(HttpMethod.DELETE, "$AUTH_PATH/session"),
-                ).permitAll()
-                it.requestMatchers("/api/v1/admin/**").access(panelMemberOfRequestTenant())
+                it.requestMatchers(*publicAuthEndpoints(PANEL_AUTH_PATH), *publicAuthEndpoints(SHOP_AUTH_PATH))
+                    .permitAll()
+                it.requestMatchers("/api/v1/admin/**").access(accountOfRequestTenant(AccountType.TEAM_MEMBER))
+                it.requestMatchers("$SHOP_AUTH_PATH/me", "/api/v1/shop/account/**")
+                    .access(accountOfRequestTenant(AccountType.CUSTOMER))
                 it.anyRequest().permitAll()
             }
             .exceptionHandling {
@@ -71,10 +71,21 @@ class PanelSecurityConfig {
         return http.build()
     }
 
-    private fun panelMemberOfRequestTenant() = AuthorizationManager<RequestAuthorizationContext> { authentication, _ ->
-        val principal = authentication.get()?.principal as? PanelPrincipal
-        AuthorizationDecision(principal != null && principal.tenantId == TenantContext.get().value)
-    }
+    private fun publicAuthEndpoints(authPath: String) = arrayOf(
+        PathPatternRequestMatcher.pathPattern(HttpMethod.POST, "$authPath/login-codes"),
+        PathPatternRequestMatcher.pathPattern(HttpMethod.POST, "$authPath/session"),
+        PathPatternRequestMatcher.pathPattern(HttpMethod.DELETE, "$authPath/session"),
+    )
+
+    private fun accountOfRequestTenant(accountType: AccountType) =
+        AuthorizationManager<RequestAuthorizationContext> { authentication, _ ->
+            val principal = authentication.get()?.principal as? AccountPrincipal
+            AuthorizationDecision(
+                principal != null &&
+                    principal.accountType == accountType &&
+                    principal.tenantId == TenantContext.get().value,
+            )
+        }
 
     private fun HttpServletResponse.writeProblem(status: HttpStatus, detail: String) {
         this.status = status.value()
@@ -85,6 +96,7 @@ class PanelSecurityConfig {
     }
 
     companion object {
-        const val AUTH_PATH = "/api/v1/admin/auth"
+        const val PANEL_AUTH_PATH = "/api/v1/admin/auth"
+        const val SHOP_AUTH_PATH = "/api/v1/shop/auth"
     }
 }

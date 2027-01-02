@@ -8,6 +8,9 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer
 class LoginCodeRateLimitWebConfig(private val properties: IpLoginCodeLimitProperties) : WebMvcConfigurer {
     override fun addInterceptors(registry: InterceptorRegistry) {
         registry.addInterceptor(LoginCodeIpRateLimitInterceptor(properties))
-            .addPathPatterns("${PanelSecurityConfig.AUTH_PATH}/login-codes")
+            .addPathPatterns(
+                "${AccountSecurityConfig.PANEL_AUTH_PATH}/login-codes",
+                "${AccountSecurityConfig.SHOP_AUTH_PATH}/login-codes",
+            )
     }
 }
