@@ -26,6 +26,12 @@ catering:
     link-base-url: http://localhost:5173
   security:
     login-code-key: ${LOGIN_CODE_KEY:local-only-login-code-key-change-on-server}
+    login-code-limits:
+      email:
+        per-minute: 1
+        per-hour: 5
+      ip:
+        per-hour: 10
 
 server:
   servlet:

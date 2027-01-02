@@ -33,12 +33,17 @@ class PanelLoginCodeController(private val requestLoginCodeUseCase: RequestTeamM
 
     @Operation(
         summary = "Request a login code by email",
-        description = "Always accepted; a code is mailed only to an active team member, at most once a minute",
+        description = "Accepted within the limits per email and per IP; a code is mailed only to an active team member",
     )
     @ApiResponse(responseCode = "202", description = "Request accepted")
     @ApiResponse(
         responseCode = "400",
         description = "Email missing or malformed (field error on `email`)",
+        content = [Content(mediaType = PROBLEM_JSON, schema = Schema(ref = PROBLEM_DETAIL_SCHEMA))],
+    )
+    @ApiResponse(
+        responseCode = "429",
+        description = "Too many requests for this email or IP; the Retry-After header gives the wait in seconds",
         content = [Content(mediaType = PROBLEM_JSON, schema = Schema(ref = PROBLEM_DETAIL_SCHEMA))],
     )
     @PostMapping

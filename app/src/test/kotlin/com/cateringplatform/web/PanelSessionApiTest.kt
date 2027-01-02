@@ -161,6 +161,7 @@ class PanelSessionApiTest @Autowired constructor(
     private fun requestCode(email: String) {
         mockMvc.post(LOGIN_CODES_URL) {
             with(csrf())
+            with(fromRandomIp())
             contentType = MediaType.APPLICATION_JSON
             content = """{"email": "$email"}"""
         }.andExpect { status { isAccepted() } }

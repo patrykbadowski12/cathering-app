@@ -9,6 +9,8 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-validation")
     implementation("org.springframework.boot:spring-boot-starter-security")
     implementation("org.springframework.boot:spring-boot-starter-session-jdbc")
+    implementation("com.bucket4j:bucket4j_jdk17-core:8.23.0")
+    implementation("com.github.ben-manes.caffeine:caffeine")
     compileOnly("io.swagger.core.v3:swagger-annotations-jakarta:2.2.55")
     testImplementation("org.springframework.boot:spring-boot-starter-test")
     testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
