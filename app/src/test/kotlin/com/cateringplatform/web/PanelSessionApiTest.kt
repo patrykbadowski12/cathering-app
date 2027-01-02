@@ -5,7 +5,7 @@ import com.cateringplatform.account.domain.Team
 import com.cateringplatform.account.domain.TeamMember
 import com.cateringplatform.account.domain.TeamRepository
 import com.cateringplatform.account.domain.TeamRole
-import com.cateringplatform.account.web.security.panelAuthentication
+import com.cateringplatform.account.web.security.teamMemberAuthentication
 import com.cateringplatform.shared.email.EmailAddress
 import com.cateringplatform.shared.tenant.TenantId
 import com.cateringplatform.tenant.TenantProperties
@@ -73,7 +73,7 @@ class PanelSessionApiTest @Autowired constructor(
     }
 
     @Test
-    fun `keeps an idle session for six hours`() {
+    fun `keeps an idle session for two hours`() {
         // given
         val member = addActiveMember(tenantId)
 
@@ -86,7 +86,7 @@ class PanelSessionApiTest @Autowired constructor(
             Int::class.java,
             member.id.value.toString(),
         )
-        assertThat(maxInactiveSeconds).isEqualTo(6 * 60 * 60)
+        assertThat(maxInactiveSeconds).isEqualTo(2 * 60 * 60)
     }
 
     @Test
@@ -146,7 +146,7 @@ class PanelSessionApiTest @Autowired constructor(
         val foreignMember = addActiveMember(otherTenant)
 
         // when & then
-        mockMvc.get(ADMIN_DIETS_URL) { with(authentication(panelAuthentication(otherTenant, foreignMember))) }
+        mockMvc.get(ADMIN_DIETS_URL) { with(authentication(teamMemberAuthentication(otherTenant, foreignMember))) }
             .andExpect { status { isForbidden() } }
     }
 

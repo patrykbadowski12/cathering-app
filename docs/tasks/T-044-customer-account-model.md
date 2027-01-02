@@ -1,6 +1,6 @@
 # T-044 — Customer account with household members
 
-**Status:** REVIEW · **Etap:** A / E4 · **Kto:** Ty · **Zależy od:** T-039 · **ADR:** 0016
+**Status:** DONE · **Etap:** A / E4 · **Kto:** Ty · **Zależy od:** T-039 · **ADR:** 0016
 
 ## Cel
 Konto klienta w `module-account`: dane kontaktowe, adres dostawy i osoby (domownicy). Bez endpointów.
@@ -24,4 +24,4 @@ Konto klienta w `module-account`: dane kontaktowe, adres dostawy i osoby (domown
 - [x] Agregat i migracje; testy reguł (ostatnia osoba, unikalność e-maila) i repozytorium na Postgresie.
 - [x] Link aktywacyjny dla klienta (testy use case’ów).
 - [x] `./gradlew build` zielony.
-- [ ] CI zielone.
+- [x] CI zielone.

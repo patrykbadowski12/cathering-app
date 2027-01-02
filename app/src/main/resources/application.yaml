@@ -8,7 +8,7 @@ spring:
     host: localhost
     port: 1025
   session:
-    timeout: 6h
+    timeout: 30m
     jdbc:
       initialize-schema: never
   web:
@@ -26,6 +26,9 @@ catering:
     link-base-url: http://localhost:5173
   security:
     login-code-key: ${LOGIN_CODE_KEY:local-only-login-code-key-change-on-server}
+    session:
+      panel-timeout: 2h
+      customer-timeout: 30m
     login-code-limits:
       email:
         per-minute: 1

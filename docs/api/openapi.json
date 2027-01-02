@@ -14,6 +14,9 @@
     "description" : "Menu of a diet shown to customers",
     "name" : "MenuShop"
   }, {
+    "description" : "Passwordless login of customers to the shop",
+    "name" : "ShopLogin"
+  }, {
     "description" : "Menu of a diet managed by the catering owner",
     "name" : "MenuAdmin"
   }, {
@@ -30,7 +33,7 @@
     "/api/v1/admin/auth/login-codes" : {
       "post" : {
         "description" : "Accepted within the limits per email and per IP; a code is mailed only to an active team member",
-        "operationId" : "requestCode",
+        "operationId" : "requestCode_1",
         "requestBody" : {
           "content" : {
             "application/json" : {
@@ -82,7 +85,7 @@
     },
     "/api/v1/admin/auth/me" : {
       "get" : {
-        "operationId" : "me",
+        "operationId" : "me_1",
         "responses" : {
           "200" : {
             "content" : {
@@ -103,6 +106,16 @@
               }
             },
             "description" : "Not logged in"
+          },
+          "403" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description" : "Logged in as a shop customer or in another catering"
           }
         },
         "summary" : "Current panel user",
@@ -112,7 +125,7 @@
     "/api/v1/admin/auth/session" : {
       "delete" : {
         "description" : "Ends the session; succeeds also without one",
-        "operationId" : "logOut",
+        "operationId" : "logOut_1",
         "responses" : {
           "204" : {
             "description" : "Logged out"
@@ -128,17 +141,17 @@
             "description" : "Unauthorized"
           }
         },
-        "summary" : "Log out",
+        "summary" : "Log out of the panel",
         "tags" : [ "PanelLogin" ]
       },
       "post" : {
-        "description" : "Starts a session cookie; requires the X-XSRF-TOKEN header like every other state-changing call",
-        "operationId" : "logIn",
+        "description" : "Starts a session cookie and ends any other session in this browser; requires X-XSRF-TOKEN",
+        "operationId" : "logIn_1",
         "requestBody" : {
           "content" : {
             "application/json" : {
               "schema" : {
-                "$ref" : "#/components/schemas/PanelLoginRequest"
+                "$ref" : "#/components/schemas/CodeLoginRequest"
               }
             }
           },
@@ -176,7 +189,7 @@
             "description" : "Code wrong, expired, used, or the account is not active"
           }
         },
-        "summary" : "Log in with a login code",
+        "summary" : "Log in to the panel with a login code",
         "tags" : [ "PanelLogin" ]
       }
     },
@@ -936,6 +949,169 @@
         "tags" : [ "AccountActivation" ]
       }
     },
+    "/api/v1/shop/auth/login-codes" : {
+      "post" : {
+        "description" : "Accepted within the limits per email and per IP; an active customer gets a code, an inactive one a new activation link",
+        "operationId" : "requestCode",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/RequestLoginCodeRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "202" : {
+            "description" : "Request accepted"
+          },
+          "400" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description" : "Email missing or malformed (field error on `email`)"
+          },
+          "401" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description" : "Unauthorized"
+          },
+          "429" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description" : "Too many requests for this email or IP; the Retry-After header gives the wait in seconds"
+          }
+        },
+        "summary" : "Request a login code by email",
+        "tags" : [ "ShopLogin" ]
+      }
+    },
+    "/api/v1/shop/auth/me" : {
+      "get" : {
+        "operationId" : "me",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ShopCustomerResponse"
+                }
+              }
+            },
+            "description" : "Logged-in customer"
+          },
+          "401" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description" : "Not logged in"
+          },
+          "403" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description" : "Logged in to the panel or in another catering"
+          }
+        },
+        "summary" : "Current shop customer",
+        "tags" : [ "ShopLogin" ]
+      }
+    },
+    "/api/v1/shop/auth/session" : {
+      "delete" : {
+        "description" : "Ends the session; succeeds also without one",
+        "operationId" : "logOut",
+        "responses" : {
+          "204" : {
+            "description" : "Logged out"
+          },
+          "401" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description" : "Unauthorized"
+          }
+        },
+        "summary" : "Log out of the shop",
+        "tags" : [ "ShopLogin" ]
+      },
+      "post" : {
+        "description" : "Starts a session cookie and ends any other session in this browser; requires X-XSRF-TOKEN",
+        "operationId" : "logIn",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/CodeLoginRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ShopCustomerResponse"
+                }
+              }
+            },
+            "description" : "Logged in"
+          },
+          "400" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description" : "Email or code missing or malformed (field errors)"
+          },
+          "401" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description" : "Code wrong, expired, used, or the account is not active"
+          }
+        },
+        "summary" : "Log in to the shop with a login code",
+        "tags" : [ "ShopLogin" ]
+      }
+    },
     "/api/v1/shop/diets" : {
       "get" : {
         "operationId" : "listDiets",
@@ -1092,6 +1268,22 @@
           }
         },
         "required" : [ "price" ]
+      },
+      "CodeLoginRequest" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string",
+            "minLength" : 1,
+            "pattern" : "^\\d{6}$"
+          },
+          "email" : {
+            "type" : "string",
+            "maxLength" : 254,
+            "minLength" : 0
+          }
+        },
+        "required" : [ "code", "email" ]
       },
       "CreateDietRequest" : {
         "type" : "object",
@@ -1323,22 +1515,6 @@
         },
         "required" : [ "date", "meals", "totalKcal" ]
       },
-      "PanelLoginRequest" : {
-        "type" : "object",
-        "properties" : {
-          "code" : {
-            "type" : "string",
-            "minLength" : 1,
-            "pattern" : "^\\d{6}$"
-          },
-          "email" : {
-            "type" : "string",
-            "maxLength" : 254,
-            "minLength" : 0
-          }
-        },
-        "required" : [ "code", "email" ]
-      },
       "PanelUserResponse" : {
         "type" : "object",
         "properties" : {
@@ -1407,6 +1583,22 @@
           }
         },
         "required" : [ "meals" ]
+      },
+      "ShopCustomerResponse" : {
+        "type" : "object",
+        "properties" : {
+          "accountId" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "email" : {
+            "type" : "string"
+          },
+          "fullName" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "accountId", "email", "fullName" ]
       },
       "ShopMealResponse" : {
         "type" : "object",

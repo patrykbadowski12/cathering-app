@@ -1,6 +1,7 @@
 package com.cateringplatform.account.web
 
-import com.cateringplatform.account.application.RequestTeamMemberLoginCodeUseCase
+import com.cateringplatform.account.application.RequestLoginCodeUseCase
+import com.cateringplatform.account.domain.AccountType
 import com.cateringplatform.shared.email.EmailAddress
 import com.cateringplatform.shared.tenant.TenantContext
 import io.swagger.v3.oas.annotations.Operation
@@ -29,7 +30,7 @@ data class RequestLoginCodeRequest(
 @RestController
 @RequestMapping("/api/v1/admin/auth/login-codes")
 @Tag(name = "PanelLogin", description = "Passwordless login of team members to the admin panel")
-class PanelLoginCodeController(private val requestLoginCodeUseCase: RequestTeamMemberLoginCodeUseCase) {
+class PanelLoginCodeController(private val requestLoginCodeUseCase: RequestLoginCodeUseCase) {
 
     @Operation(
         summary = "Request a login code by email",
@@ -49,6 +50,6 @@ class PanelLoginCodeController(private val requestLoginCodeUseCase: RequestTeamM
     @PostMapping
     @ResponseStatus(HttpStatus.ACCEPTED)
     fun requestCode(@Valid @RequestBody request: RequestLoginCodeRequest) {
-        requestLoginCodeUseCase.execute(TenantContext.get(), EmailAddress.of(request.email))
+        requestLoginCodeUseCase.execute(TenantContext.get(), AccountType.TEAM_MEMBER, EmailAddress.of(request.email))
     }
 }

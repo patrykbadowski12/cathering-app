@@ -1,13 +1,14 @@
 package com.cateringplatform.account.web
 
-import com.cateringplatform.account.application.FindActiveTeamMemberUseCase
-import com.cateringplatform.account.application.VerifyTeamMemberLoginCodeUseCase
+import com.cateringplatform.account.application.LoginAccount
+import com.cateringplatform.account.application.LoginAccounts
+import com.cateringplatform.account.application.VerifyLoginCodeUseCase
+import com.cateringplatform.account.domain.AccountType
 import com.cateringplatform.account.domain.InvalidLoginCodeException
-import com.cateringplatform.account.domain.TeamMember
-import com.cateringplatform.account.domain.TeamMemberId
 import com.cateringplatform.account.domain.TeamRole
-import com.cateringplatform.account.web.security.PanelPrincipal
-import com.cateringplatform.account.web.security.panelAuthentication
+import com.cateringplatform.account.web.security.AccountPrincipal
+import com.cateringplatform.account.web.security.AccountSessions
+import com.cateringplatform.account.web.security.accountAuthentication
 import com.cateringplatform.shared.email.EmailAddress
 import com.cateringplatform.shared.tenant.TenantContext
 import com.cateringplatform.shared.tenant.TenantId
@@ -25,10 +26,6 @@ import jakarta.validation.constraints.Size
 import org.springframework.http.HttpStatus
 import org.springframework.security.core.Authentication
 import org.springframework.security.core.annotation.AuthenticationPrincipal
-import org.springframework.security.core.context.SecurityContextHolder
-import org.springframework.security.web.authentication.logout.SecurityContextLogoutHandler
-import org.springframework.security.web.context.SecurityContextRepository
-import org.springframework.security.web.csrf.CsrfTokenRepository
 import org.springframework.web.bind.annotation.DeleteMapping
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PostMapping
@@ -38,7 +35,7 @@ import org.springframework.web.bind.annotation.ResponseStatus
 import org.springframework.web.bind.annotation.RestController
 import java.util.UUID
 
-data class PanelLoginRequest(
+data class CodeLoginRequest(
     @field:NotBlank
     @field:Size(max = EmailAddress.MAX_LENGTH)
     val email: String,
@@ -46,7 +43,7 @@ data class PanelLoginRequest(
     @field:Pattern(regexp = "^\\d{6}$", message = "must be 6 digits")
     val code: String,
 ) {
-    override fun toString(): String = "PanelLoginRequest(email=***, code=***)"
+    override fun toString(): String = "CodeLoginRequest(email=***, code=***)"
 }
 
 data class PanelUserResponse(
@@ -57,7 +54,8 @@ data class PanelUserResponse(
     override fun toString(): String = "PanelUserResponse(memberId=$memberId, role=$role)"
 
     companion object {
-        fun from(member: TeamMember) = PanelUserResponse(member.id.value, member.email.value, member.role)
+        fun from(account: LoginAccount) =
+            PanelUserResponse(account.accountId, account.email.value, checkNotNull(account.teamRole))
     }
 }
 
@@ -65,15 +63,14 @@ data class PanelUserResponse(
 @RequestMapping("/api/v1/admin/auth")
 @Tag(name = "PanelLogin", description = "Passwordless login of team members to the admin panel")
 class PanelSessionController(
-    private val verifyLoginCode: VerifyTeamMemberLoginCodeUseCase,
-    private val findActiveMember: FindActiveTeamMemberUseCase,
-    private val securityContextRepository: SecurityContextRepository,
-    private val csrfTokenRepository: CsrfTokenRepository,
+    private val verifyLoginCode: VerifyLoginCodeUseCase,
+    private val accounts: LoginAccounts,
+    private val sessions: AccountSessions,
 ) {
 
     @Operation(
-        summary = "Log in with a login code",
-        description = "Starts a session cookie; requires the X-XSRF-TOKEN header like every other state-changing call",
+        summary = "Log in to the panel with a login code",
+        description = "Starts a session cookie and ends any other session in this browser; requires X-XSRF-TOKEN",
     )
     @ApiResponse(responseCode = "200", description = "Logged in")
     @ApiResponse(
@@ -88,15 +85,21 @@ class PanelSessionController(
     )
     @PostMapping("/session")
     fun logIn(
-        @Valid @RequestBody body: PanelLoginRequest,
+        @Valid @RequestBody body: CodeLoginRequest,
         request: HttpServletRequest,
         response: HttpServletResponse,
     ): PanelUserResponse {
         val tenantId = TenantContext.get()
-        val memberId = verifyLoginCode.execute(tenantId, EmailAddress.of(body.email), body.code)
-        val member = findActiveMember.execute(tenantId, memberId) ?: throw InvalidLoginCodeException()
-        startSession(tenantId, member, request, response)
-        return PanelUserResponse.from(member)
+        val accountId = verifyLoginCode.execute(
+            tenantId,
+            AccountType.TEAM_MEMBER,
+            EmailAddress.of(body.email),
+            body.code,
+        )
+        val account = accounts.findActive(tenantId, AccountType.TEAM_MEMBER, accountId)
+            ?: throw InvalidLoginCodeException()
+        sessions.start(accountAuthentication(tenantId, account), request, response)
+        return PanelUserResponse.from(account)
     }
 
     @Operation(summary = "Current panel user")
@@ -106,33 +109,23 @@ class PanelSessionController(
         description = "Not logged in",
         content = [Content(mediaType = PROBLEM_JSON, schema = Schema(ref = PROBLEM_DETAIL_SCHEMA))],
     )
+    @ApiResponse(
+        responseCode = "403",
+        description = "Logged in as a shop customer or in another catering",
+        content = [Content(mediaType = PROBLEM_JSON, schema = Schema(ref = PROBLEM_DETAIL_SCHEMA))],
+    )
     @GetMapping("/me")
-    fun me(@AuthenticationPrincipal principal: PanelPrincipal): PanelUserResponse {
-        val member = findActiveMember.execute(TenantId(principal.tenantId), TeamMemberId(principal.memberId))
-            ?: throw IllegalStateException("Active member expected for an authenticated request")
-        return PanelUserResponse.from(member)
+    fun me(@AuthenticationPrincipal principal: AccountPrincipal): PanelUserResponse {
+        val account = accounts.findActive(TenantId(principal.tenantId), principal.accountType, principal.accountId)
+            ?: throw IllegalStateException("Active account expected for an authenticated request")
+        return PanelUserResponse.from(account)
     }
 
-    @Operation(summary = "Log out", description = "Ends the session; succeeds also without one")
+    @Operation(summary = "Log out of the panel", description = "Ends the session; succeeds also without one")
     @ApiResponse(responseCode = "204", description = "Logged out")
     @DeleteMapping("/session")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     fun logOut(request: HttpServletRequest, response: HttpServletResponse, authentication: Authentication?) {
-        SecurityContextLogoutHandler().logout(request, response, authentication)
-        csrfTokenRepository.saveToken(null, request, response)
-    }
-
-    private fun startSession(
-        tenantId: TenantId,
-        member: TeamMember,
-        request: HttpServletRequest,
-        response: HttpServletResponse,
-    ) {
-        request.getSession(false)?.let { request.changeSessionId() }
-        val context = SecurityContextHolder.createEmptyContext()
-        context.authentication = panelAuthentication(tenantId, member)
-        SecurityContextHolder.setContext(context)
-        securityContextRepository.saveContext(context, request, response)
-        csrfTokenRepository.saveToken(csrfTokenRepository.generateToken(request), request, response)
+        sessions.end(authentication, request, response)
     }
 }
