@@ -15,7 +15,7 @@ export interface paths {
         put?: never;
         /**
          * Request a login code by email
-         * @description Always accepted; a code is mailed only to an active team member, at most once a minute
+         * @description Accepted within the limits per email and per IP; a code is mailed only to an active team member
          */
         post: operations["requestCode"];
         delete?: never;
@@ -520,6 +520,15 @@ export interface operations {
             };
             /** @description Email missing or malformed (field error on `email`) */
             400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetail"];
+                };
+            };
+            /** @description Too many requests for this email or IP; the Retry-After header gives the wait in seconds */
+            429: {
                 headers: {
                     [name: string]: unknown;
                 };

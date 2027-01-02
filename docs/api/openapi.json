@@ -29,7 +29,7 @@
   "paths" : {
     "/api/v1/admin/auth/login-codes" : {
       "post" : {
-        "description" : "Always accepted; a code is mailed only to an active team member, at most once a minute",
+        "description" : "Accepted within the limits per email and per IP; a code is mailed only to an active team member",
         "operationId" : "requestCode",
         "requestBody" : {
           "content" : {
@@ -54,6 +54,16 @@
               }
             },
             "description" : "Email missing or malformed (field error on `email`)"
+          },
+          "429" : {
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description" : "Too many requests for this email or IP; the Retry-After header gives the wait in seconds"
           }
         },
         "summary" : "Request a login code by email",

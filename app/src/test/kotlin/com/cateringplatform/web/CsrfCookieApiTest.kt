@@ -28,6 +28,7 @@ class CsrfCookieApiTest @Autowired constructor(private val mockMvc: MockMvc) {
         assertThat(csrfCookie).isNotNull
         assertThat(response.getCookie("SESSION")).isNull()
         mockMvc.post(LOGIN_CODES_URL) {
+            with(fromRandomIp())
             cookie(csrfCookie!!)
             header("X-XSRF-TOKEN", csrfCookie.value)
             contentType = MediaType.APPLICATION_JSON
@@ -39,6 +40,7 @@ class CsrfCookieApiTest @Autowired constructor(private val mockMvc: MockMvc) {
     fun `rejects state-changing calls without a csrf token`() {
         // when & then
         mockMvc.post(LOGIN_CODES_URL) {
+            with(fromRandomIp())
             contentType = MediaType.APPLICATION_JSON
             content = requestBody()
         }.andExpect {

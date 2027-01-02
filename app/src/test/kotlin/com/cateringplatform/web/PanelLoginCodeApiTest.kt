@@ -18,11 +18,13 @@ import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.boot.test.context.SpringBootTest
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc
 import org.springframework.context.annotation.Import
+import org.springframework.http.HttpHeaders
 import org.springframework.http.MediaType
 import org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf
 import org.springframework.test.web.servlet.MockMvc
 import org.springframework.test.web.servlet.ResultActionsDsl
 import org.springframework.test.web.servlet.post
+import org.springframework.test.web.servlet.request.RequestPostProcessor
 import java.util.UUID
 
 @SpringBootTest
@@ -96,6 +98,38 @@ class PanelLoginCodeApiTest @Autowired constructor(
         }
     }
 
+    @Test
+    fun `limits requests per email the same way for known and unknown addresses`() {
+        // given
+        val member = addMember(active = true)
+        val unknown = "unknown-${UUID.randomUUID()}@example.pl"
+        requestCode(member.email.value).andExpect { status { isAccepted() } }
+        requestCode(unknown).andExpect { status { isAccepted() } }
+
+        // when & then
+        listOf(member.email.value, unknown).forEach { email ->
+            requestCode(email).andExpect {
+                status { isTooManyRequests() }
+                header { string(HttpHeaders.RETRY_AFTER, "60") }
+                jsonPath("$.status") { value(429) }
+            }
+        }
+        assertThat(mailSender.sent).hasSize(1)
+    }
+
+    @Test
+    fun `limits requests per ip`() {
+        // given
+        val ip = fromRandomIp()
+        repeat(10) { requestCode("ip-$it-${UUID.randomUUID()}@example.pl", ip).andExpect { status { isAccepted() } } }
+
+        // when & then
+        requestCode("ip-last-${UUID.randomUUID()}@example.pl", ip).andExpect {
+            status { isTooManyRequests() }
+            header { exists(HttpHeaders.RETRY_AFTER) }
+        }
+    }
+
     private fun addMember(active: Boolean): TeamMember {
         val team = teams.findByTenantId(tenantId) ?: Team.create(tenantId)
         val member = team.invite(EmailAddress.of("member-${UUID.randomUUID()}@example.pl"), TeamRole.STAFF)
@@ -106,9 +140,11 @@ class PanelLoginCodeApiTest @Autowired constructor(
         return member
     }
 
-    private fun requestCode(email: String): ResultActionsDsl = mockMvc.post("/api/v1/admin/auth/login-codes") {
-        with(csrf())
-        contentType = MediaType.APPLICATION_JSON
-        content = """{"email": "$email"}"""
-    }
+    private fun requestCode(email: String, ip: RequestPostProcessor = fromRandomIp()): ResultActionsDsl =
+        mockMvc.post("/api/v1/admin/auth/login-codes") {
+            with(csrf())
+            with(ip)
+            contentType = MediaType.APPLICATION_JSON
+            content = """{"email": "$email"}"""
+        }
 }

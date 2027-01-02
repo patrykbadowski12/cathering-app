@@ -1,6 +1,6 @@
 # T-042 — Panel login session and protected admin API
 
-**Status:** REVIEW · **Etap:** A / E4 · **Kto:** Ty · **Zależy od:** T-041 · **ADR:** 0016, 0012
+**Status:** DONE · **Etap:** A / E4 · **Kto:** Ty · **Zależy od:** T-041 · **ADR:** 0016, 0012
 
 ## Cel
 Logowanie kodem do panelu tworzy sesję; `/api/v1/admin/**` wymaga sesji konta panelu z tego samego tenanta.
@@ -26,4 +26,4 @@ Logowanie kodem do panelu tworzy sesję; `/api/v1/admin/**` wymaga sesji konta p
 - [x] Testy: CSRF, wylogowanie, wyłączenie konta w trakcie sesji, czas sesji; istniejące testy panelu działają z zalogowanym użytkownikiem.
 - [x] Frontend dołącza token CSRF do żądań zmieniających dane.
 - [x] `openapi.json` odświeżony; `./gradlew build` zielony; sprawdzone lokalnie (curl: kod z Mailpit → sesja → `me`).
-- [ ] CI zielone.
+- [x] CI zielone.
